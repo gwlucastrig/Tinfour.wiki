@@ -16,9 +16,8 @@ The implementation steps:
 2. (Done) Make natural neighbor and geographically-weighted interpolators
     recognize constraint edges.
 3. Add constraint capability to the semi-virtual TIN package.
-4. Implement point-insertion algorithm to restore full Delaunay optimality
-   to constrained triangulation by inserting artificial points into
-   the TIN.
+4. Integrate the new CDT capability into the Tinfour Viewer demo, perhaps adding
+   a limited ability to read constraints from Shapefiles.
 
 Item 4 bears some explanation. When constraint edges are inserted into a Delaunay
 triangulation, the resulting TIN may no longer be Delaunay optimal.  We can
