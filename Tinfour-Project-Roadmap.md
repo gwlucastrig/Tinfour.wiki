@@ -19,8 +19,12 @@ The implementation steps:
 4. Integrate the new CDT capability into the Tinfour Viewer demo, perhaps adding
    a limited ability to read constraints from Shapefiles.
 
-Item 4 bears some explanation. When constraint edges are inserted into a Delaunay
-triangulation, the resulting TIN may no longer be Delaunay optimal.  We can
+Beyond the initial implementation of constraints, I am investigating
+a way of maintaining Delaunay conformance after constraints are inserted.
+When constraint edges are inserted into a Delaunay triangulation, the 
+constraint edges take precedence over the in-circle criterion
+which is the thing that makes the Delaunay triangulation so attractive.
+The resulting TIN may no longer be Delaunay optimal.  We can
 restore that optimality by adding new points along the constraint edges.
 The Z values for these points are generally interpolated from the original
 values supplied as part of the constraint geometry. The two-fold challenge to
