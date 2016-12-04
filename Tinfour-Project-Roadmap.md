@@ -15,7 +15,7 @@ The implementation steps:
 1. (Done) Add constraint capability to the standard TIN package. 
 2. (Done) Make natural neighbor and geographically-weighted interpolators
     recognize constraint edges.
-3. Add constraint capability to the semi-virtual TIN package.
+3. (Done) Add constraint capability to the semi-virtual TIN package.
 4. Integrate the new CDT capability into the Tinfour Viewer demo, perhaps adding
    a limited ability to read constraints from Shapefiles.
 
