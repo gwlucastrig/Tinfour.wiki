@@ -1,0 +1,70 @@
+ 
+#  What is the Constrained Delaunay Triangulation and Why Would You Care? # 
+When I began developing the Constrained Delaunay Triangulation (CDT), I didn't realize
+that there would be any need to explain what it was. I thought that the subject would
+be so well covered on the web that there would be nothing I could possibly
+add to the conversation.
+
+But it turned out that while some of the material on the web was quite good,
+much of it was too technical for readers who weren't already familiar with the
+applications of the CDT. So, to supplement
+that information, this wiki entry provides a high-level introduction to
+the ideas and uses of the Constrained Delaunay Triangulation. 
+
+The Delaunay criterion defines a rule that allows systems like Tinfour
+to organize unstructured sample points (vertices) into a 
+triangular mesh that is optimal in many regards.  Part of the process
+of building that mesh involves selecting which points are connected
+to which of their neighbors. In the ordinary Delaunay triangulation, the process 
+is free to determine which vertices connect to which based on the Delaunay criterion.
+But there are applications that require limits, or constraints, on which samples
+are connected.  That optimality makes the Delaunay useful for modeling 
+surfaces and performing data interpolation.   
+
+Now let's consider an example where connecting vertices to
+their immediate neighbors is not necessarily the best treatment of
+a data set. The Delaunay provides an excellent tool for treating 
+terrestrial surface elevations derived from scattered points
+such as survey positions, GPS data, or Lidar information.
+But it is only effective when the elevation data can be modeling as
+a continuous surface. Consider what happens when our survey area
+includes a cliff, or even the edge of a building. The elevation changes
+instantaneously, and interpolating values across the boundary 
+(be it a cliff, building, or even a road) yields questionable values.
+
+The Constrained Delaunay Triangulation allows us to insert a
+collection of edges into the triangular mesh that supersede
+the Delaunay criterion and constrain the way vertices are
+connected in the mesh.
+
+The figure below illustrates the concept.  The data shown occurs in two
+separate regions. The ordinary Delaunay creates connections between the
+the separate samples at will. The constrained Delaunay adds more 
+information to the system in the form of edges that define the limits
+of the data regions. In the figure, the constraint is shown as the
+vertical edge at the center of the triangulation.
+
+
+
+![Adding constraints to the Delaunay](https://github.com/gwlucastrig/Tinfour/doc/images/wiki/WhatIsTheCDT/CDT_Example_0.png "Adding constraints to the Delaunay")
+
+One of the drawbacks of adding constraints to the triangulation is that not
+all the triangles in the mesh will necessarily conform to the Delaunay criterion. In particular,
+te constraint may give rise to "skinny" triangles such as those that appear near the
+constrained edge in the figure. Such artifacts are often undesirable when using
+the triangulation to interpolate values or model a surface. Also, many applications
+take advantage of the fact that the Delaunay Triangulation is easily mapped
+to another important graphical structure, the Voronoi Diagram. If the addition of constraints
+renders the triangulation non-Delaunay, it no longer has an associated Voronoi Diagram.
+
+One way to restore Delaunay optimality was described by Rognant, et al., who also
+offered a brief mathematical proof of the technique. The technique adds synthetic points 
+along the constraint edges as illustrated nn the figure below. The constraint edges are
+subdivided into smaller edges and the resulting triangles all conform to the Delaunay criterion.
+Optimality is restored.
+ 
+![A conforming triangulation](https://github.com/gwlucastrig/Tinfour/doc/images/wiki/WhatIsTheCDT/CDT_Example_3.png "A conforming triangulation")
+
+
+ 
+ 
