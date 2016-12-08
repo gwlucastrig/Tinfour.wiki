@@ -7,7 +7,7 @@ will be dependent on code maturity and public interest
 ## Current Work ##
 
 ### The Constrained Delaunay Triangulation (CDT)###
-Currently, I have completed step 2 of a four-step implementation of the
+Currently, I have completed step 3 of a four-step implementation of the
 Constrained Delaunay Triangulation. Expected completion by January 2016.
 
 The implementation steps:
