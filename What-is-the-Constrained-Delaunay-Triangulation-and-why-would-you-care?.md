@@ -21,8 +21,9 @@ their immediate neighbors is not necessarily the best treatment of
 a data set. The Delaunay provides an excellent tool for treating 
 terrestrial surface elevations derived from scattered points
 such as survey positions, GPS data, or Lidar information.
-But it is only effective when the elevation data can be modeling as
-a continuous surface. Consider what happens when our survey area
+But it is only effective when the elevation data can be modeled as
+a continuous surface (or, at least, approximated by a continuous surface).
+Consider what happens when our survey area
 includes a cliff, or even the edge of a building. The elevation changes
 instantaneously, and interpolating values across the boundary 
 (be it a cliff, building, or even a road) yields questionable values.
@@ -38,8 +39,6 @@ the separate samples at will. The constrained Delaunay adds more
 information to the system in the form of edges that define the limits
 of the data regions. In the figure, the constraint is shown as the
 vertical edge at the center of the triangulation.
-
-
 
 ![Adding constraints to the Delaunay](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/CDT_Example_0.png "Adding constraints to the Delaunay")
 
