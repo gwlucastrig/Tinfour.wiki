@@ -14,7 +14,7 @@ to which of their neighbors. In the ordinary Delaunay triangulation, the process
 is free to determine which vertices connect to which based on the Delaunay criterion.
 That optimality makes the Delaunay useful for modeling 
 surfaces and performing data interpolation.
-But there are applications that require limits, or constraints, on which vertices
+But there are applications that require limits, or constraints, on how vertices
 are connected.     
 
 Now let's consider an example where connecting vertices to
