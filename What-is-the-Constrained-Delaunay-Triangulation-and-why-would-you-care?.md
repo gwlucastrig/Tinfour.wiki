@@ -1,12 +1,9 @@
 When I began developing the Constrained Delaunay Triangulation (CDT), I didn't realize
 that there would be any need to explain what it was. I thought that the subject would
 be so well covered on the web that there would be nothing I could possibly
-add to the conversation.
-
-But it turned out that while some of the material on the web was quite good,
+add to the conversation. But it turned out that while some of the material on the web was quite good,
 much of it was too technical for readers who weren't already familiar with the
-applications of the CDT. So, to supplement
-that information, this wiki entry provides a high-level introduction to
+applications of the CDT. So, to supplement that information, this wiki entry provides a high-level introduction to
 the ideas and uses of the Constrained Delaunay Triangulation. 
 
 The Delaunay criterion defines a rule that allows systems like Tinfour
@@ -48,7 +45,7 @@ vertical edge at the center of the triangulation.
 
 One of the drawbacks of adding constraints to the triangulation is that not
 all the triangles in the mesh will necessarily conform to the Delaunay criterion. In particular,
-te constraint may give rise to "skinny" triangles such as those that appear near the
+the constraint may give rise to "skinny" triangles such as those that appear near the
 constrained edge in the figure. Such artifacts are often undesirable when using
 the triangulation to interpolate values or model a surface. Also, many applications
 take advantage of the fact that the Delaunay Triangulation is easily mapped
