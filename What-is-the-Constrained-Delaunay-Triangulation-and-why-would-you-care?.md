@@ -12,9 +12,10 @@ triangular mesh that is optimal in many regards.  Part of the process
 of building that mesh involves selecting which points are connected
 to which of their neighbors. In the ordinary Delaunay triangulation, the process 
 is free to determine which vertices connect to which based on the Delaunay criterion.
+That optimality makes the Delaunay useful for modeling 
+surfaces and performing data interpolation.
 But there are applications that require limits, or constraints, on which samples
-are connected.  That optimality makes the Delaunay useful for modeling 
-surfaces and performing data interpolation.   
+are connected.     
 
 Now let's consider an example where connecting vertices to
 their immediate neighbors is not necessarily the best treatment of
@@ -30,7 +31,7 @@ instantaneously, and interpolating values across the boundary
 
 The Constrained Delaunay Triangulation allows us to insert a
 collection of edges into the triangular mesh that supersede
-the Delaunay criterion and constrain the way vertices are
+the Delaunay criterion and constrains the way vertices are
 connected in the mesh.
 
 The figure below illustrates the concept.  The data shown occurs in two
@@ -59,6 +60,15 @@ Optimality is restored.
  
 ![A conforming triangulation](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/CDT_Example_3.png "A conforming triangulation")
 
+In the figure above, the insertion points were derived by keeping track of where the constraint edge intersected
+existing edges in the original, fully Delaunay, triangulation. This method is being added to the Tinfour
+implementation in the next phase of the CDT implementation. It has not yet been decided if Delaunay
+restoration will be an optional operation or mandatory. Rognant described a number of other methods for
+creating synthetic points, but this is the one that the Tinfour project has elected to use.
+
+### References ###
+Rognant, et al (1999). The Delaunay constrained triangulation: The Delaunay stable algorithms.
+ "IEEE International Conference on Information Visualization 1999", pg. 147-152.
 
  
  
