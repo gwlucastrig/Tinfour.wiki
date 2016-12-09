@@ -9,12 +9,12 @@ the ideas and uses of the Constrained Delaunay Triangulation.
 The Delaunay criterion defines a rule that allows systems like Tinfour
 to organize unstructured sample points (vertices) into a 
 triangular mesh that is optimal in many regards.  Part of the process
-of building that mesh involves selecting which points are connected
+of building that mesh involves selecting which vertices are connected
 to which of their neighbors. In the ordinary Delaunay triangulation, the process 
 is free to determine which vertices connect to which based on the Delaunay criterion.
 That optimality makes the Delaunay useful for modeling 
 surfaces and performing data interpolation.
-But there are applications that require limits, or constraints, on which samples
+But there are applications that require limits, or constraints, on which vertices
 are connected.     
 
 Now let's consider an example where connecting vertices to
@@ -31,12 +31,12 @@ instantaneously, and interpolating values across the boundary
 
 The Constrained Delaunay Triangulation allows us to insert a
 collection of edges into the triangular mesh that supersede
-the Delaunay criterion and constrains the way vertices are
+the Delaunay criterion and constrain the way vertices are
 connected in the mesh.
 
 The figure below illustrates the concept.  The data shown occurs in two
 separate regions. The ordinary Delaunay creates connections between the
-the separate samples at will. The constrained Delaunay adds more 
+the separate vertices at will. The constrained Delaunay adds more 
 information to the system in the form of edges that define the limits
 of the data regions. In the figure, the constraint is shown as the
 vertical edge at the center of the triangulation.
