@@ -54,7 +54,7 @@ renders the triangulation non-Delaunay, it no longer has an associated Voronoi D
 
 One way to restore Delaunay optimality was described by Rognant, et al., who also
 offered a brief mathematical proof of the technique. The technique adds synthetic points 
-along the constraint edges as illustrated nn the figure below. The constraint edges are
+along the constraint edges as illustrated in the figure below. The constraint edges are
 subdivided into smaller edges and the resulting triangles all conform to the Delaunay criterion.
 Optimality is restored.
  
