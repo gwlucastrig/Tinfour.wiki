@@ -52,7 +52,7 @@ take advantage of the fact that the Delaunay Triangulation is easily mapped
 to another important graphical structure, the Voronoi Diagram. If the addition of constraints
 renders the triangulation non-Delaunay, it no longer has an associated Voronoi Diagram.
 
-One way to restore Delaunay optimality was described by Rognant, et al., who also
+One way to restore Delaunay optimality was described by Rognant, et al. (see below), who also
 offered a brief mathematical proof of the technique. The technique adds synthetic points 
 along the constraint edges as illustrated in the figure below. The constraint edges are
 subdivided into smaller edges and the resulting triangles all conform to the Delaunay criterion.
@@ -73,6 +73,34 @@ the outlines were added as a series of constrained edges, so the missing edge
 was restored.  The outer bounds of a Delaunay Triangulation is always a convex polygon, so the first two triangulations include edges that are exterior to the letters. The LogoCDT application specified the letter shapes using Tinfour's PolygonContraint class. The polygon-based constraint provides a way of dividing the overall TIN extent into separate sub regions (the data and non-data areas).  The rendering logic in LogoCDT used this information to decide which edges to suppress when it drew the image.  
 
 ![Using constraints to preserve letter forms](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/LogoCDT.png "Using constraints to preserve letter forms")
+
+Let's conclude this wiki page with a practical example. Geographic
+Information Systems (GIS) use constraints to support a feature
+called "breaklines".  Breaklines are line-based representations
+of geophysical features such as cliffs, roads, rivers, or shorelines
+that represent discontinuities in the surface. These linear features
+need to be preserved in the triangulation to provide a correct
+treatment of the data.  Let's consider the case of a shoreline.
+ 
+The company I work for has a pretty neat weather and mapping application
+called [wXstation](http://www.sonalysts.com/products/wxstation/ "wXstation").
+I did a quick hack to integrate the Tinfour libraries
+into the application to demonstrate bathymetry (water depth) modeling.
+The numbers shown in the nautical image to the left below indicate _soundings_
+collected at scattered points over the harbor. The soundings
+give water depth in feet. If the they are connected in an
+ordinary Delaunay Triangulation, the edges cross land and the
+interpolated surface would indicate that at least some
+of the terrestrial areas are underwater as shown in the picture
+to the right.  
+
+![Soundings and ordinary Delaunay](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/PearlSoundings01b.jpg "Soundings and ordinary Delaunay")
+
+We can correct this misrepresentation by adding
+the shoreline as a set of constraint edges. The result is shown below
+
+![Soundings with shoreline constraints](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/PearlSoundings02b.jpg "Soundings with shoreline constraints")
+
 ### References ###
 Rognant, et al (1999). The Delaunay constrained triangulation: The Delaunay stable algorithms.
  "IEEE International Conference on Information Visualization 1999", pg. 147-152.
