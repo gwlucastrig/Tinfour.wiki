@@ -66,6 +66,11 @@ implementation in the next phase of the CDT implementation. It has not yet been 
 restoration will be an optional operation or mandatory. Rognant described a number of other methods for
 creating synthetic points, but this is the one that the Tinfour project has elected to use.
 
+### Examples ###
+The image below shows triangulations based on the outline of the letters C, D, and T.  It was created using the LogoCDT application which is included with the example code in the Tinfour distribution. The first triangulation is an ordinary Delaunay Triangulation. Because the back of the letter D is not a Delaunay compliant edge, it was removed from the mesh. In the second triangulation, the outlines were added as a series of constrained edges, so the missing edge
+was restored.  The outer bounds of a Delaunay Triangulation is always a convex polygon, so the first two triangulations include edges that are exterior to the letters. But the letter shapes were define by a polygon-based constraint that allows Tinfour to detect which edges (and triangles) are interior and which are exterior.  This feature allowed the LogoCDT application to suppress the rendering of exterior edges when it drew the image.
+
+![Using constraints to preserve letter forms](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/LogoCDT.png "Using constraints to preserve letter forms")
 ### References ###
 Rognant, et al (1999). The Delaunay constrained triangulation: The Delaunay stable algorithms.
  "IEEE International Conference on Information Visualization 1999", pg. 147-152.
