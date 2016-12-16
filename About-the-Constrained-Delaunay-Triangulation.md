@@ -41,7 +41,7 @@ information to the system in the form of edges that define the limits
 of the data regions. In the figure, the constraint is shown as the
 vertical edge at the center of the triangulation.
 
-![Adding constraints to the Delaunay](images/WhatIsTheCDT/CDT_Example_0.png "Adding constraints to the Delaunay")
+[[images/AboutTheCDT/CDT_Example_0.png]]
 
 One of the drawbacks of adding constraints to the triangulation is that not
 all the triangles in the mesh will necessarily conform to the Delaunay criterion. In particular,
@@ -58,8 +58,8 @@ along the constraint edges as illustrated in the figure below. The constraint ed
 subdivided into smaller edges and the resulting triangles all conform to the Delaunay criterion.
 Optimality is restored.
  
-![A conforming triangulation](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/CDT_Example_3.png "A conforming triangulation")
-
+[[images/AboutTheCDT/CDT_Example_3.png]]
+ 
 In the figure above, the insertion points were derived by keeping track of where the constraint edge intersected
 existing edges in the original, fully Delaunay, triangulation. This method is being added to the Tinfour
 implementation in the next phase of the CDT implementation. It has not yet been decided if Delaunay
@@ -72,7 +72,7 @@ it was omitted from the mesh by the vertex-connection logic. In the second trian
 the outlines were added as a series of constrained edges, so the missing edge
 was restored.  The outer bounds of a Delaunay Triangulation is always a convex polygon, so the first two triangulations include edges that are exterior to the letters. The LogoCDT application specified the letter shapes using Tinfour's PolygonContraint class. The polygon-based constraint provides a way of dividing the overall TIN extent into separate sub regions (the data and non-data areas).  The rendering logic in LogoCDT used this information to decide which edges to suppress when it drew the image.  
 
-![Using constraints to preserve letter forms](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/LogoCDT.png "Using constraints to preserve letter forms")
+[[images/AboutTheCDT/LogoCDT.png]]
 
 Let's conclude this wiki page with a practical example. Geographic
 Information Systems (GIS) use constraints to support a feature
@@ -94,12 +94,12 @@ interpolated surface would indicate that at least some
 of the terrestrial areas are underwater as shown in the picture
 to the right.  
 
-![Soundings and ordinary Delaunay](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/PearlSoundings01b.jpg "Soundings and ordinary Delaunay")
+[[images/AboutTheCDT/PearlSoundings01b.jpg]]
 
 We can correct this misrepresentation by adding
-the shoreline as a set of constraint edges. The result is shown below
+the shoreline as a set of constraint edges. The result is shown below.
 
-![Soundings with shoreline constraints](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/PearlSoundings02b.jpg "Soundings with shoreline constraints")
+[[images/AboutTheCDT/PearlSoundings02b.jpg]]
 
 ### References ###
 Rognant, et al (1999). The Delaunay constrained triangulation: The Delaunay stable algorithms.
