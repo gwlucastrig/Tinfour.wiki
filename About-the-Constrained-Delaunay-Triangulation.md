@@ -41,7 +41,7 @@ information to the system in the form of edges that define the limits
 of the data regions. In the figure, the constraint is shown as the
 vertical edge at the center of the triangulation.
 
-![Adding constraints to the Delaunay](https://github.com/gwlucastrig/Tinfour/blob/master/doc/images/wiki/WhatIsTheCDT/CDT_Example_0.png "Adding constraints to the Delaunay")
+![Adding constraints to the Delaunay](images/WhatIsTheCDT/CDT_Example_0.png "Adding constraints to the Delaunay")
 
 One of the drawbacks of adding constraints to the triangulation is that not
 all the triangles in the mesh will necessarily conform to the Delaunay criterion. In particular,
