@@ -7,8 +7,8 @@ will be dependent on code maturity and public interest
 ## Current Work ##
 
 ### The Constrained Delaunay Triangulation (CDT)###
-Currently, I have completed step 3 of a four-step implementation of the
-Constrained Delaunay Triangulation. Expected completion by January 2016.
+Currently, I have completed step four of a five-step implementation of the
+Constrained Delaunay Triangulation. Expected completion by the end of January 2016.
 
 The implementation steps:
 
@@ -16,7 +16,9 @@ The implementation steps:
 2. (Done) Make natural neighbor and geographically-weighted interpolators
     recognize constraint edges.
 3. (Done) Add constraint capability to the semi-virtual TIN package.
-4. Integrate the new CDT capability into the Tinfour Viewer demo, perhaps adding
+4. (Done) Implement the ability to restore Delaunay conformity to the mesh
+          after constraints are inserted (sometimes called the "Conforming Delaunay Triangulation")
+5. Integrate the new CDT capability into the Tinfour Viewer demo, perhaps adding
    a limited ability to read constraints from Shapefiles.
 
 Beyond the initial implementation of constraints, I am investigating
