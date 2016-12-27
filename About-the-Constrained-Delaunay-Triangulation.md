@@ -61,11 +61,11 @@ Optimality is restored.
  
 [[images/AboutTheCDT/CDT_Example_3.png]]
  
-In the figure above, the insertion points were derived by keeping track of where the constraint edge intersected
-existing edges in the original, fully Delaunay, triangulation. This method is being added to the Tinfour
-implementation in the next phase of the CDT implementation. It has not yet been decided if Delaunay
-restoration will be an optional operation or mandatory. Rognant described a number of other methods for
-creating synthetic points, but this is the one that the Tinfour project has elected to use.
+Rognant described a number of methods for selecting where to add points to the constraint edges
+in order to restore Delaunay conformance. Tinfour implements a method in which constraint edges
+are progressively divided at their midpoints until conformance is restored. This method
+was selected because it tended to add the fewest extra vertices to the mesh.  Restoring conformance
+is an optional function provided by the add-constraints method in the Tinfour incremental TIN classes.
 
 ### Examples ###
 The image below shows triangulations based on the outline of the letters C, D, and T.  It was created using the LogoCDT application which is included with the example code in the Tinfour distribution. The first triangulation is an ordinary Delaunay Triangulation. Because the back of the letter D is not a Delaunay compliant edge, 
