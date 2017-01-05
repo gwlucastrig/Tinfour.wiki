@@ -5,6 +5,6 @@ For an informal paper giving details on the Tinfour Implementation see [Data Ele
 
 Curious about the Tinfour project status and where we're headed? See our [Project Status and Roadmap](./Tinfour-Project-Roadmap)
  
-Want to learn more about the graphical structure that is the heart of the Tinfour project?  Read our wiki page [About the Delaunay Triangulation](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations). Or, for a more advanced topic, see [What is the Constrained Delaunay Triangulation and why would you care?](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation).
+Want to learn more about the graphical structure that is the heart of the Tinfour project?  Read our wiki page [About the Delaunay Triangulation](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations). You might also be wondering about the Constrained Delaunay Triangulation (CDT). To see what that's all about, read our article [What is the Constrained Delaunay Triangulation and why would you care?](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation).
 
 
