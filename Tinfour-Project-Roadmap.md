@@ -59,7 +59,7 @@ permit the implementation of cross-validation tests to evaluate how
 constraints affect the accuracy of surface modeling.  It should also permit the
 implementation of Delaunay Refinement for Constrained Delaunay Triangulations.
 
-### Delaunay Refinement ###
+### Delaunay refinement ###
 Delaunay triangulations attempt to produce a robust set of triangles, but
 can sometimes give rise to "skinny" triangles, especially near mesh boundaries
 and constrained edges.  Delaunay refinement techniques attempt to improve the
@@ -72,4 +72,6 @@ developer.  In support of that, some of the internal elements in the incremental
 classes will have to exposed via a public API.  The Tinfour development team is 
 prepared to work with any interested party in doing so.
 
-
+### Unifying the standard and semi-virtual incremental TIN classes ###
+In the current implementation, the standard and semi-virtual incremental TIN classes
+feature a substantial amount of redundant code.  This unfortunate state of affairs arose during implementation because of performance issues and the incompatibility of the QuadEdge and SemiVirtualEdge classes used by the respective packages.  When I attempted to write code that would use a generic interface for edges,  it suffered from substantial performance issues due to the cost of "downcasting" Java references when linking edges together in the TIN. I am currently investigating ways to avoid this overhead and consolidate as much as possible for the two packages.  
