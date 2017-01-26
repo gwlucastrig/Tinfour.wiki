@@ -42,8 +42,34 @@ may be considered in the future
    
 ## Future Work ##
 Future work will, of course, depend on whether the Tinfour project
-develops a user community. A number of future development concepts
-are being considered. Feedback is welcome.
+develops a user community. The items below describes some ideas we
+are considering for future development. Your feedback is welcome.
 
- 
+### Adding and removing vertices to a constrained triangulation ###
+The current implementation does not allow an application to modify the
+TIN after constraints are added.  The motivation for this design choice
+was mainly performance.  If an Iincremental TIN is permitted to add vertices after 
+constraints are added, then each edge in the neighborhood of the insertion
+vertex must be tested to see if it is constrained. Doing so adds some overhead
+to the process.  However, a careful implementation should be able to keep
+that overhead to a minimum.
+
+The ability to add and remove vertices to a constrained triangulation will
+permit the implementation of cross-validation tests to evaluate how 
+constraints affect the accuracy of surface modeling.  It should also permit the
+implementation of Delaunay Refinement for Constrained Delaunay Triangulations.
+
+### Delaunay Refinement ###
+Delaunay triangulations attempt to produce a robust set of triangles, but
+can sometimes give rise to "skinny" triangles, especially near mesh boundaries
+and constrained edges.  Delaunay refinement techniques attempt to improve the
+quality of the mesh by inserting artificial vertices (Steiner points) into
+the TIN. A good discussion of the issues is given by Jonathan Shewchuk's notes on
+[Delaunay refinement](https://people.eecs.berkeley.edu/~jrs/papers/2dj.pdf).
+
+There's no reason why Delaunay Refinement could not be implemented by an independent
+developer.  In support of that, some of the internal elements in the incremental TIN
+classes will have to exposed via a public API.  The Tinfour development team is 
+prepared to work with any interested party in doing so.
+
 
