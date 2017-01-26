@@ -45,7 +45,7 @@ Future work will, of course, depend on whether the Tinfour project
 develops a user community. The items below describes some ideas we
 are considering for future development. Your feedback is welcome.
 
-### Adding and removing vertices to a constrained triangulation ###
+### Adding and removing vertices to and from a constrained triangulation ###
 The current implementation does not allow an application to modify the
 TIN after constraints are added.  The motivation for this design choice
 was mainly performance.  If an Iincremental TIN is permitted to add vertices after 
