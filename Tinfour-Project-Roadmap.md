@@ -18,7 +18,7 @@ The implementation steps:
 3. (Done) Add constraint capability to the semi-virtual TIN package.
 4. (Done) Implement the ability to restore Delaunay conformity to the mesh
           after constraints are inserted (sometimes called the "Conforming Delaunay Triangulation")
-5. Integrate the new CDT capability into the Tinfour Viewer demo, perhaps adding
+5. (Done 5 Feb 2017) Integrate the new CDT capability into the Tinfour Viewer demo, perhaps adding
    a limited ability to read constraints from Shapefiles.
 
 Beyond the initial implementation of constraints, I am investigating
