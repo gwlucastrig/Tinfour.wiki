@@ -24,6 +24,9 @@ A few minor improvements will follow in the following weeks
 Future work will, of course, depend on whether the Tinfour project
 develops a user community. The items below describes some ideas we
 are considering for future development. Your feedback is welcome.
+And, naturally, if you are interested in undertaking any software
+development related to the Tinfour project, your participation
+is welcome.
 
 ### Add support for LAZ files in the Tinfour Viewer ###
 The Tinfour Viewer does not currently allow the user to read data from a compressed Lidar LAZ file.
@@ -61,3 +64,16 @@ prepared to work with any interested party in doing so.
 ### Unifying the standard and semi-virtual incremental TIN classes ###
 In the current implementation, the standard and semi-virtual incremental TIN classes
 feature a substantial amount of redundant code.  This unfortunate state of affairs arose during implementation because of performance issues and the incompatibility of the QuadEdge and SemiVirtualEdge classes used by the respective packages.  When I attempted to write code that would use a generic interface for edges,  it suffered from substantial performance issues due to the cost of "downcasting" Java references when linking edges together in the TIN. I am currently investigating ways to avoid this overhead and consolidate as much as possible for the two packages.  
+
+### Other ideas ###
+If you are interested in seeing new capabilities added to Tinfour,
+I have a couple of ideas and would like to hear about yours.
+
+I'd like to see an extension of Tinfour to build Voronoi Diagrams 
+and perhaps conduct rendering and analysis using that graphical structure
+which is closely related to the Delaunay Triangulation.
+
+I'd also like to have the Tinfour Viewer application
+extend the support for metadata obtained from LAS files, particularly
+those elements using Well-Known Text (WKT) format and GeoTIFF tags.
+
