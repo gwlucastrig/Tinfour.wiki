@@ -39,9 +39,11 @@ The current implementation does not allow an application to modify the
 TIN after constraints are added.  The motivation for this design choice
 was mainly performance.  If an incremental TIN is permitted to add vertices after 
 constraints are added, then each edge in the neighborhood of the insertion
-vertex must be tested to see if it is constrained. Doing so adds some overhead
-to the process.  However, a careful implementation should be able to keep
-that overhead to a minimum.
+vertex must be tested to see if it is constrained. So the overhead required 
+to permit vertices to be added and removed after constraints are inserted would slow down the
+construction of the TIN in the phase of operations before constraints are added. 
+But because that function is useful, our hope is that a careful implementation
+should be able to keep that overhead to a minimum.
 
 The ability to add and remove vertices to a constrained triangulation will
 permit the implementation of cross-validation tests to evaluate how 
