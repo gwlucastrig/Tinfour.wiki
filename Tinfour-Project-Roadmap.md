@@ -28,10 +28,6 @@ And, naturally, if you are interested in undertaking any software
 development related to the Tinfour project, your participation
 is welcome.
 
-### Add support for LAZ files in the Tinfour Viewer ###
-The Tinfour Viewer does not currently allow the user to read data from a compressed Lidar LAZ file.
-A new Java API for reading compressed Lidar files is now available through a recent project on github.
-This API will be integrated into the Viewer in the near future.
 
 
 ### Adding and removing vertices to and from a constrained triangulation ###
