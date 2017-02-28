@@ -14,7 +14,7 @@ A CDT capability is now available in both the standard library and in the Tinfou
 A few minor improvements will follow in the following weeks
 
 1. Improvements to CDT rendering in the Tinfour Viewer, with point-reduction logic added
-   when zooming out over a large area of data.
+   when zooming out over a large area of data (Done, 28 Feb 2017).
 2. Small performance improvements and implementation clean up.
 3. Additional documentation.
 
