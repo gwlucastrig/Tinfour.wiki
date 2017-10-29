@@ -1,4 +1,4 @@
-#What is the Constrained Delaunay Triangulation and why would you care?#
+# What is the Constrained Delaunay Triangulation and why would you care? #
 
 When I began developing the Constrained Delaunay Triangulation (CDT), I didn't realize
 that there would be any need to explain what it was. I thought that the subject would
