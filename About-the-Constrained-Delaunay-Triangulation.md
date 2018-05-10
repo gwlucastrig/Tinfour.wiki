@@ -48,14 +48,14 @@ vertical edge at the center of the triangulation.
 One of the drawbacks of adding constraints to the triangulation is that not
 all the triangles in the mesh will necessarily conform to the Delaunay criterion. In particular,
 the constraint may give rise to "skinny" triangles such as those that appear near the
-constrained edge in the figure. Such artifacts are often undesirable when using
+constrained edge in the figure above. Such artifacts are often undesirable when using
 the triangulation to interpolate values or model a surface. Also, many applications
 take advantage of the fact that the Delaunay Triangulation is easily mapped
 to another important graphical structure, the Voronoi Diagram. If the addition of constraints
 renders the triangulation non-Delaunay, it no longer has an associated Voronoi Diagram.
 
 One way to restore Delaunay optimality was described by Rognant, et al. (see below), who also
-offered a brief mathematical proof of the technique. The technique adds synthetic points 
+offered a brief mathematical proof of the technique. Rognant's technique adds synthetic points 
 along the constraint edges as illustrated in the figure below. The constraint edges are
 subdivided into smaller edges and the resulting triangles all conform to the Delaunay criterion.
 Optimality is restored.
