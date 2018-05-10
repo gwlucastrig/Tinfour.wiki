@@ -2,7 +2,7 @@
 
 When I began developing the Constrained Delaunay Triangulation (CDT) for the [Tinfour software package](https://github.com/gwlucastrig/Tinfour), I didn't realize
 that there would be any need to explain what it was. I thought that the subject would
-be so well covered on the web that there would be nothing I could possibly
+be so well covered on the Internet that there would be nothing I could possibly
 add to the conversation. But it turned out that while some of the material on the web was quite good,
 much of it was too technical for readers who weren't already familiar with the
 applications of the CDT. So, to supplement that information, this wiki entry provides a high-level introduction to
