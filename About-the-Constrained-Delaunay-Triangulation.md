@@ -92,7 +92,7 @@ The numbers shown in the nautical image to the left below indicate _soundings_
 collected at scattered points over the harbor. The soundings
 give water depth in feet. If the they are connected in an
 ordinary Delaunay Triangulation, the edges cross land and the
-interpolated surface would indicate that at least some
+interpolated surface could indicate that at least some
 of the terrestrial areas are underwater as shown in the picture
 to the right.  
 
