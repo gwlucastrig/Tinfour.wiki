@@ -1,0 +1,232 @@
+**Under Construction -- Please Wait for Future Updates**
+
+# Introduction
+
+The Tinfour software package includes a number of built-in utilities for processing 
+collections of unstructured data. But sooner or later, you may find that you have
+your own unique applications and need to write your own analysis routines.
+To get you started in that effort, this tutorial introduces techniques for
+accessing the data elements constructed by the Tinfour package when it builds
+a Triangulated Irregular Network (TIN).
+
+In particular, this tutorial focuses on edge iterators and edge indexing schemes.
+Edge iterators allow a Java application to loop through the collection of edges that define
+a TIN. Edge indexing provides a way for applications to keep track of which edges 
+it processes.
+
+# Concepts
+## Vertices and Edges
+The picture below show a TIN that was constructed from a small set of vertices
+using the Tinfour software package. The positions of the vertices are arbitary.
+The labels that attach to the vertices are arbitary as well. They are
+intended for purposes of discussion only. In fact,
+we decided to use city names to prevent them from being confused with
+any of the software elements that are used to access vertices..  
+
+[[images/TutorialEdgeBasedTechniques/TinWithCityLabels.png]]
+
+On the other hand, there is nothing arbitrary about the placement 
+and labeling of the edges.  
+
+The edges were constructed based on a set of formally defined rules 
+(most notably, the Delaunay criterion) and software considerations.
+Given a set of vertices, there is usually only one valid Delaunay
+Triangulation that can be constructed. So the TIN structure produced
+from the unstructured data input into Tinfour is strictly a consequence of the
+geometry of the  points.
+
+In Tinfour, edges are represented using a pair of tightly
+coupled Java objects, one for each direction of traversal. So if an edge connects 
+Vertex A to Vertex B, it will consist of an object linking A to B and a _dual_ object
+that links B to A. In the diagram, the arrows show the direction of traversal.
+The numbers shown in the diagram are the "edge index" values associated with 
+each of these edge components. A Tinfour edge always two has edge index values, 
+one for each direction of traversal. The lower value is always an even number,
+the higher value is always one greater than its counterpart.
+
+Because the index values uniquely identify each edge component, they can be useful
+for any application code that needs to navigate the network keep track of which
+edges it has traversed or otherwise processed.  We'll look at the use
+of the edge index in more detail in the example below.
+
+## Iterators
+In the Java programming language, an Iterator is an interface that permits
+a software module to loop through the content of a collection of data objects.
+Tinfour implements two main edge-related iterators:
+
+1. The edge iterator permits software to loop through the entire collection
+   of edges one-at-a-time.
+2. The "pinwheel" iterator permits software to loop through all edges that
+   connect to a specific vertex.
+
+### The Edge Iterator
+Let's look at an example code snippet showing the use of the edge iterator. We start
+with a list of vertices that are pre-populated by the application code, use the
+IncrementalTin class to build a TIN object, and then loop through the edges
+that were constructed to represent that TIN.  The edge iterator can be accessed
+using Java's "enhanced loop" construct by making a call to tin.edges().
+
+		List<Vertex> vertexList; // pre-populated with arbitary vertices
+		IncrementalTin tin = new IncrementalTin();
+		tin.add(vertexList, null);
+
+		int nEdges = 0;
+		for(IQuadEdge edge: tin.edges()) {  // main edge iterator loop
+			System.out.format("Edge %4d %n", edge.getIndex()); 
+			nEdges++;
+		}
+		System.out.println("The number of edges in the TIN is "+nEdges);
+
+The code above works just fine, but it only tells half the story. If you were
+to run it, the result would be a list of even numbers.  Recall that
+a Tinfour edge is actually a pair of objects. As used in the code above, the
+loop only exposes one of the objects in the pair.  So only the indices for
+the even-numbered side of the edges are output. If you wished to print the
+indices for both sides of the edge, you could do so by accessing the dual
+
+		for(IQuadEdge edge: tin.edges()) {  // main edge iterator loop
+			IQuadEdge dual = edge.getDual();
+			System.out.format("Edge %4d %4d %n", edge.getIndex(), dual.getIndex()); 
+		}
+
+The examples above use a Java interface named IQuadEdge which is defined by the
+Tinfour package. Each side of the edge-object-pair consists of an object that
+implements IQuadEdge. These implementations are symmetrical and transitive. So, if you
+get the dual of an edge, then the dual of the dual is the original edge.
+
+### The Pinwheel Iterator
+Sometimes, an application needs to be able to compare one vertex to all the other vertices
+that connect to it. For example, if an application were using Tinfour to process
+temperature data from a set of weather stations, the user might want to know which
+readings represented local maximums. For that purpose, the pinwheel iterator would
+provide a convenient way for the loop through the neighbors of each vertex.
+
+Referring to the diagram above, imagine a case where an application was given the
+starting edge numbered 0. As the diagram above shows, edge 0 connects 
+Vertex Boston to Vertex Rio de Janeiro.  The pinwheel iterator would loop through
+the connecting edges in a wheel-like pattern. It would treat the vertex labeled 
+Boston as if it were the hub of the wheel and each of the connecting edges were spokes.
+Thus, the pinwheel iterator would produce edges as follows:
+
+1. Edge 0 from Boston to Rio de Janeiro
+2. Edge 5 from Boston to Prague
+3. Edge 15 from Boston to Vancouver
+4. Edge 12 from Boston to Columbus
+
+If temperature values were stored as the z coordinate for each vertex in the collection,
+the following loop would detect local maximums:
+
+	for (IQuadEdge edge : tin.edges()) {
+      Vertex hub = edge.getA(); // the initial vertex of edge e
+      boolean localMaximum = true; // start optimistic
+      for (IQuadEdge p : edge.pinwheel()) {
+        // the initial vertex of edge p will be the hub vertex
+        // the second vertex will be the neighbor.
+        // it may be null, so test for that first
+        Vertex neighbor = p.getB();
+        if (neighbor == null || neighbor.getZ() >= hub.getZ()) {
+		   // the hub is not a local maximum.  
+		   // we can set the flag to false and break the loop.
+           localMaximum = false;
+           break;  // break the pinwheel loop
+        }
+      }
+      if(localMaximum){
+        System.out.println("Local Maximum "+hub.getZ());
+      }
+    }
+
+Note that the code implements logic to check to see if the neighbor vertex is
+null.  Null neighbors can happen when the hub vertex lies on the perimeter of the
+TIN.  Tinfour uses special "ghost" edges to maintain the logical consistency
+of the construction. The main edge iterator filters these out, but the
+pinwheel iterator exposes them.  When a neighbor is null, it signals the
+code that the hub vertex is on the perimeter. And since perimeter vertices
+are not surrounded by neighbors on all sides, they don't really qualify as
+local maximums.  
+
+## Putting It All Together
+Now that we've discussed edge iterators and the Tinfour edge indexing scheme,
+we're ready for a fully realized example.  The IncrementalTin class implements
+a method called getVertices() that extracts the vertices from the TIN.
+Let's see how that method could be written.
+
+First, we start with a fragment that definitely produces a wrong result:
+
+	ArrayList<Vertex> vertexList = new ArrayList<>();
+    for(IQuadEdge edge: tin.edges()){
+      vertexList.add(edge.getA());
+      vertexList.add(edge.getB());
+    }
+
+The resulting list will certainly contain all the vertices in the TIN. 
+Unfortunately, many of them will appear in the list more than once.
+In the code above, there is no mechanism for screening out duplicates.
+As a brute-force solution, we could do so by using the contains() method 
+for the Java ArrayList() to check to see if list contains a vertex before
+adding it:
+
+    for (IQuadEdge edge : tin.edges()) {
+      if (!vertexList.contains(edge.getA())) {
+        vertexList.add(edge.getA());
+      }
+      if (!vertexList.contains(edge.getB())) {
+        vertexList.add(edge.getB());
+      }
+    }
+
+The problem with this approach is that the contains() method searches
+a list in a linear fashion. For a TIN containing N vertices, the 
+number of operations to perform these checks is proportional to N-squared.
+The following code sample improves on that a bit by using a boolean array
+to keep track of which edges are "visited", and only adding the vertices
+for edges the first time they are encountered.
+ 
+    int maxEdgeIndex = tin.getMaximumEdgeAllocationIndex();
+    boolean[] visited = new boolean[maxEdgeIndex + 1];
+    for (IQuadEdge edge : tin.edges()) {
+      if (!visited[edge.getIndex()]) {
+        Vertex hub = edge.getA();
+        vertexList.add(hub);
+        for (IQuadEdge p : edge.pinwheel()) {
+          visited[p.getIndex()] = true;
+        }
+      }
+    }
+
+The getMaximumEdgeAllocationIndex() gets a value that is _at least as large_
+as the maximum index for all edges in the TIN. So the visited array will be
+large enough to hold any edge index the code encounters.  Using the array,
+each time a vertex is added to the list, all the edges that connect to it
+are marked as visited. Thus the vertex will only be added once.
+
+Of course, the example above requires one last refinement. Referring to 
+the diagram of the TIN that was given above, note that all the edges
+that start with vertex G are odd-numbered edges. Since the edge iterator
+only produces even-numbered edges, the example code will miss edge G. 
+So, to ensure that all vertices are added to the list, we add processing
+for the dual edge to the main loop:
+ 
+
+   int maxEdgeIndex = tin.getMaximumEdgeAllocationIndex();
+    boolean[] visited = new boolean[maxEdgeIndex + 1];
+    for (IQuadEdge edge : tin.edges()) {
+      if (!visited[edge.getIndex()]) {
+        Vertex hub = edge.getA();
+        vertexList.add(hub);
+        for (IQuadEdge p : edge.pinwheel()) {
+          visited[p.getIndex()] = true;
+        }
+      }
+	  
+	  IQuadEdge dual = edge.getDual();
+      if (!visited[dual.getIndex()]) {
+        Vertex hub = dual.getA();
+        vertexList.add(hub);
+        for (IQuadEdge p : dual.pinwheel()) {
+          visited[p.getIndex()] = true;
+        }
+      }
+    }
+
+ 
