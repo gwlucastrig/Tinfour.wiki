@@ -1,4 +1,4 @@
-**Under Construction -- Please Wait for Future Updates**
+**Under Construction -- Updates and Corrections Coming Soon**
 
 # Introduction
 
@@ -9,7 +9,7 @@ To get you started in that effort, this tutorial introduces techniques for
 accessing the data elements constructed by the Tinfour package when it builds
 a Triangulated Irregular Network (TIN).
 
-In particular, this tutorial focuses on edge iterators and edge indexing schemes.
+In particular, this tutorial focuses on edge iterators and edge-indexing schemes.
 Edge iterators allow a Java application to loop through the collection of edges that define
 a TIN. Edge indexing provides a way for applications to keep track of which edges 
 it processes.
@@ -40,7 +40,7 @@ coupled Java objects, one for each direction of traversal. So if an edge connect
 Vertex A to Vertex B, it will consist of an object linking A to B and a _dual_ object
 that links B to A. In the diagram, the arrows show the direction of traversal.
 The numbers shown in the diagram are the "edge index" values associated with 
-each of these edge components. A Tinfour edge always two has edge index values, 
+each of these edge components. A Tinfour edge always has two edge-index values, 
 one for each direction of traversal. The lower value is always an even number,
 the higher value is always one greater than its counterpart.
 
@@ -146,7 +146,7 @@ are not surrounded by neighbors on all sides, they don't really qualify as
 local maximums.  
 
 ## Putting It All Together
-Now that we've discussed edge iterators and the Tinfour edge indexing scheme,
+Now that we've discussed edge iterators and the Tinfour edge-indexing scheme,
 we're ready for a fully realized example.  The IncrementalTin class implements
 a method called getVertices() that extracts the vertices from the TIN.
 Let's see how that method could be written.
@@ -196,37 +196,36 @@ for edges the first time they are encountered.
 
 The getMaximumEdgeAllocationIndex() gets a value that is _at least as large_
 as the maximum index for all edges in the TIN. So the visited array will be
-large enough to hold any edge index the code encounters.  Using the array,
+large enough to hold any edge index that the code encounters.  Using the array,
 each time a vertex is added to the list, all the edges that connect to it
 are marked as visited. Thus the vertex will only be added once.
 
 Of course, the example above requires one last refinement. Referring to 
 the diagram of the TIN that was given above, note that all the edges
-that start with vertex G are odd-numbered edges. Since the edge iterator
-only produces even-numbered edges, the example code will miss edge G. 
+that start with Vertex Columbus are odd-numbered edges. Since the edge iterator
+only produces even-numbered edges, the example code will miss Vertex Columbus. 
 So, to ensure that all vertices are added to the list, we add processing
 for the dual edge to the main loop:
  
-
-   int maxEdgeIndex = tin.getMaximumEdgeAllocationIndex();
-    boolean[] visited = new boolean[maxEdgeIndex + 1];
-    for (IQuadEdge edge : tin.edges()) {
-      if (!visited[edge.getIndex()]) {
-        Vertex hub = edge.getA();
-        vertexList.add(hub);
-        for (IQuadEdge p : edge.pinwheel()) {
-          visited[p.getIndex()] = true;
-        }
-      }
+	int maxEdgeIndex = tin.getMaximumEdgeAllocationIndex();
+	boolean[] visited = new boolean[maxEdgeIndex + 1];
+	for (IQuadEdge edge : tin.edges()) {
+	  if (!visited[edge.getIndex()]) {
+		Vertex hub = edge.getA();
+		vertexList.add(hub);
+		for (IQuadEdge p : edge.pinwheel()) {
+		  visited[p.getIndex()] = true;
+		}
+	  }
 	  
 	  IQuadEdge dual = edge.getDual();
-      if (!visited[dual.getIndex()]) {
-        Vertex hub = dual.getA();
-        vertexList.add(hub);
-        for (IQuadEdge p : dual.pinwheel()) {
-          visited[p.getIndex()] = true;
-        }
-      }
-    }
+	  if (!visited[dual.getIndex()]) {
+		Vertex hub = dual.getA();
+		vertexList.add(hub);
+		for (IQuadEdge p : dual.pinwheel()) {
+		  visited[p.getIndex()] = true;
+		}
+	  }
+	}
 
  
