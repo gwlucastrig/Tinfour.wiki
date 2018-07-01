@@ -3,8 +3,8 @@
 # Introduction
 
 The Tinfour software package includes a number of built-in utilities for processing 
-collections of unstructured data. But sooner or later, you may find that you have
-your own unique applications and need to write your own analysis routines.
+collections of unstructured data. But sooner or later, you may find that 
+your own applications have unique requirements and that you need to write custom implementations.
 To get you started in that effort, this tutorial introduces techniques for
 accessing the data elements constructed by the Tinfour package when it builds
 a Triangulated Irregular Network (TIN).
@@ -17,8 +17,8 @@ it processes.
 # Concepts
 ## Vertices and Edges
 The picture below show a TIN that was constructed from a small set of vertices
-using the Tinfour software package. The positions of the vertices are arbitary.
-The labels that attach to the vertices are arbitary as well. They are
+using the Tinfour software. The positions of the vertices are arbitrary.
+The labels that attach to the vertices are arbitrary as well. They are
 intended for purposes of discussion only. In fact,
 we decided to use city names to prevent them from being confused with
 any of the software elements that are used to access vertices..  
@@ -125,10 +125,10 @@ the following loop would detect local maximums:
         // it may be null, so test for that first
         Vertex neighbor = p.getB();
         if (neighbor == null || neighbor.getZ() >= hub.getZ()) {
-		   // the hub is not a local maximum.  
-		   // we can set the flag to false and break the loop.
-           localMaximum = false;
-           break;  // break the pinwheel loop
+             // the hub is not a local maximum.  
+             // set the flag to false and break the loop.
+             localMaximum = false;
+             break;  // break the pinwheel loop
         }
       }
       if(localMaximum){
