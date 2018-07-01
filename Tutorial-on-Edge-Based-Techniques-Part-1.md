@@ -19,22 +19,25 @@ it processes.
 The picture below show a TIN that was constructed from a small set of vertices
 using the Tinfour software. The positions of the vertices are arbitrary.
 The labels that attach to the vertices are arbitrary as well. They are
-intended for purposes of discussion only. In fact,
-we decided to use city names to prevent them from being confused with
-any of the software elements that are used to access vertices..  
+intended to illustrate the ideas in this discussion, but do not
+represent any actual data. In fact, the reason for the choice of city names
+as labels was to avoid confusing them with mathematical variables or
+software elements.  They also emphasize the idea that Tinfour treats 
+vertices as belonging strictly to the domain of the application code.
+Tinfour does not adjust or otherwise modify the content of the vertex objects.
 
 [[images/TutorialEdgeBasedTechniques/TinWithCityLabels.png]]
 
-On the other hand, there is nothing arbitrary about the placement 
-and labeling of the edges.  
-
-The edges were constructed based on a set of formally defined rules 
+On the other hand, the creation and management of edge structures
+belongs squarely within the domain of the Tinfour software. 
+Edges are constructed based on a set of formally defined rules 
 (most notably, the Delaunay criterion) and software considerations.
-Given a set of vertices, there is usually only one valid Delaunay
-Triangulation that can be constructed. So the TIN structure produced
-from the unstructured data input into Tinfour is strictly a consequence of the
-geometry of the  points.
+The triangulation created by Tinfour is a consequence of the geometry
+of the input points (the Cartesian X and Y coordinates of the vertices).
+But, once established, the edges should not be modified or the application
+code.
 
+ 
 In Tinfour, edges are represented using a pair of tightly
 coupled Java objects, one for each direction of traversal. So if an edge connects 
 Vertex A to Vertex B, it will consist of an object linking A to B and a _dual_ object
@@ -108,10 +111,13 @@ the connecting edges in a wheel-like pattern. It would treat the vertex labeled
 Boston as if it were the hub of the wheel and each of the connecting edges were spokes.
 Thus, the pinwheel iterator would produce edges as follows:
 
-1. Edge 0 from Boston to Rio de Janeiro
-2. Edge 5 from Boston to Prague
-3. Edge 15 from Boston to Vancouver
-4. Edge 12 from Boston to Columbus
+1. Edge 0 from Boston to Prague
+2. Edge 5 from Boston to Vancouver
+3. Edge 6 from Boston to Columbus
+4. Edge 15 from Boston to Rio de Janeiro
+
+
+[[images/TutorialEdgeBasedTechniques/TinWithLoop.png]]
 
 If temperature values were stored as the z coordinate for each vertex in the collection,
 the following loop would detect local maximums:
