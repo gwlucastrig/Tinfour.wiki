@@ -105,10 +105,10 @@ readings represented local maximums. For that purpose, the pinwheel iterator wou
 provide a convenient way for the loop through the neighbors of each vertex.
 
 Referring to the diagram above, imagine a case where an application was given the
-starting edge numbered 0. As the diagram above shows, edge 0 connects 
-Vertex Boston to Vertex Rio de Janeiro.  The pinwheel iterator would loop through
-the connecting edges in a wheel-like pattern. It would treat the vertex labeled 
-Boston as if it were the hub of the wheel and each of the connecting edges were spokes.
+starting edge numbered 0. As the diagram below shows, edge 0 connects 
+Vertex Boston to Vertex Prague.  The pinwheel iterator would loop through
+the connecting edges in a wheel-like pattern. From that point of view, the vertex labeled 
+Boston is the hub of the wheel and each of the connecting edges are spokes.
 Thus, the pinwheel iterator would produce edges as follows:
 
 1. Edge 0 from Boston to Prague
@@ -122,7 +122,7 @@ Thus, the pinwheel iterator would produce edges as follows:
 If temperature values were stored as the z coordinate for each vertex in the collection,
 the following loop would detect local maximums:
 
-	for (IQuadEdge edge : tin.edges()) {
+    for (IQuadEdge edge : tin.edges()) {
       Vertex hub = edge.getA(); // the initial vertex of edge e
       boolean localMaximum = true; // start optimistic
       for (IQuadEdge p : edge.pinwheel()) {
