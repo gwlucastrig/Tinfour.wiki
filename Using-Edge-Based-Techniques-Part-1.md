@@ -184,7 +184,9 @@ adding it:
 The problem with this approach is that the contains() method searches
 a list in a linear fashion. For a TIN containing N vertices, the 
 number of operations to perform these checks is proportional to N-squared.
-The following code sample improves on that a bit by using a boolean array
+So as the vertex count becomes large, the operation count becomes _very_ large
+and the time required to process the loop becomes unacceptably protracted.
+The following code sample avoids excessive overhead by using a boolean array
 to keep track of which edges are "visited", and only adding the vertices
 for edges the first time they are encountered.
  
