@@ -207,11 +207,11 @@ each time a vertex is added to the list, all the edges that connect to it
 are marked as visited. Thus the vertex will only be added once.
 
 Of course, the example above requires one last refinement. Referring to 
-the diagram of the TIN that was given above, note that all the edges
-that start with Vertex Columbus are odd-numbered edges. Since the edge iterator
-only produces even-numbered edges, the example code will miss Vertex Columbus. 
-So, to ensure that all vertices are added to the list, we add processing
-for the dual edge to the main loop:
+the diagram of the TIN that was given at the beginning of this tutorial, 
+note that all the edges that start with Vertex Columbus have odd-numbered indices.
+Since the edge iterator only produces even-index edges, the example code will
+fail to process Vertex Columbus. So, to ensure that all vertices are added to the
+list, we add processing for the dual edge to the main loop:
  
 	int maxEdgeIndex = tin.getMaximumEdgeAllocationIndex();
 	boolean[] visited = new boolean[maxEdgeIndex + 1];
