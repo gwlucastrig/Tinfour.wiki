@@ -50,7 +50,23 @@ the higher value is always one greater than its counterpart.
 Because the index values uniquely identify each edge component, they can be useful
 for any application code that needs to navigate the network keep track of which
 edges it has traversed or otherwise processed.  We'll look at the use
-of the edge index in more detail in the example below.
+of the edge index in more detail in the examples below.
+
+Before beginning the examples, though, I need to say something about the
+way edges are accessed by Tinfour-based applications. In Tinfour, edges are 
+represented using IQuadEdge, a Java interface which is implemented by all
+of the Tinfour edge-related classes. The IQuadEdge interface defines several methods.
+The ones of primary concern for this discussion are given in the table below.
+
+
+| Method     | Type                | Desciption                                     |
+| ---------- | ------------------- | ---------------------------------------------- |
+| getIndex() | int                 |  Gets the unique index associated with an edge |
+| getA()     | Vertex              |  Gets the initial vertex of an edge            |
+| getB()     | Vertex              |  Gets the second (final) vertex of an edge     |
+| getDual()  | IQuadEdge           |  Gets the counterpart edge                     |
+| pinwheel() | Iterable<IQuadEdge> |  Produces all edges connecting to Vertex A     |
+ 
 
 ## Iterators
 In the Java programming language, an Iterator is an interface that permits
@@ -152,12 +168,12 @@ are not surrounded by neighbors on all sides, they don't really qualify as
 local maximums.  
 
 ## Putting It All Together
-Now that we've discussed edge iterators and the Tinfour edge-indexing scheme,
+Now that we've covered edge iterators and the Tinfour edge-indexing scheme,
 we're ready for a fully realized example.  The IncrementalTin class implements
 a method called getVertices() that extracts the vertices from the TIN.
 Let's see how that method could be written.
 
-First, we start with a fragment that definitely produces a wrong result:
+First, we'll start with a fragment that produces a wrong result:
 
 	ArrayList<Vertex> vertexList = new ArrayList<>();
     for(IQuadEdge edge: tin.edges()){
@@ -183,10 +199,11 @@ adding it:
 
 The problem with this approach is that the contains() method searches
 a list in a linear fashion. For a TIN containing N vertices, the 
-number of operations to perform these checks is proportional to N-squared.
-So as the vertex count becomes large, the operation count becomes _very_ large
-and the time required to process the loop becomes unacceptably protracted.
-The following code sample avoids excessive overhead by using a boolean array
+number of operations to perform these checks is proportional to N-squared/2.
+So as the vertex count becomes large, the operation count required for the
+contains() method becomes _very_ large. Consequently, the overall run time
+for the loop will increase until it exceeds any reasonable limits.
+The following code sample avoids that overhead by using a boolean array
 to keep track of which edges are "visited", and only adding the vertices
 for edges the first time they are encountered.
  
@@ -236,4 +253,32 @@ list, we add processing for the dual edge to the main loop:
 	  }
 	}
 
+How many operations does it take to collect vertices using the alternate approach?
+A proof in graph theory shows that as the number of vertices in a Delaunay Triangulation
+approaches infinity (or, at least, approaches a comfortably large number), the average number
+of edges connecting to a vertex approaches six. Since the loop performs one pinwheel 
+per vertex recognized, the number of pinwheels for a TIN containing N vertices is just N.
+How many times is the visited array accessed? Each pinwheel operation will produce an
+average of six edges and thus will set a value in the visited array six times. The outer 
+edge iterator produces all edges in the TIN. On average, a Delaunay triangulation 
+of sufficient size includes 3 N vertices.  In each pass through the loop the code checks
+a value of the visited array once for each edge and once for each dual.  Thus the average
+total operation count is 
+	
+|operation    |count   |
+|------------ |------- |
+|pinwheel     |N       |
+|array access |12 N    |
+	
+# Conclusion
+The techniques introduced in this tutorial will simplify the implementation of many
+applications that perform surveys across the collection of vertices and edges 
+embedded in a TIN. The edge iterator allows the construction of loops that process
+the set of all edges in the TIN. The pinwheel iterator provides a simple way
+of performing operations that compare a vertex with its immediate neighbors. 
+
+In Part II of this turorial, we will work through an example of a real-world
+data processing problem that detects anomalous values in a set of Earth-surface
+meteorological reports. Armed with the insights from these two articles, you
+should find it much easier to apply Tinfour to your own applications.
  
