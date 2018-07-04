@@ -123,9 +123,11 @@ provide a convenient way for the loop through the neighbors of each vertex.
 Referring to the diagram above, imagine a case where an application was given the
 starting edge numbered 0. As the diagram below shows, edge 0 connects 
 Vertex Boston to Vertex Prague.  The pinwheel iterator would loop through
-the connecting edges in a wheel-like pattern. And, if we take the perspective
-of the operation as a wheel, then Boston is the hub and each of the connecting
-edges are spokes. Thus, the pinwheel iterator would produce edges as follows:
+the connecting edges in a wheel-like pattern. Thus, if we take the perspective
+of viewing the operation as a wheel, then Boston is the hub and each of the connecting
+edges are the spokes.
+
+The pinwheel iterator would produce edges as follows:
 
 1. Edge 0 from Boston to Prague
 2. Edge 5 from Boston to Vancouver
@@ -256,15 +258,18 @@ list, we add processing for the dual edge to the main loop:
 ### What goes in is not necessarily what comes out
 At first glance, the example of extracting vertices from a TIN may seem a bit contrived.
 After all, if the application code knows which vertices it stored in the TIN, why would
-it need to go through all that work to get back?  The answer is that Tinfour
+it need to go through all that work to get them back out?  The answer is that Tinfour
 implements special handling for cases where two or more input vertices are 
 located at the same position. If, for example, your input vertex set included two
 vertices with identical (or nearly identical) x/y coordinates, Tinfour would combine
 them into a single synthetic vertex represented using a Tinfour class known as 
 the VertexMergerGroup. The VertexMergerGroup is a container class that stores the
-input vertices that triggered its creation and inclusion in the TIN.  So if your
-data includes redundant or conflicting input vertices, you may find that the output
-vertex list from the loop above includes some merged group implementation.
+input vertices that triggered its creation and inclusion in the TIN.  The coincident
+vertices from the input set would not be stored directly in the TIN, but would
+be encapsulated in the VertexMergerGroup which _would_ referenced by the appropriate
+edge objects. So if your data included redundant or conflicting input vertices, 
+you would find that the output vertex list from the loop above includes some
+merged group implementations but not your original vertices (at least not directly).
 
 ### Evaluating the performance of the example
 
