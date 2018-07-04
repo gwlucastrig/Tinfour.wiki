@@ -253,6 +253,21 @@ list, we add processing for the dual edge to the main loop:
 	  }
 	}
 
+### What goes in is not necessarily what comes out
+At first glance, the example of extracting vertices from a TIN may seem a bit contrived.
+After all, if the application code knows which vertices it stored in the TIN, why would
+it need to go through all that work to get back?  The answer is that Tinfour
+implements special handling for cases where two or more input vertices are 
+located at the same position. If, for example, your input vertex set included two
+vertices with identical (or nearly identical) x/y coordinates, Tinfour would combine
+them into a single synthetic vertex represented using a Tinfour class known as 
+the VertexMergerGroup. The VertexMergerGroup is a container class that stores the
+input vertices that triggered its creation and inclusion in the TIN.  So if your
+data includes redundant or conflicting input vertices, you may find that the output
+vertex list from the loop above includes some merged group implementation.
+
+### Evaluating the performance of the example
+
 How many operations does it take to collect vertices using the alternate approach?
 A proof in graph theory shows that as the number of vertices in a Delaunay Triangulation
 approaches infinity (or, at least, approaches a comfortably large number), the average number
