@@ -123,9 +123,9 @@ provide a convenient way for the loop through the neighbors of each vertex.
 Referring to the diagram above, imagine a case where an application was given the
 starting edge numbered 0. As the diagram below shows, edge 0 connects 
 Vertex Boston to Vertex Prague.  The pinwheel iterator would loop through
-the connecting edges in a wheel-like pattern. From that point of view, the vertex labeled 
-Boston is the hub of the wheel and each of the connecting edges are spokes.
-Thus, the pinwheel iterator would produce edges as follows:
+the connecting edges in a wheel-like pattern. And, if we take the perspective
+of the operation as a wheel, then Boston is the hub and each of the connecting
+edges are spokes. Thus, the pinwheel iterator would produce edges as follows:
 
 1. Edge 0 from Boston to Prague
 2. Edge 5 from Boston to Vancouver
@@ -279,6 +279,6 @@ of performing operations that compare a vertex with its immediate neighbors.
 
 In Part II of this turorial, we will work through an example of a real-world
 data processing problem that detects anomalous values in a set of Earth-surface
-meteorological reports. Armed with the insights from these two articles, you
-should find it much easier to apply Tinfour to your own applications.
+meteorological reports. Armed with the insights from this article and its sequel,
+you should find it much easier to apply Tinfour to your own applications.
  
