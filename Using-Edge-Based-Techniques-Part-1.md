@@ -22,8 +22,9 @@ The labels that attach to the vertices are arbitrary as well. They are
 intended to illustrate the ideas in this discussion, but do not
 represent any actual data. In fact, the reason for the choice of city names
 as labels was to avoid confusing them with mathematical variables or
-software elements.  They also emphasize the idea that Tinfour treats 
-vertices as belonging strictly to the domain of the application code.
+software elements.  The use of city names, something which is clearly outside
+the scope of the Tinfour implementation,  also emphasizes the idea that 
+Tinfour treats vertices as belonging strictly to the domain of the application code.
 Tinfour does not adjust or otherwise modify the content of the vertex objects.
 
 [[images/TutorialEdgeBasedTechniques/TinWithCityLabels.png]]
@@ -124,7 +125,7 @@ Referring to the diagram above, imagine a case where an application was given th
 starting edge numbered 0. As the diagram below shows, edge 0 connects 
 Vertex Boston to Vertex Prague.  The pinwheel iterator would loop through
 the connecting edges in a wheel-like pattern. Thus, if we take the perspective
-of viewing the operation as a wheel, then Boston is the hub and each of the connecting
+of viewing the operation as a wheel, then Boston is the hub. Each of the connecting
 edges are the spokes.
 
 The pinwheel iterator would produce edges as follows:
@@ -264,7 +265,7 @@ located at the same position. If, for example, your input vertex set included tw
 vertices with identical (or nearly identical) x/y coordinates, Tinfour would combine
 them into a single synthetic vertex represented using a Tinfour class known as 
 the VertexMergerGroup. The VertexMergerGroup is a container class that stores the
-input vertices that triggered its creation and inclusion in the TIN.  The coincident
+input vertices that triggered its creation.  The coincident
 vertices from the input set would not be stored directly in the TIN, but would
 be encapsulated in the VertexMergerGroup which _would_ referenced by the appropriate
 edge objects. So if your data included redundant or conflicting input vertices, 
@@ -281,9 +282,9 @@ per vertex recognized, the number of pinwheels for a TIN containing N vertices i
 How many times is the visited array accessed? Each pinwheel operation will produce an
 average of six edges and thus will set a value in the visited array six times. The outer 
 edge iterator produces all edges in the TIN. On average, a Delaunay triangulation 
-of sufficient size includes 3 N vertices.  In each pass through the loop the code checks
-a value of the visited array once for each edge and once for each dual.  Thus the average
-total operation count is 
+of sufficient size includes three times as many edges as vertices.  
+In each pass through the loop the code checks a value of the visited array once 
+for each edge and once for each dual.  Thus the average total operation count is 
 	
 |operation    |count   |
 |------------ |------- |
