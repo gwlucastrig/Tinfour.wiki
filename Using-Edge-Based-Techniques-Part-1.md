@@ -14,6 +14,10 @@ Edge iterators allow a Java application to loop through the collection of edges 
 a TIN. Edge indexing provides a way for applications to keep track of which edges 
 it processes.
 
+And, finally, if you would like more information about any of the ideas or software elements
+described in this tutorial, you may find more detail in the document [Data Elements and Algorithms for the Tinfour Libary](http://gwlucastrig.github.io/Tinfour/doc/TinfourAlgorithmsAndDataElements.pdf "Data Elements and Algorithms").
+Also, the Tinfour API documentation is available at [Tinfour API](http://gwlucastrig.github.io/Tinfour/doc/javadoc/ "Javadoc for Tinfour API").
+
 # Concepts
 ## Vertices and Edges
 The picture below show a TIN that was constructed from a small set of vertices
