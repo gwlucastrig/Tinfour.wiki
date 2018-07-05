@@ -47,10 +47,22 @@ In Tinfour, edges are represented using a pair of tightly
 coupled Java objects, one for each direction of traversal. So if an edge connects 
 Vertex A to Vertex B, it will consist of an object linking A to B and a _dual_ object
 that links B to A. In the diagram, the arrows show the direction of traversal.
+If you would like, you can view a Tinfour edge object as actually being one _side_ of the true
+edge that connects two vertices. For that perspective, the dual is just the opposite side
+of the edge object. Each side of the edge links to two other edges to form a triangular circuit.
+The edge vertices are ordered so that the triangle is always to the left
+of the edge. Consequently, the resulting triangles are always taken in counterclockwise order. 
+
 The numbers shown in the diagram are the "edge index" values associated with 
 each of these edge components. A Tinfour edge always has two edge-index values, 
-one for each direction of traversal. The lower value is always an even number,
-the higher value is always one greater than its counterpart.
+one for each direction of traversal (one for each side of the edge). The index values
+are assigned in sequence when the edge object is constructed. The lower value is 
+always an even number, the higher value is always one greater than its counterpart.
+The index values are a key component of the Tinfour memory management scheme and
+are assigned to the edge elements as the TIN is built. Once assigned, the index
+values for an edge will not change. So, unless the composition of the TIN itself
+changes (through a vertex insertion or removal), the edge indices are stable
+and can be used safely by the application.
 
 Because the index values uniquely identify each edge component, they can be useful
 for any application code that needs to navigate the network keep track of which
@@ -60,8 +72,13 @@ of the edge index in more detail in the examples below.
 Before beginning the examples, though, I need to say something about the
 way edges are accessed by Tinfour-based applications. In Tinfour, edges are 
 represented using IQuadEdge, a Java interface which is implemented by all
-of the Tinfour edge-related classes. The IQuadEdge interface defines several methods.
-The ones of primary concern for this discussion are given in the table below.
+of the Tinfour edge-related classes. Tinfour edge elements are based on the
+"quad edge" structure that was popularized by Guibas and Stolfi in 1985.
+The quad edge structure is used in many computational geometry implementations
+in addition to Tinfour. The IQuadEdge interface defines several methods
+that are inspired by the quad-edge definition as well as providing
+elements that are unique to Tinfour. The ones of primary concern 
+for this discussion are given in the table below.
 
 
 | Method     | Type                | Desciption                                     |
@@ -306,4 +323,9 @@ In Part II of this turorial, we will work through an example of a real-world
 data processing problem that detects anomalous values in a set of Earth-surface
 meteorological reports. Armed with the insights from this article and its sequel,
 you should find it much easier to apply Tinfour to your own applications.
+
+# References
+Guibas, L., Stolfi, J (1985). "Primitives for the Manipulation of General Subdivisions
+and the Computation of Voronoi Diagrams", _ACM Transactions on Graphics, Vol. 4, No. 2_,
+April 1985, p 74-123.
  
