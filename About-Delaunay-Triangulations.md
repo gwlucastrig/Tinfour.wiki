@@ -10,7 +10,7 @@ One important characteristic of the Delaunay is that it tends to make "good" cho
 vertices are connected to each other.  In the example above, vertices in the triangulation on the left were connected
 using a relatively unsophisticated technique that simply linked vertices together based on the order
 in which they were added to the network. That's why some of the vertices that are located close together
-tend to be separated by intervening edge. As you can see, the Delaunay did a much better job of connecting
+end up being separated by an intervening edge. As you can see, the Delaunay did a much better job of connecting
 vertices to their nearest neighbors. Another consequence of the Delaunay is that the 
 triangles it produces are, on the whole,  more nearly equilateral than those in other triangulations. For interpolation and data modeling purposes, these "robust" triangles have an advantage 
 over "skinny" triangles in that they tend to provide a more uniform representation of the surface.
