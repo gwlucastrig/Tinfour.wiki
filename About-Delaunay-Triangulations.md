@@ -4,9 +4,18 @@ Given a reasonably large set of unstructured data points, there are many ways to
 
 [[images/AboutTheDelaunay/DelaunayOptimality.png]]
  
-To many people, the arrangement on the right seems more pleasing to the eye than the one on the left. In addition to its aesthetic appeal, the Delaunay Triangulation has a number of favorable properties that were demonstrated by Boris Delaunay in 1934 and other researchers since. One important characteristic of the arrangement is that triangles are specified so that the closest three vertices to any point in their interiors just happen to be the same vertices as those that compose the triangle. For interpolation purposes, this feature means that if we can locate the triangle that contains a point, then the vertices of that triangle will be the most significant ones for performing the interpolation. Also, the triangulated network that the Delaunay produces tends to feature triangles  that, on the whole, are more nearly equilateral than those in other triangulations. In computational geometry and linear algebra, "skinny" triangles tend to give rise to systems that are less stable in numerical applications. By reducing the incidence of skinny triangles, the Delaunay criterion produces an arrangement that is better suited to analysis using floating-point calculations.
+To many people, the arrangement on the right seems more pleasing to the eye than the one on the left. In addition to its aesthetic appeal, the Delaunay Triangulation has a number of favorable properties that were demonstrated by Boris Delaunay in 1934 and other researchers since. 
 
-It turns out that the Delaunay Triangulation is closely related to another important structure in computational geometry, the Voronoi Diagram. In fact, some algorithms use the Delaunay as an intermediate form when producing Voronoi Diagrams.  
+One important characteristic of the Delaunay is that it tends to make "good" choices about which
+vertices are connected to each other.  In the example above, vertices in the triangulation on the left were connected
+using a relatively unsophisticated technique that simply linked vertices together based on the order
+in which they were added to the network. That's why some of the vertices that are located close together
+tend to be separated by intervening edge. As you can see, the Delaunay did a much better job of connecting
+vertices to their nearest neighbors. Another consequence of the Delaunay is that the 
+triangles it produces are, on the whole,  more nearly equilateral than those in other triangulations. For interpolation and data modeling purposes, these "robust" triangles have an advantage 
+over "skinny" triangles in that they tend to provide a more uniform representation of the surface.
+In particular, the robust triangles tend to result in more gradual changes in slope when computed 
+across the edges than the skinny triangles.
 
-The many uses of both the Delaunay Triangulation and Voronoi Diagram are beyond the scope of this wiki. If you are interested in learning more, I encourage you to search the web for more information about these truly remarkable
+The many uses of both the Delaunay Triangulation are beyond the scope of this wiki. If you are interested in learning more, I encourage you to search the web for more information about this truly remarkable
 structures.
