@@ -6,10 +6,10 @@ is the "Delaunay Triangulation".  Because having a high-level understanding of t
 Delaunay Triangulation is advantageous when using the Tinfour software, this article
 will provide a brief discussion of the subject.  The Delaunay Triangulation is an important
 topic in graph theory and widely documented on the Internet. Readers desiring more 
-details will find that additional information is readily available. 
+detail will find that additional information is readily available. 
 
 # An Optimal Triangulation
-Given a reasonably large set of arbitrarily distributed data points, there are many ways
+Given a set of arbitrarily distributed data points, there are many ways
 to organize them in a triangular mesh. But not all possible triangle meshes provide
 a favorable representation of the spatial relationships between points.
 How do we decide which vertices to connect in such a way as to obtain an 
@@ -18,7 +18,7 @@ based on a principle known as "the Delaunay criterion". The Delaunay
 criterion specifies a rule for using geometric considerations to determine 
 whether a pair of neighboring triangles represents an optimal choice of connections.
 When a pair fails to meet the criterion, the connections are reorganized so that
-they are "Delaunay compliant". The process continues until all triangles in the mesh
+they are "Delaunay conformant". The process continues until all triangles in the mesh
 meet the Delaunay criterion. In the end, the process creates a mesh that has
 a number of attractive and useful features and is optimal in many regards.  
 
@@ -38,8 +38,9 @@ vertices are connected to each other.  In the example above, vertices in the tri
 using a relatively unsophisticated technique that simply linked vertices together based on the order
 in which they were added to the network. That's why some of the vertices that are located close together
 end up being separated by an intervening edge. As you can see, the Delaunay did a much better job of connecting
-vertices to their nearest neighbors. Another consequence of the Delaunay is that the 
-triangles it produces are, on the whole,  more nearly equilateral than those in other triangulations. For interpolation and data modeling purposes, these "robust" triangles have an advantage 
+vertices to their nearby neighbors. Another consequence of the Delaunay is that the 
+triangles it produces are, on the whole, more nearly equilateral than those in other triangulations. 
+For interpolation and data modeling purposes, these "robust" triangles have an advantage 
 over "skinny" triangles in that they tend to provide a more uniform representation of the surface.
 In particular, the robust triangles tend to result in more gradual changes in slope when computed 
 across the edges than the skinny triangles.
@@ -73,10 +74,9 @@ the definition of the Delaunay criterion. Specifically, a triangulation is
 
   1.  All triangules formed by the mesh are non-degenerate. That is, no set of three collinear
       points is linked together into a single triangle. Such a triangle would have
-	  a zero area and a resulting circumcirle of infinite radius.
+      a zero area and a resulting circumcirle of infinite radius.
   2.  All triangles in the mesh produce a circumcircle which does not contain
-      any other vertices from the mesh except for the three vertices that define
-	  the triangle.
+      any other vertices from the mesh except for the three vertices that define the triangle.
 
 The second item is the key to the Delaunay Triangulation. Consider the figure below
 which shows triangle with vertices A, B, and C, with vertex D lying outside the
@@ -93,7 +93,6 @@ triangle BCD.
 
 [[images/AboutTheDelaunay/VertexInsideCircumcircle.png]]
 
-
 ### Restoring Delaunay Optimality
 So how can we correct the network to restore Delaunay Optimality?  In the figure above,
 the edge BC seems to be the source of the problem.  What if we were to break the link 
@@ -105,7 +104,7 @@ ABD nor does vertex B fall with the circumcircle of Triangle ADC.
 
 The operation where a the common edge between two adjacent triangles triangles is
 relinked is sometimes called a "flip".  The earliest Delaunay Triangulation 
-algorithms were all based on using flip operations (see Lawson 1978).
+algorithms were all based on using flip operations (see Lawson 1977).
 Since then, more sophisticated approaches have been developed.
 
 When a vertex is inserted into a TIN, there is nothing preventing it from
