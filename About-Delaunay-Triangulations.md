@@ -2,8 +2,8 @@
 
 # Introduction
 The primary structure created by the [Tinfour software project](https://github.com/gwlucastrig/Tinfour) 
-is the "Delaunay Triangulation".  Because having a high-level understanding of the 
-Delaunay Triangulation is advantageous when using the Tinfour software, this article
+is the "Delaunay Triangulation".  Because it is advantageous to have a high-level understanding
+of the Delaunay Triangulation when using the Tinfour software, this article
 will provide a brief discussion of the subject.  The Delaunay Triangulation is an important
 topic in graph theory and widely documented in published literature on the Web.
 Readers desiring more detail will find that additional information is readily available. 
@@ -111,7 +111,12 @@ Since then, more sophisticated approaches have been developed.
 When a vertex is inserted into a TIN, there is nothing preventing it from
 falling into more than one circumcircle.  In such cases, more than
 one edge may require flipping.  An example of a case where a single
-insertion requires multiple edge modifications is shown below.
+insertion requires multiple edge modifications is provided below.
+The image on the left shows the original TIN before the insertion point
+was added to the structure. The image on the right shows the resulting
+network with both additional and modified edges. The light green line segments in the 
+image show where edges from the original structure were flipped
+to create the new structure.
 
 [[images/AboutTheDelaunay/TinModified.png]]
 
