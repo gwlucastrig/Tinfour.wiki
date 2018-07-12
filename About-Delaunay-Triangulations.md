@@ -28,7 +28,7 @@ conforms to the Delaunay criterion.
 
 [[images/AboutTheDelaunay/DelaunayOptimality.png]]
  
-To many people, the arrangement on the right seems more pleasing visually than the one on the left.
+To many people, the arrangement on the right appears more pleasing than the one on the left.
 In addition to its aesthetic appeal, the Delaunay Triangulation has a number of favorable properties 
 that were demonstrated by Boris Delaunay in 1934 and other researchers since. 
 
