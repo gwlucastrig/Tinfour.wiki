@@ -5,8 +5,8 @@ The primary structure created by the [Tinfour software project](https://github.c
 is the "Delaunay Triangulation".  Because having a high-level understanding of the 
 Delaunay Triangulation is advantageous when using the Tinfour software, this article
 will provide a brief discussion of the subject.  The Delaunay Triangulation is an important
-topic in graph theory and widely documented on the Internet. Readers desiring more 
-detail will find that additional information is readily available. 
+topic in graph theory and widely documented in published literature on the Web.
+Readers desiring more detail will find that additional information is readily available. 
 
 # An Optimal Triangulation
 Given a set of arbitrarily distributed data points, there are many ways
@@ -59,7 +59,7 @@ circumcircles are shown in the figure below.
 
 [[images/AboutTheDelaunay/CircumcircleSizes.png]]
 
-From the figure, a couple of characteristics of the circumcircle are immediately apparent:
+From the figure, a few characteristics of the circumcircle are immediately apparent:
 
   1. Skinny triangles produce larger circumcircles than robust triangles
      of a similar size.
@@ -67,6 +67,7 @@ From the figure, a couple of characteristics of the circumcircle are immediately
      covered by the triangle is proportionally larger than it is for robust triangles.
   3. The center of a circumcircle does not necessarily lie in the interior
      of the associated triangle.
+  4. As its name implies, the circumcircle entirely encloses its associated triangle.
 
 With those characteristics in mind, we will see that circumcircles play a key role in
 the definition of the Delaunay criterion. Specifically, a triangulation is 
@@ -128,6 +129,6 @@ truly remarkable structure.
 Delaunay, Boris (1934). "Sur la sphère vide", 
 _Otdelenie Matematicheskikh i Estestvennykh Nauk 7_, p. 793–800
 
-Lawson, C.L. (1977). “Software for C1 surface interpolation”, 
+Lawson, C.L. (1977). “Software for C<sup>1</sup> surface interpolation”, 
 _Mathematical Software III_, Rice, J.R. ed., pages 161-194, Academic Press, NY.
  
