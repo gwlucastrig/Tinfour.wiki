@@ -29,24 +29,32 @@ conforms to the Delaunay criterion.
 [[images/AboutTheDelaunay/DelaunayOptimality.png]]
  
 To many people, the arrangement on the right appears more pleasing than the one on the left.
-In addition to its aesthetic appeal, the Delaunay Triangulation has a number of favorable properties 
-that were demonstrated by Boris Delaunay in 1934 and other researchers since. 
+The image on the right is an example of a Delaunay Triangulation. In addition to its aesthetic appeal,
+the Delaunay has a number of favorable properties that were demonstrated by Boris Delaunay
+in 1934 and other researchers since. 
 
 ## Advantages of the Delaunay Triangulation
 One important characteristic of the Delaunay is that it tends to make "good" choices about which
-vertices are connected to each other.  In the example above, vertices in the triangulation on the left were connected
-using a relatively unsophisticated technique that simply linked vertices together based on the order
-in which they were added to the network. That's why some of the vertices that are located close together
-end up being separated by an intervening edge. As you can see, the Delaunay did a much better job of connecting
-vertices to their nearby neighbors. Another consequence of the Delaunay is that the 
-triangles it produces are, on the whole, more nearly equilateral than those in other triangulations. 
+vertices are connected to each other.  In both the examples above, vertices were produced using
+a random process and added to the triangulations one at a time.
+In the triangulation on the left, the vertices were linked together based solely on the order
+in which they were received. The assembly process made no effort to optimize
+the arrangement. That's why some of the vertices that are located close together
+ended up being separated by an intervening edge. In contrast, the triangulation on the right 
+established links based on the Delaunay criterion. As you can see, it did a much better
+job of connecting vertices to their neighbors so that proximity relationships were preserved. 
+
+Another consequence of the Delaunay is that the triangles it produces are,
+on the whole, more nearly equilateral than those in non-optimal triangulations. 
 For interpolation and data modeling purposes, these "robust" triangles have an advantage 
 over "skinny" triangles in that they tend to provide a more uniform representation of the surface.
-In particular, the robust triangles tend to result in more gradual changes in slope when computed 
-across the edges than the skinny triangles.
+In particular, the robust triangles result in more gradual changes in slope
+across the edges than the skinny triangles. And because there is a smoother transition across
+edges, interpolated surfaces from Delaunay conforming triangulations tend to have better continuity
+properties than those from non-optimal triangulations.
 
 ## Understanding the Delaunay criterion
-It is perfectly reasonable to use software tools based on the Delaunay Triangulation
+It is perfectly fine to use software tools based on the Delaunay Triangulation
 without being overly concerned about the nature of the underlying Delaunay criterion.
 But, for those who are interested, let's take a look at the principles at the 
 foundation of the technique.
@@ -61,13 +69,14 @@ circumcircles are shown in the figure below.
 
 From the figure, a few characteristics of the circumcircle are immediately apparent:
 
-  1. Skinny triangles produce larger circumcircles than robust triangles
+  1. As its name implies, the circumcircle entirely encloses its associated triangle
+  2. Skinny triangles produce larger circumcircles than robust triangles
      of a similar size.
-  2. In skinny triangles the portion of the area of the circle not 
+  3. In skinny triangles the portion of the area of the circle not 
      covered by the triangle is proportionally larger than it is for robust triangles.
-  3. The center of a circumcircle does not necessarily lie in the interior
-     of the associated triangle.
-  4. As its name implies, the circumcircle entirely encloses its associated triangle.
+  4. The center of a circumcircle does not necessarily lie in the interior
+     of the associated triangle. So the region encompassed by a large circumcircle
+     may extend far beyond the region defined by its associated triangle.
 
 With those characteristics in mind, we will see that circumcircles play a key role in
 the definition of the Delaunay criterion. Specifically, a triangulation is 
@@ -81,7 +90,7 @@ the definition of the Delaunay criterion. Specifically, a triangulation is
 
 The second item is the key to the Delaunay Triangulation. Consider the figure below
 which shows triangle with vertices A, B, and C, with vertex D lying outside the
-circumcircle of Triangle ABC. If we link together vertices to add triangle BCD,
+circumcircle of Triangle ABC. If we link together vertices to add triangle CBD,
 the resulting network will be optimal from the perspective of the Delaunay criterion.
   
 [[images/AboutTheDelaunay/VertexOutsideCircumcircle.png]]
@@ -90,7 +99,7 @@ If, however, we were to position vertex D so that it was inside the circumcircle
 of Triangle ABC, the resulting triangulated network would not be Delaunay 
 optimal. As the figure below illustrates, not only would vertex D be inside 
 the circumcircle for ABC, but vertex A would be inside the circumcircle for
-triangle BCD.
+triangle CBD.
 
 [[images/AboutTheDelaunay/VertexInsideCircumcircle.png]]
 
@@ -99,12 +108,12 @@ So how can we correct the network to restore Delaunay Optimality?  In the figure
 the edge BC seems to be the source of the problem.  What if we were to break the link 
 between CB and instead connect edges A and D?  As the figure below shows, Delaunay
 optimality is restored. Vertex C does not fall with the circumcircle of triangle 
-ABD nor does vertex B fall with the circumcircle of Triangle ADC.
+ABD nor does vertex B fall with the circumcircle of triangle CAD.
 
 [[images/AboutTheDelaunay/VertexRelinked.png]]
 
-The operation where a the common edge between two adjacent triangles triangles is
-relinked is sometimes called a "flip".  The earliest Delaunay Triangulation 
+The operation that switches the common edge between two adjacent triangles
+is sometimes called a "flip".  The earliest Delaunay Triangulation 
 algorithms were all based on using flip operations (see Lawson 1977).
 Since then, more sophisticated approaches have been developed.
 
@@ -122,7 +131,7 @@ to create the new structure.
 
 # Conclusion
 The Delaunay Triangulation provides the foundation for the Tinfour software library
-and many, many other software packages that perform surface analysis applications.
+and many other software packages that perform surface analysis applications.
 In this paper we briefly considered some of the underlying ideas of the
 Delaunay Triangulation and gave a high-level view of how it is specified.
 A complete discussion of the uses and extensions of the Delaunay Triangulation
