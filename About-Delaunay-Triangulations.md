@@ -5,7 +5,7 @@ The primary structure created by the [Tinfour software project](https://github.c
 is the "Delaunay Triangulation".  Because it is advantageous to have a high-level understanding
 of the Delaunay Triangulation when using the Tinfour software, this article
 will provide a brief discussion of the subject.  The Delaunay Triangulation is an important
-topic in graph theory and widely documented in published literature on the Web.
+topic in graph theory and widely documented in published literature and on the Web.
 Readers desiring more detail will find that additional information is readily available. 
 
 # An Optimal Triangulation
