@@ -115,7 +115,7 @@ ABD nor does vertex B fall with the circumcircle of triangle CAD.
 The operation that switches the common edge between two adjacent triangles
 is sometimes called a "flip".  The earliest Delaunay Triangulation 
 algorithms were all based on using flip operations (see Lawson 1977).
-Since then, more sophisticated approaches have been developed (Su, et al., 1996).
+Since then, more sophisticated approaches have been developed (see Su 1996).
 
 When a vertex is inserted into a TIN, there is nothing preventing it from
 falling into more than one circumcircle.  In such cases, more than
