@@ -105,9 +105,9 @@ triangle CBD.
 
 ### Restoring Delaunay Optimality
 So how can we correct the network to restore Delaunay Optimality?  In the figure above,
-the edge BC seems to be the source of the problem.  What if we were to break the link 
-between CB and instead connect edges A and D?  As the figure below shows, Delaunay
-optimality is restored. Vertex C does not fall with the circumcircle of triangle 
+the edge CB seems to be the source of the problem.  What if we were to break the link 
+between vertices C and B and instead create an edge from A to D?  As the figure below shows,
+Delaunay optimality is restored. Vertex C does not fall with the circumcircle of triangle 
 ABD nor does vertex B fall with the circumcircle of triangle CAD.
 
 [[images/AboutTheDelaunay/VertexRelinked.png]]
@@ -115,7 +115,7 @@ ABD nor does vertex B fall with the circumcircle of triangle CAD.
 The operation that switches the common edge between two adjacent triangles
 is sometimes called a "flip".  The earliest Delaunay Triangulation 
 algorithms were all based on using flip operations (see Lawson 1977).
-Since then, more sophisticated approaches have been developed.
+Since then, more sophisticated approaches have been developed (Su, et al., 1996).
 
 When a vertex is inserted into a TIN, there is nothing preventing it from
 falling into more than one circumcircle.  In such cases, more than
@@ -145,4 +145,6 @@ _Otdelenie Matematicheskikh i Estestvennykh Nauk 7_, p. 793–800
 
 Lawson, C.L. (1977). “Software for C<sup>1</sup> surface interpolation”, 
 _Mathematical Software III_, Rice, J.R. ed., pages 161-194, Academic Press, NY.
+
+Su, P., Drysdale, R. (1996). “A comparison of sequential Delaunay triangulation algorithms”, _Computational Geometry 7 (1997)_, p. 361-385
  
