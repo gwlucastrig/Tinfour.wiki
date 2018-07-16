@@ -49,19 +49,27 @@ Vertex A to Vertex B, it will consist of an object linking A to B and a _dual_ o
 that links B to A. In the diagram, the arrows show the direction of traversal.
 If you would like, you can view a Tinfour edge object as actually being one _side_ of the true
 edge that connects two vertices. For that perspective, the dual is just the opposite side
-of the edge object. Each side of the edge links to two other edges to form a triangular circuit.
-The edge vertices are ordered so that the triangle is always to the left
-of the edge. Consequently, the resulting triangles are always taken in counterclockwise order. 
+of the edge object. 
+
+If you follow the direction of the arrows in the diagram above,
+you can see that the triangles are all specified so that the 
+interior "sides" of the edges are traversed in a counterclockwise order.
+By design, Tinfour always constructs edges so that the resulting triangles
+are placed to the left side of the edge. The counterclockwise ordering
+is a natural consequence of this specification.
 
 The numbers shown in the diagram are the "edge index" values associated with 
 each of these edge components. A Tinfour edge always has two edge-index values, 
 one for each direction of traversal (one for each side of the edge). The index values
-are assigned in sequence when the edge object is constructed. The lower value is 
-always an even number, the higher value is always one greater than its counterpart.
+are assigned in sequence when the edge object is constructed. The lower of the two
+index values is always an even number. The higher value of the pair is always assigned
+an index one greater than its dual.
+
 The index values are a key component of the Tinfour memory management scheme and
-are assigned to the edge elements as the TIN is built. Once assigned, the index
-values for an edge will not change. So, unless the composition of the TIN itself
-changes (through a vertex insertion or removal), the edge indices are stable
+are designed so that they can also be utilized by applications that use the
+Tinfour package.  The are assigned as edges are built.  And, as long as the 
+application doesn't do something to change the structure of the TIN (such as 
+adding or removing vertices), they will not change. Thus the edge indices are stable
 and can be used safely by the application.
 
 Because the index values uniquely identify each edge component, they can be useful
@@ -142,25 +150,41 @@ temperature data from a set of weather stations, the user might want to know whi
 readings represented local maximums. For that purpose, the pinwheel iterator would
 provide a convenient way for the loop through the neighbors of each vertex.
 
-Referring to the diagram above, imagine a case where an application was given the
-starting edge numbered 0. As the diagram below shows, edge 0 connects 
-Vertex Boston to Vertex Prague.  The pinwheel iterator would loop through
-the connecting edges in a wheel-like pattern. Thus, if we take the perspective
-of viewing the operation as a wheel, then Boston is the hub. Each of the connecting
-edges are the spokes.
+In the diagram above, the labeled arrows shows both the index and direction
+of traversal for the "sides" of the edges that made up the mesh. Now imagine a case
+where an application needs to loop through all the edges that link to the
+vertex labeled "Boston". If it had some mechanism for finding just one of the edges
+(perhaps by using an edge iterator), it could loop through all the others
+using the pinwheel iterator.
 
-The pinwheel iterator would produce edges as follows:
+In the diagram, edge zero links Vertex Boston to Vertex Prague. The IQuadEdge interface
+defines a method called "pinwheel()" that constructs an instance of a pinwheel iterator.
+That iterator lets a Java application loop through each adjacent vertex in a wheel-like
+pattern.
+
+The figure shown below shows just the subsection of the larger triangulated mesh
+that would be relevant to a pinwheel iterator for Vertex Boston, starting at 
+edge zero. Most of the directional arrows from the diagram above have been 
+removed from the figure. It shows only those arrows that correspond to the IQuadEdge
+objects produced by the pinwheel iterator. The circular loop shows the direction
+of traversal.  Thus, if we take the perspective of viewing the operation as
+following a wheel-like patterm then Boston is the hub. And each connecting edge
+can be viewed as spokes.
+
+[[images/TutorialEdgeBasedTechniques/TinWithLoop.png]]
+
+Referring to the figure above, the pinwheel iterator would produce edges as follows:
 
 1. Edge 0 from Boston to Prague
 2. Edge 5 from Boston to Vancouver
 3. Edge 6 from Boston to Columbus
 4. Edge 15 from Boston to Rio de Janeiro
 
-
-[[images/TutorialEdgeBasedTechniques/TinWithLoop.png]]
-
-If temperature values were stored as the z coordinate for each vertex in the collection,
-the following loop would detect local maximums:
+### Finding local maximum values using the pinwheel iterator
+Now let's return to our example of an application that searches for local maximum
+values. It we stored data for temperature values as the z coordinate of a set of
+vertices in a collection of weather observations, the following loop would
+detect local maxima:
 
     for (IQuadEdge edge : tin.edges()) {
       Vertex hub = edge.getA(); // the initial vertex of edge e
@@ -221,15 +245,18 @@ adding it:
       }
     }
 
-The problem with this approach is that the contains() method searches
+The problem with this approach is that the ArrayList contains() method searches
 a list in a linear fashion. For a TIN containing N vertices, the 
-number of operations to perform these checks is proportional to N-squared/2.
+number of operations to perform these repeated linear searches is proportional to N-squared.
 So as the vertex count becomes large, the operation count required for the
 contains() method becomes _very_ large. Consequently, the overall run time
-for the loop will increase until it exceeds any reasonable limits.
+for the loop will increase until it exceeds the limits of available processing
+time or, at least, the limits of our patience.
+
 The following code sample avoids that overhead by using a boolean array
 to keep track of which edges are "visited", and only adding the vertices
-for edges the first time they are encountered.
+for edges the first time they are encountered. It accomplishes that
+by using the edge index as the index into the visited array.
  
     int maxEdgeIndex = tin.getMaximumEdgeAllocationIndex();
     boolean[] visited = new boolean[maxEdgeIndex + 1];
