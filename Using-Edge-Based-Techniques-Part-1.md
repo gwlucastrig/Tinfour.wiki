@@ -138,10 +138,9 @@ indices for both sides of the edge, you could do so by accessing the dual
 			System.out.format("Edge %4d %4d %n", edge.getIndex(), dual.getIndex()); 
 		}
 
-The examples above use a Java interface named IQuadEdge which is defined by the
-Tinfour package. Each side of the edge-object-pair consists of an object that
-implements IQuadEdge. These implementations are symmetrical and transitive. So, if you
-get the dual of an edge, then the dual of the dual is the original edge.
+The examples above use the IQuadEdge that was introduced above. Each side of the edge-object-pair
+consists of an object that implements IQuadEdge. These implementations are symmetrical and transitive.
+So, if you get the dual of an edge, then the dual of the dual is the original edge.
 
 ### The Pinwheel Iterator
 Sometimes, an application needs to be able to compare one vertex to all the other vertices
