@@ -8,7 +8,7 @@ much of it was too technical for readers who weren't already familiar with the
 applications of the CDT. So, to supplement that information, this wiki entry provides a high-level introduction to
 the ideas and uses of the Constrained Delaunay Triangulation. 
 
-The Delaunay criterion defines a rule that allows systems like Tinfour
+The [Delaunay criterion](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations) defines a rule that allows systems like Tinfour
 to organize unstructured sample points (vertices) into a 
 triangular mesh that is optimal in many regards.  Part of the process
 of building that mesh involves selecting which vertices are connected
