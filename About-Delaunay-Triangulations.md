@@ -1,5 +1,3 @@
-**Under Construction -- Updates and Corrections Coming Soon**
-
 # Introduction
 The primary structure created by the [Tinfour software project](https://github.com/gwlucastrig/Tinfour) 
 is the "Delaunay Triangulation".  Because it is advantageous to have a high-level understanding
