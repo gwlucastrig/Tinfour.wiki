@@ -303,7 +303,10 @@ The following relationships hold.
 
 [[images/IntroductionToNaturalNeighborInterpolation/image012.png]]
 
-What these equations tell us is that the lambda factors
+That these equations so closely resemble the equation that was
+given above for the weighted-average for the natural-neighbor interpolation
+is no accident.  In fact, they are the basis for the justification of
+that interpolation.  What these equations tell us is that the lambda factors
 provide a way of combining the set of coordinates of the neighbor points to
 produce the x and y coordinates of the query point. These factors are all
 based on the fundamental geometry of the sample and query positions. And they
