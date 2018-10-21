@@ -45,7 +45,7 @@ support extrapolation. If we were to zoom out on the map shown above,
 eventually we would encounter a convex outer boundary of the data set.
 
 Second, when we think about natural-neighbor interpolation, it
-is useful to separate the *position *of the samples from the *value*
+is useful to separate the *position* of the samples from the *value*
 of the samples. In the example above, I chose temperature as the phenomenon of
 interest because uses a completely different unit system and coordinate scale
 than the Cartesian coordinates of the sample point positions. That choice
@@ -160,8 +160,7 @@ results of an insertion.
 [[images/IntroductionToNaturalNeighborInterpolation/image003.png]]
 
 # The Interpolation
-
-In the panel to the right of Figure 3, the polygon with the
+In the panel to the right of the figure above, the polygon with the
 lighter tint represents the cell introduced to the Voronoi diagram through the
 insertion the query point. In Sibson's terminology, the samples in the
 adjacent polygons are the natural neighbors of the query point. These are the
@@ -201,15 +200,11 @@ interpolation is just
 
 [[images/IntroductionToNaturalNeighborInterpolation/image006.png]]
 
-Where
-
-[[images/IntroductionToNaturalNeighborInterpolation/image007.png]]
-
-is an estimated value for the surface at the query position given by **u** .
+Where [[images/IntroductionToNaturalNeighborInterpolation/image007.png]] is an estimated value
+for the surface at the query position given by **u** .
 
 To make this abstract expression of the natural-neighbor interpolation a bit more concrete, 
 let's attach some numbers to the equation for [[images/IntroductionToNaturalNeighborInterpolation/image008.png]].
-
 The values in the figure below show the intermediate products obtained when
 performing an interpolation for the query point used in this example. The
 fractional weights for each sample are taken in clockwise order starting at the
@@ -222,7 +217,6 @@ the natural-neighbor interpolant at the query points shown in the figure.
 [[images/IntroductionToNaturalNeighborInterpolation/image009.png]]
 
 ## Strengths of the Natural-Neighbor Interpolation
-
 One advantage of Sibson's approach is that the lambda
 parameters are completely independent of any choice of unit or measure that is
 used for the sample point coordinates. It doesn't matter if they are given in parsecs
@@ -255,7 +249,6 @@ Interpolator, which results in a somewhat lower temperature of 12.96 degrees.
 [[images/IntroductionToNaturalNeighborInterpolation/image010.png]]
 
 ## Weaknesses in the Natural-Neighbor Interpolation
-
 One of the weaknesses of the natural-neighbor interpolation
 is that, while the surface it produces is continuous everywhere within its
 domain, the slope is not. In the examples above, we looked at the insertion of
@@ -278,8 +271,7 @@ techniques are beyond the scope of this article, but are widely described on
 the web.
 
 # Why it Works
-
-At this point, I've show the results of the natural-neighbors
+At this point, I've shown the results of the natural-neighbors
 technique plotted in the temperature plot of the Mediterranean Basin and
 presented some visual evidence that the interpolation works. But, as you
 consider the underlying technique for constructing area-weighting factors, you
@@ -302,7 +294,7 @@ follows" (Sibson, 1981, p. 28).
 
 Basically, the lambda weights that are calculated by
 inserting a query point into a Voronoi Diagram have the property that they can
-be used to produce the* exact* coordinates of the query point. Sibson
+be used to produce the *exact* coordinates of the query point. Sibson
 showed that for query position.
 
 [[images/IntroductionToNaturalNeighborInterpolation/image011.png]]
@@ -322,7 +314,6 @@ an estimate of the *value* at the query position. That is just what the natural-
 interpolation accomplishes.
 
 ## Natural Neighbors and Generalized Barycentric Coordinates
-
 Although Sibson did not use the term, other authors have
 pointed out that the natural neighbors' lambda weights are actually an example
 of generalized Barycentric coordinates (Bobach, 2009, p. 7). Although
@@ -334,7 +325,6 @@ and provide the basis for some implementations of rubber sheeting tools for
 aerial photographs and map products in Geographic Information Systems.
 
 ## The Tinfour Software Project's Implementation of Natural Neighbors
-
 Readers who are familiar with software implementation issues
 may have wondered about the requirement to insert the query point into the
 Voronoi Diagram to obtain an interpolated value. Doing so would change the
@@ -358,7 +348,6 @@ interpolator. Sibson praises his work twice in the article (Sibson, 1981, p.
 31, p. 33).
 
 # Conclusion
-
 Since the publication of the "Brief Introduction" in 1981, natural-neighbor
 interpolation has been discussed in scores of research papers and implemented
 in dozens of publically available software systems. Some authors have extended
@@ -370,7 +359,6 @@ interpolation useful in trying to understand whether it is appropriate to your
 own requirements and, if so, in applying it effectively.
 
 # References
-
 Amidror, Isaac (2002). Scattered data interpolation methods
 for electronic imaging systems: a survey. *Journal of Electronic Imaging*,
 April 2002, 11(2).
