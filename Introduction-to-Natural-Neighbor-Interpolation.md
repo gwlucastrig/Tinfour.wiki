@@ -13,7 +13,7 @@ Despite its advantages, the natural-neighbors technique is
 often overlooked. This article will attempt to help remedy that situation by
 providing background on the technique, describing its strengths and weaknesses,
 and giving examples of its application. The method of natural neighbors is one
-of the main interpolator implementations in the Tinfour software package. It is
+of the main interpolator implementations in the [Tinfour software project](https://github.com/gwlucastrig/Tinfour). It is
 also provided as a feature of ArcGIS, GRASS GIS, SADA GIS, MATLAB, and other
 major applications. Users who wish to gain experience with the technique may do
 so by exploring these systems.
