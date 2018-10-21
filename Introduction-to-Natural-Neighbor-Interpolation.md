@@ -64,13 +64,13 @@ In the article, Mr. Sibson touches on his rationale for characterizing his
 technique as "natural" with the following description:
 
 
-All interpolation methods involve to some extent the idea that the 
-value of the interpolant at a point should depend more on data values
-at nearby data sites than at distant ones. In natural-neighbor interpolation
-the idea of 'neighbor' in a spatial configuration is formalized in a natural way
-and made quantitative, and the properties of the method depend on an apparently
-new geometric identity relating this quantitative measure of 'neighborliness'
-to position (Sibson, 1981, p. 25).
+> All interpolation methods involve to some extent the idea that the 
+> value of the interpolant at a point should depend more on data values
+> at nearby data sites than at distant ones. In natural-neighbor interpolation
+> the idea of 'neighbor' in a spatial configuration is formalized in a natural way
+> and made quantitative, and the properties of the method depend on an apparently
+> new geometric identity relating this quantitative measure of 'neighborliness'
+> to position (Sibson, 1981, p. 25).
 
 The idea that the natural-neighbor interpolation derives
 from fundamental geometric principles and not through an artificial construct is
@@ -327,7 +327,7 @@ Although Sibson did not use the term, other authors have
 pointed out that the natural neighbors' lambda weights are actually an example
 of generalized Barycentric coordinates (Bobach, 2009, p. 7). Although
 Barycentric coordinates have been used by physicists and mathematicians for
-more than a hundred years (Mobius, 1827), they have become much more widely
+more than a hundred years (Möbius, 1827), they have become much more widely
 known since Sibson's paper due to their use in computer graphics and imaging. For
 example, Barycentric coordinates are often used in image-morphing techniques
 and provide the basis for some implementations of rubber sheeting tools for
@@ -383,7 +383,7 @@ October 2018.
 Bowyer, Adrian (1981). Computing Dirichlet tessellations. *The
 Compute Journal 24(2),* p. 162-166.
 
-Mobius, A. F. (1827). *Der barycentrische Calcul*.
+Möbius, A. F. (1827). *Der barycentrische Calcul*.
 Johann Ambrosius Barth, Leipzig.
 
 Sibson, R. (1980). A vector identity for the Dirichlet tessellation.&nbsp;*Mathematical
