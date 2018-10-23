@@ -220,7 +220,7 @@ the natural-neighbor interpolant at the query points shown in the figure.
 One advantage of Sibson's approach is that the lambda
 parameters are completely independent of any choice of unit or measure that is
 used for the sample point coordinates. It doesn't matter if they are given in parsecs
-or microns... The structure of the Voronoi depends solely on their *relative *positions.
+or microns... The structure of the Voronoi depends solely on their *relative* positions.
 
 A second advantage of the natural-neighbor interpolation is
 that it is resistant to biases that might be introduced due to the way some
@@ -320,9 +320,9 @@ of generalized Barycentric coordinates (Bobach, 2009, p. 7). Although
 Barycentric coordinates have been used by physicists and mathematicians for
 more than a hundred years (Möbius, 1827), they have become much more widely
 known since Sibson's paper due to their use in computer graphics and imaging. For
-example, Barycentric coordinates are often used in image-morphing techniques
+example, Barycentric coordinates are often used in image-morphing for video special effects
 and provide the basis for some implementations of rubber sheeting tools for
-aerial photographs and map products in Geographic Information Systems.
+aerial photographs and georeferenced imagery products in Geographic Information Systems.
 
 ## The Tinfour Software Project's Implementation of Natural Neighbors
 Readers who are familiar with software implementation issues
