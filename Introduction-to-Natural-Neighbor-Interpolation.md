@@ -241,9 +241,9 @@ two temperature values in the lower-left corner of the sample set we've been usi
 as an example. Conceivably, their 16 and 18 degree temperatures could represent some 
 locally warm weather conditions. If we were to perform an interpolation at position
 halfway between the 16 and 18-degree samples and the nearby 9-degree sample,
-the query point would be roughly equidistant from all three. And, in a
+the query point would be roughly equidistant from all three. In a
 distance-weighted approach, each of the three samples would have equal significance. 
-And, the interpolation logic would just take a simple average of their values
+So, the interpolation logic would just be equivalent a simple average of their values
 to find a result of 14.33 degrees. But, in doing so, it would over-represent the
 "hot spot". In geospatial analysis terms, the interpolation would be skewed
 due to the *spatial autocorrelation* of the two closely placed samples. The
