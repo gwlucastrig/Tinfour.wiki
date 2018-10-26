@@ -1,5 +1,3 @@
-**This article is under construction. Changes and corrections coming soon**
-
 #  Introduction
 Natural-neighbor interpolation is a fast, robust, and reliable
 technique for reconstructing a surface from irregularly distributed sample
@@ -222,7 +220,13 @@ coordinates. Because the lambdas are computed as the quotient of two areas,
 the units cancel out. It doesn't matter if the sample coordinates are given in parsecs
 or microns... The structure of the Voronoi depends solely on their *relative* positions.
 
-A second advantage of the natural-neighbor interpolation is
+A second advantage of the technique is that when the query is performed at the same
+coordinates as a sample point, the original value of the sample is preserved.
+As the query position moves closer to a sample, the weight of that sample
+approaches 1.0 while the weights of neighboring samples approach zero. Thus there
+is a continuous transition in value until it matches the original.
+
+A third advantage of the natural-neighbor interpolation is
 that it is resistant to biases that might be introduced due to the way some
 samples may cluster. Other interpolators, such as the Inverse Distance
 Weighting (IDW) technique and Geographically Weighted Regression, base their
