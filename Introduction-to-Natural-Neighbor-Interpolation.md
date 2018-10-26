@@ -236,7 +236,7 @@ technique includes through its area-based calculations. As Isaac Amidror
 stated, "area-based weights are superior to distance-based weights because they
 compensate for data density variation" (Amidror, 2002, p. 173).
 
-To see the significance of this characteristic, consider the placement of the 
+To see the significance of variations in data density, consider the placement of the 
 two temperature values in the lower-left corner of the sample set we've been using
 as an example. Conceivably, their 16 and 18 degree temperatures could represent some 
 locally warm weather conditions. If we were to perform an interpolation at position
@@ -375,7 +375,7 @@ Retrieved from Publication Server of Kaiserlautern University of Technology,
 October 2018.
 
 Bowyer, Adrian (1981). Computing Dirichlet tessellations. *The
-Compute Journal 24(2),* p. 162-166.
+Computer Journal 24(2),* p. 162-166.
 
 Möbius, A. F. (1827). *Der barycentrische Calcul*.
 Johann Ambrosius Barth, Leipzig.
