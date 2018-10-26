@@ -389,7 +389,7 @@ Interpolation. In *Interpolating multivariate data*, John Wiley &amp;
 Sons, New York, 1981, pp. 21-36.
 
 Watson, David F. (1981). Computing the n-dimensional
-Delaunay t tessellation with application to Voronoi polytropes. *The Compute
+Delaunay tessellation with application to Voronoi polytropes. *The Compute
 Journal 24(2),* p. 167-173.
 
 # Acknowledgements
