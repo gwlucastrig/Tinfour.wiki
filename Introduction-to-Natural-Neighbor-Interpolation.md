@@ -58,7 +58,7 @@ phenomenon that can be treated as a continuous, real-valued function of (x,y).
 # The Natural Neighbors
 At first sight, the use of the term "natural" to describe an
 interpolation technique may seem a bold choice. It originated with the
-techniques inventor, Robin Sibson, who introduced it in a lively, opinionated article
+technique's inventor, Robin Sibson, who introduced it in a lively, opinionated article
 titled "A Brief Description of Natural Neighbor Interpolation" (Sibson, 1981).
 In the article, Mr. Sibson touches on his rationale for characterizing his
 technique as "natural" with the following description:
@@ -97,7 +97,7 @@ with discontinuities and unsuited for evaluating slope or performing trend
 analysis. But in a 1980 paper, Sibson identified a property of the Voronoi that
 was to serve as the basis for the smooth transitions that were visible in the
 surface temperature image above (Sibson, 1980). I will have more to say about
-Sibson's paper later on. It really is the thing that makes natural neighbors
+Sibson's paper later on. The discovery it presents really is the thing that makes natural neighbors
 work. But there are a few items that need to be covered before we get there.
 So, first things first, let's begin with a brief description of the Voronoi
 itself.
@@ -112,26 +112,25 @@ generating sample points. And, if we were to draw these regions in a graph,
 the resulting image would have the appearance of a Voronoi Diagram. 
 
 The figure below shows an example of a Voronoi Diagram. It
-was constructed from the same set of sample points that was used in the example
+was constructed from the same set of sample points that was used in the depiction
 of temperatures over the Mediterranean Basin. Each point in the data set is
-enclosed in a polygon. The polygons were color-coded based on the value
+enclosed in a polygon. The polygons are color-coded based on the value
 associated with its generating sample point. These polygons contain the subset
-of all points on the plane that are closer to their generating points. The
-boundary edges in the diagram are all equidistant from the generating points in
-the adjacent polygons. Even though the colors used in the picture below are
-based on the same palette and scale that were applied in the temperature plot
-above, the two figures look quite different. This stark contrast is due to the
-discontinuous nature of the Voronoi surface.
+of all points on the plane that are closer to their generating points than 
+to any other sample. The boundary edges in the diagram are all equidistant 
+from the generating points in the adjacent polygons. Even though the colors 
+used in the picture below are based on the same palette and scale that
+were applied in the temperature plot above, the two figures look quite different.
+This stark contrast is due to the discontinuous nature of the Voronoi surface.
 
 [[images/IntroductionToNaturalNeighborInterpolation/image002.png]]
 
 Despite its discontinuous nature, the Voronoi has a useful
 characteristic that is readily apparent on inspection. Each edge in the
-Voronoi serves as a link between two generating sample points. And it doesn't
-seem like a stretch to use the collection of all edges that link to a
-particular sample as a way of selecting a set of points we can designate as its
-neighbors. These are just the set of points that Robin Sibson described as
-"natural" neighbors.
+Voronoi serves as a link between two generating sample points. 
+Sibson used the collection of all edges that link to a particular sample
+as a way of selecting a set of points we can designate as its
+neighbors. 
 
 There are, of course, many ways to select a set of neighbors
 for a sample point. Why did Sibson consider the use of the Voronoi as a natural?
@@ -153,7 +152,7 @@ So far, I've been talking about how sample points can be
 collected together into sets of neighbors. You may be wondering how that helps
 us find the neighbors to a query point. That question brings us to the first
 step in Sibson's interpolation process. To find a set of relevant neighbors for
-an interpolation, the natural-neighbor interpolation begins by inserting the
+an interpolation, the natural-neighbor technique begins by inserting the
 query point into the Voronoi Diagram. The figure below shows an example of the
 results of an insertion.
 
@@ -208,7 +207,7 @@ let's attach some numbers to the equation for [[images/IntroductionToNaturalNeig
 The values in the figure below show the intermediate products obtained when
 performing an interpolation for the query point used in this example. The
 fractional weights for each sample are taken in clockwise order starting at the
-14-degree temperature value. As you can see the weight in the lambda column
+14-degree temperature value. As you can see, the weights in the lambda column
 correspond to the areas in the contributed fragments from each sample. If you
 add up the lambda weighting factors, you will find they total up 1. The sum of
 the products gives us the interpolated temperature of 12.720 degrees, which is
@@ -217,9 +216,10 @@ the natural-neighbor interpolant at the query points shown in the figure.
 [[images/IntroductionToNaturalNeighborInterpolation/image009.png]]
 
 ## Strengths of the Natural-Neighbor Interpolation
-One advantage of Sibson's approach is that the lambda
-parameters are completely independent of any choice of unit or measure that is
-used for the sample point coordinates. It doesn't matter if they are given in parsecs
+One advantage of Sibson's approach is that the lambda parameters are completely
+independent of any choice of unit or measure that is used for the sample point
+coordinates. Because the lambdas are computed as the quotient of two areas,
+the units cancel out. It doesn't matter if the sample coordinates are given in parsecs
 or microns... The structure of the Voronoi depends solely on their *relative* positions.
 
 A second advantage of the natural-neighbor interpolation is
@@ -232,12 +232,12 @@ technique includes through its area-based calculations. As Isaac Amidror
 stated, "area-based weights are superior to distance-based weights because they
 compensate for data density variation" (Amidror, 2002, p. 173).
 
-Consider the placement of the two temperature values in the
-lower-left corner of the sample set we've been using as an example. 
-Conceivably, their 16 and 18 degree temperatures could represent some locally
-hot weather conditions. Now, if we were to perform an interpolation at position
+To see the significance of this characteristic, consider the placement of the 
+two temperature values in the lower-left corner of the sample set we've been using
+as an example. Conceivably, their 16 and 18 degree temperatures could represent some 
+locally warm weather conditions. If we were to perform an interpolation at position
 halfway between the 16 and 18-degree samples and the nearby 9-degree sample,
-the query point would be roughly equidistant from all three. So, in a
+the query point would be roughly equidistant from all three. And, in a
 distance-weighted approach, each of the three samples would have equal significance. 
 And, the interpolation logic would just take a simple average of their values
 to find a result of 14.33 degrees. But, in doing so, it would over-represent the
@@ -267,8 +267,8 @@ still present.
 Sibson was aware of this issue and devoted a significant
 part of his article to describing a technique for producing a first-derivative
 continuous interpolation. Other authors have pitched alternate ideas. The
-techniques are beyond the scope of this article, but are widely described on
-the web.
+techniques are beyond the scope of this article, but are described in published
+literature and elsewhere on the web.
 
 # Why it Works
 At this point, I've shown the results of the natural-neighbors
@@ -316,9 +316,9 @@ interpolation accomplishes.
 ## Natural Neighbors and Generalized Barycentric Coordinates
 Although Sibson did not use the term, other authors have
 pointed out that the natural neighbors' lambda weights are actually an example
-of generalized Barycentric coordinates (Bobach, 2009, p. 7). Although
+of generalized Barycentric coordinates (Bobach, 2009, p. 7).
 Barycentric coordinates have been used by physicists and mathematicians for
-more than a hundred years (Möbius, 1827), they have become much more widely
+more than a hundred years (Möbius, 1827), but they have become much more widely
 known since Sibson's paper due to their use in computer graphics and imaging. For
 example, Barycentric coordinates are often used in image-morphing for video special effects
 and provide the basis for some implementations of rubber sheeting tools for
@@ -333,7 +333,9 @@ restored to its original form before the next interpolation can be performed.
 Clearly, these operations would add overhead to the interpolation process and
 degrade its throughput. They would also have the consequence that the Voronoi
 structure could not be accessed on a *read-only* basis and, so, could not
-be shared between concurrent software processes.
+be shared between concurrent software processes. In a parallel-processing
+implementation, two processes would not be able to modify the same data structure
+simultaneously without the danger of corrupting its in-memory representation.
 
 Tinfour avoids this overhead by applying a variation of the
 Bowyer-Watson tessellation algorithm to compute the local changes to the
@@ -343,14 +345,14 @@ data as a read-only structure, it permits it to be used in a multi-threaded
 application.
 
 Incidentally, Adrian Bowyer was a colleague of Robin Sibson
-at the University of Bath at the time he published his introduction to the
-interpolator. Sibson praises his work twice in the article (Sibson, 1981, p.
-31, p. 33).
+at the University of Bath at the time he wrote his "Brief Description
+of Natural Neighbor Interpolation". Sibson cites Bowyer's work twice 
+in the article and praises it warmly (Sibson, 1981, p.31, p. 33).
 
 # Conclusion
-Since the publication of the "Brief Introduction" in 1981, natural-neighbor
+Since the publication of Sibson's original article in 1981, natural-neighbor
 interpolation has been discussed in scores of research papers and implemented
-in dozens of publically available software systems. Some authors have extended
+in dozens of commercial and open-source software systems. Some authors have extended
 it to higher-dimensions. Others have offered alternate solutions for improving
 the continuity properties for slope and higher-order derivatives.
 
