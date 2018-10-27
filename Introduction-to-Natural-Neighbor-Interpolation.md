@@ -318,9 +318,9 @@ the *spatial configuration* of the sample points and query position.
 In the weighted sum, the lambdas transform the sample points
 to the exact Cartesian coordinates of the query. The natural-neighbor technique
 extends ths idea to an interpolation by using the lambdas to approximate
-the *value configuration* of the samples and query. Thus, the lambda weights
-transform the sample values to an estimate for the value at the query position.
-
+the *value configuration* of the samples and query. Thus, in the weighted sum
+for [[images/IntroductionToNaturalNeighborInterpolation/image008.png]], the lambda weights
+transform the values of the samples to an estimated value at the query position.
 
 
 ## Natural Neighbors and Generalized Barycentric Coordinates
