@@ -96,9 +96,9 @@ analysis. But in a 1980 paper, Sibson identified a property of the Voronoi that
 was to serve as the basis for the smooth transitions that were visible in the
 surface temperature image above (Sibson, 1980). I will have more to say about
 Sibson's paper later on. The principle it identifies really is the thing
-that makes natural neighbors work. But before we delve into theory,
-we need to cover the practical. To that end, let's begin with a brief
-description of the Voronoi itself.
+that makes natural neighbors work. But before we delve into the theory
+of natural neighbor interpolation, we need to cover the practical considerations.
+To that end, let's begin with a brief description of the Voronoi itself.
 
 ## Nearest Samples and the Voronoi Diagram
 One of the simplest ways to obtain a value for a query point
