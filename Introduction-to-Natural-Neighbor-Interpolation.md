@@ -215,6 +215,15 @@ the natural-neighbor interpolant at the query points shown in the figure.
 
 [[images/IntroductionToNaturalNeighborInterpolation/image009.png]]
 
+Understanding something about the weighted average used in the natural-neighbor
+calculation gives us insight into how the interpolation will behave.
+For example, we know the lambda weights are all positive values in the range from 0 to 1
+always sum up to 1. From that, we can deduce that the output from a natural
+neighbor interpolation will never be smaller than the minimum sample value or larger
+than the maximum. And, with the lambdas falling in the range from 0 to 1, the calculation
+will be relatively free of the numeric precision issues that sometimes
+plague computer-based arithmetic.
+
 ## Strengths of the Natural-Neighbor Interpolation
 One advantage of Sibson's approach is that the lambda parameters are completely
 independent of any choice of unit or measure that is used for the sample point
