@@ -353,7 +353,11 @@ Instead, it uses a related structure, the Delaunay Triangulation, to model
 the Local Coordinates Property and calculate lambda weight factors.
 The set of the natural neighbors for the query point are found by using
 the Bowyer-Watson tessellation algorithm (Bowyer, 1981; Watson, 1981)
-which plays a key role in many Tinfour operations.
+which plays a key role in many Tinfour operations. And, because the Tinfour
+implementation accesses the underlying data structure on a read-only basis, it is
+possible to divide processing tasks between multiple interpolators running
+simultaneously. When running on a multi-core CPU, this approach can substantially
+accelerate processing for large jobs.
 
 Incidentally, Adrian Bowyer was a colleague of Robin Sibson
 at the University of Bath at the time he wrote his "Brief Description
@@ -361,7 +365,7 @@ of Natural Neighbor Interpolation". Sibson praises Bowyer's work warmly and
 cites it twice in the article (Sibson, 1981, p.31, p. 33). He also speculates
 that Bowyer's tessellation algorithm might serve to improve the performance
 of the natural-neighbor interpolation. Whether he envisioned the precise solution
-used by Tinfour is unknown, but his intuition was on the mark.
+used by Tinfour is unknown, but his intuition was spot on.
 
 # Conclusion
 Since the publication of Sibson's original article in 1981, natural-neighbor
