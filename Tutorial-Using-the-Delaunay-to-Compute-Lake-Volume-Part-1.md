@@ -1,4 +1,4 @@
-**Under Construction:  Corrections and more content will be coming soon.**
+**Under Construction:  Corrections and more content will be coming soon. Comments and suggestions are welcome**
 
 #  Introduction
 In this informal tutorial, I will show how to us a Constrained Delaunay Triangulation (CDT)
