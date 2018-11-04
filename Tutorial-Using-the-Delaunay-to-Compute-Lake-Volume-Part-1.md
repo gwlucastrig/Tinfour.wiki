@@ -23,7 +23,7 @@ collected using lead lines (dropping a weight on a line overboard, letting it hi
 the length of line to determine depth). Information about depth measurements is usually referred to
 as bathymetry. Traditionally, cartographers used soundings to draw contour maps by tracing out
 lines between depth measurements to indicate the general depth of water masses. With the advent of
-computers,  it often used with interpolation techniques to produce grid products.
+computers,  it has become common to use interpolation techniques to produce grid products.
 But many older data products are available solely as digitized contours.
 While volume computations are generally performed using contours or grids, I prefer to go
 straight to the source. After all, contours are a derived product that often interpreted
