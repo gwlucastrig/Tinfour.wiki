@@ -174,6 +174,10 @@ for the accuracy and resolution of the source data.  The extra digits are
 shown to illustrate the nature of the computation.  I must admit that the
 first time I saw these, I was pretty happy to see that I had a good match
 with well-known results.
+
+Incidentally, the processing of the 12.6 thousand sample set required about 1 second
+running on a low-end laptop computer, including application start-up, loading data,
+building the triangulation, and computing the volume.
  
 #  The Harvard Dataverse bathymetry set for Lake Victoria
 In 2016, Harvard University assembled a much higher resolution collection of sounding
