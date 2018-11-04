@@ -1,7 +1,7 @@
 **Under Construction:  Corrections and more content will be coming soon. Comments and suggestions are welcome**
 
 #  Introduction
-In this informal tutorial, I will show how to us a Constrained Delaunay Triangulation (CDT)
+In this tutorial, I will show how to use a Constrained Delaunay Triangulation (CDT)
 to compute the volume of an enclosed body of water such as a lake or reservoir.
 As a test subject, I will use depth soundings and digitized shoreline data for
 Lake Victoria in Africa.  This data was posted by Greg Silsbe (Silsbe, 2015)
@@ -182,8 +182,8 @@ building the triangulation, and computing the volume.
 #  The Harvard Dataverse bathymetry set for Lake Victoria
 In 2016, Harvard University assembled a much higher resolution collection of sounding
 data based on more recent survey information and map data (Hamilton, 2018).
-The data, which contains "approximately" 4087217 million soundings, as well as several analysis
-results is provided at [LakeVicFish Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
+The data, contains "approximately" 4087217 million soundings as well as several analysis
+results.  It is provided at [LakeVicFish Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
 The Harvard team used a grid-based method (interpolation by Kriging) to estimate the lake volume
 rather than the Constrained Delaunay Triangulation method.  To do so, they divided the lake area
 into grid with a 100 m<sup>2</sup> cell size. One of the design decisions an investigator makes
