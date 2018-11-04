@@ -186,26 +186,31 @@ The data, which contains "approximately" 4087217 million soundings, as well as s
 results is provided at [LakeVicFish Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
 The Harvard team used a grid-based method (interpolation by Kriging) to estimate the lake volume
 rather than the Constrained Delaunay Triangulation method.  To do so, they divided the lake area
-into grid with a 100 m<sup>2</sup> cell size. Considering the size of the lake, and the
-spacing of the samples, this cell size provided sufficient resolution for the estimate.
+into grid with a 100 m<sup>2</sup> cell size. One of the design decisions an investigator makes
+when using a grid-based technique is picking a grid-cell size that gives sufficiently fine 
+resolution to make a good approximation of the phenomenon being studied.  In view of the fact
+that the cell size used for the Harvard calculation was about one six-millionth of the overall area
+of the lake, I'd say that their methodology is much, much more than adequate.
 
-In future work, I hope to explore the Harvard data set and see what additional refinements
-are possible for the Constrained Delaunay Method.  In particular, the Harvard team implemented
-logic to remove conflicting samples from the data set.  Considering that the soundings
-in their raw data were collected over a large period of time (more than a century) using
-a variety of techniques and standards, it is not surprising that there were
-conflicts in certain places.  The Harvard process used spatial database queries to
-look for samples with significantly different values appearing in close proximity to
-each other. Their approach is workable, but one of the strengths of the Delaunay is that
-it provides an efficient and highly effective technique for identifying
+It is possible that the improvement to the estimate of lake-volume accuracy that is provided
+by the Delaunay Triangulation technique is not significant given the nature of the sounding
+data and the long-term changeability of the phenomenon being studied. There are, however,
+other aspects of the problem that could benefit from the use of the Delaunay. For example,
+the Harvard team implemented logic to remove conflicting samples from the data set.
+Considering that the soundings in their raw data were collected over a large period of time
+(the oldest dating from the early 20th century) using a variety of techniques and standards,
+it is not surprising that there were conflicts in certain places.  The Harvard process used
+spatial database queries to look for samples with significantly different values appearing
+in close proximity to each other. Their approach is workable, but one of the strengths 
+of the Delaunay is that it provides an efficient and highly effective technique for identifying
 which sample points are "adjacent" to others and comparing their values
 (see [Using Edge-Based Techniques](https://github.com/gwlucastrig/Tinfour/wiki/Using-Edge-Based-Techniques-Part-1).
-It may be possible to refine the Harvard process by using the Delaunay Triangulation.
+There may be opportunities for future investigators to refine the Harvard process by using the Delaunay Triangulation.
 
 #  Conclusion
-In this informal tutorial, we explored a technique that used the Constrained Delaunay Triangulation
-to estimate a lake volume from soundings and shoreline data. While I argue that this technique
-is more accurate than grid-based techniques, I also concede that, in reality, grid-based methods 
+This informal tutorial explored a technique that used the Constrained Delaunay Triangulation
+to estimate a lake volume from soundings and shoreline data. While it asserts that this technique
+is more accurate than grid-based techniques, it also concedes that, in reality, grid-based methods 
 are sufficient for practical applications (contour techniques are another matter entirely). 
 
 I believe that the techniques introduced in this article can be used for other
