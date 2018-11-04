@@ -162,12 +162,12 @@ For now, we will just look at the results.  As a basis for comparison (and check
 whether we got the right answers), we can look at the values posted in the Wikipedia
 article on Lake Victoria (Wikipedia, 2018).
 
-| Data                  | Tinfour         | Wikipedia     |
-| --------------------- | --------------- | ------------- |
-| Lake Volume           | 2667737 km^3    | 2672000 km^3  |
-| Surface Area          |   66768 km^2    |   66800 km^2  |
-| Avg. Depth            |      39.96 m    |      40 m     |
-| Avg. sample spacing   |    1603.07 m    | n/a           |   
+| Data                  | Tinfour                   | Wikipedia              |
+| --------------------- | ------------------------- | ---------------------- |
+| Lake Volume           | 2667737 km<sup>3</sup>    | 2672000 km<sup>3</sup> |
+| Surface Area          |   66768 km<sup>2</sup>    |   66800 km<sup>2</sup> |
+| Avg. Depth            |      39.96 m              |      40 m              |
+| Avg. sample spacing   |    1603.07 m              | n/a                    |   
  
 The Tinfour estimates include more digits of precision than is appropriate
 for the accuracy and resolution of the source data.  The extra digits are
