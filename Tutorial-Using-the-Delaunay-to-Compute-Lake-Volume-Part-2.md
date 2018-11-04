@@ -45,8 +45,8 @@ so that when the triangular mesh was processed, the application code would have 
 of knowing which triangles were water and which were land.
 
 To establish this information, the first thing the LakeVolumeExample application does is
-to loop through the constraints and populate then with a boolean value indicating which
-constraints were what.  The lake-outline Shapefile gives a single polygon that encloses
+to loop through the constraints and populate them with a boolean value indicating which
+constraints are what.  The lake-outline Shapefile gives a single polygon that encloses
 the water area.  Any triangles outside that polygon would be land.  With the exception of
 islands, the area (and triangles) inside that polygon would be water.  The constraint classes
 in the Tinfour package allow an application to add "application data" in the form of a
@@ -253,6 +253,9 @@ Since the Shapefiles for the lake and island areas define polygons,
 it is possible to compute their area using simple methods. Those calculations
 are included in the output as a reference. Fortunately, the Net Area from the
 Shapefiles matches the Surface Area computed using the triangulation.
+The estimated sample spacing (average distance between soundings) was computed by
+averaging the lengths of all water edges (this criteria excluded the
+perimeter edges of the overall TIN).
 
 	Input Data
 		Soundings
