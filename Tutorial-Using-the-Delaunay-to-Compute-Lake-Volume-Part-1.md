@@ -19,12 +19,16 @@ in the class LakeVolumeExample.java.
 #  The data
 Bottom depth data for a body of water is usually collected using GPS-disciplined Sonar systems,
 though I suspect that much of the information in the Silsbe data set using may have been painstakingly
-collected using lead lines. This kind of data, which is referred to as bathymetry, is often used to
-produce contour maps or grid products.  While many volume computations are performed
-using contours or grids, I prefer to go straight to the source. After all, contours are
-a derived product that often interpreted by eye or other approximation processes.
-As such, they add one more layer of potential error to the estimation process.
-And grid techniques are subject to resolution and interpolation issues that 
+collected using lead lines (dropping a weight on a line overboard, letting it hit bottom, then measuring
+the length of line to determine depth). Information about depth measurements is usually referred to
+as bathymetry. Traditionally, cartographers used soundings to draw contour maps by tracing out
+lines between depth measurements to indicate the general depth of water masses. With the advent of
+computers,  it often used with interpolation techniques to produce grid products.
+But many older data products are available solely as digitized contours.
+While volume computations are generally performed using contours or grids, I prefer to go
+straight to the source. After all, contours are a derived product that often interpreted
+by eye or poorly understood computer programs. As such, they add one more layer of potential
+error to the estimation process. And grid techniques are subject to resolution and interpolation issues that 
 can also affect the accuracy of the calculated depth and surface area for bodies of water.
 On the other hand, bathymetry data in the form of soundings is a natural candidate
 for treatment using a triangular mesh to organize and interpret the data. And using a 
