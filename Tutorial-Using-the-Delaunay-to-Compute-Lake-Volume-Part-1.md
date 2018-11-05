@@ -3,7 +3,10 @@
 #  Introduction
 In this tutorial, I will show how to use a Constrained Delaunay Triangulation (CDT)
 to compute the volume of an enclosed body of water such as a lake or reservoir.
-As a test subject, I will use depth soundings and digitized shoreline data for
+While computations of this type are usually performed using other methods,
+the approach described below has advantages in terms of accuracy and also provides
+an excellent illustration of the Delaunay. As a test subject,
+I will use depth soundings and digitized shoreline data for
 Lake Victoria in Africa.  This data was posted by Greg Silsbe (Silsbe, 2015)
 at the website [Lake Victoria Shapefiles](https://figshare.com/articles/Lake_Victoria_Shapefiles/1494839/1).
 The example code that I use is available in the Tinfour software distribution
@@ -17,9 +20,10 @@ in the class LakeVolumeExample.java.
 > and [What is the Constrained Delaunay Triangulation and why would you care?](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation)
 
 #  The data
-Bottom depth data for a body of water is usually collected using GPS-disciplined Sonar systems,
-though I suspect that much of the information in the Silsbe data set using may have been painstakingly
-collected using lead lines (dropping a weight on a line overboard, letting it hit bottom, then measuring
+Bottom depth data for a body of water is usually collected using GPS-disciplined Sonar systems.
+But, because much of the information in the Silsbe data set comes from older sources,
+I suspect that it may have been painstakingly collected using lead lines
+(dropping a weight on a line overboard, letting it hit bottom, then measuring
 the length of line to determine depth). Information about depth measurements is usually referred to
 as bathymetry. Traditionally, cartographers used soundings to draw contour maps by tracing out
 lines between depth measurements to indicate the general depth of water masses. With the advent of
@@ -56,7 +60,7 @@ an industry standard widely used in Geographic Information Systems (GIS).
 Shapefiles can store data in different coordinate systems, including
 latitude/longitude or other representations of positions on the Earth's surface.
 Fortunately, the data in the Lake Victoria sample was stored in a *projected coordinate
-system* that effectively flattened the Earth and transformed the horizontal 
+system* that effectively flattened the Earth and transformed the geographic 
 coordinates of the soundings (the latitudes and longitudes) to a Cartesian (x,y)
 coordinate system measured in meters. The details of the technique aren't
 relevant to this tutorial, except to note that the coordinate system used for
@@ -130,7 +134,7 @@ of interest is just that which lies above the mesh.
 
 To compute the volume of the lake from a set of triangles,
 we simply compute the volume of the water mass immediately above
-each triangle and sum up the results.  To do so, of course, we need
+each triangle and sum up the results.  To do so we need
 a formula for the volume over a triangle in space. If we wanted to
 do that the hard way, we could derive an equation by using 
 Green's Theorem and evaluating the contour integral of the
