@@ -83,7 +83,7 @@ So for sample sets exceeding a certain size, the example code uses the
 semi-virtual version.   The cut-off value, 500 thousand, is arbitary.
 
     IIncrementalTin tin;
-    if (soundings.size() > 500000) {
+    if (soundings.size() < 500000) {
       tin = new IncrementalTin(1.0);
     } else {
       tin = new SemiVirtualIncrementalTin(1.0);
