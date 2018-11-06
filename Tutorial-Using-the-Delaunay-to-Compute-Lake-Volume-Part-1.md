@@ -4,10 +4,9 @@
 In this tutorial, I will show how to use a Constrained Delaunay Triangulation (CDT)
 to compute the volume of an enclosed body of water such as a lake or reservoir.
 While computations of this type are usually performed using other methods,
-the approach described below has advantages in terms of accuracy and also provides
-an excellent illustration of the Delaunay. As a test subject,
-I will use depth soundings and digitized shoreline data for
-Lake Victoria in Africa.  This data was posted by Greg Silsbe (Silsbe, 2015)
+the approach described below provides a good illustration of the uses and versatility 
+of the Delaunay. As a test subject for this discussion, I will use depth soundings and 
+digitized shoreline data for Lake Victoria in Africa.  This data was posted by Greg Silsbe (Silsbe, 2015)
 at the website [Lake Victoria Shapefiles](https://figshare.com/articles/Lake_Victoria_Shapefiles/1494839/1).
 The example code that I use is available in the Tinfour software distribution
 in the class LakeVolumeExample.java.
@@ -65,7 +64,7 @@ coordinates of the soundings (the latitudes and longitudes) to a Cartesian (x,y)
 coordinate system measured in meters. The details of the technique aren't
 relevant to this tutorial, except to note that the coordinate system used for
 both depth and position coordinates has a uniform standard of measure 
-(technically, the data is given in an *isotropic* coordinate system).  Because
+(technically, the coordinates are *isotropic*).  Because
 the three dimensional data has a uniform metric, we can use them to perform geometry-based
 calculations such as volume and surface area using simple algebra with no
 special scaling or spherical geometry considerations.
@@ -177,7 +176,7 @@ article on Lake Victoria (Wikipedia, 2018).
 | Avg. Depth            |      39.96 m              |      40 m              |
 | Avg. sample spacing   |    1603.07 m              | n/a                    |   
  
-The Tinfour estimates include more digits of precision than is appropriate
+The Tinfour estimates include more digits of precision than are appropriate
 for the accuracy and resolution of the source data.  The extra digits are
 shown to illustrate the nature of the computation.  I must admit that the
 first time I saw these, I was pretty happy to see that I had a good match
@@ -196,40 +195,51 @@ The Harvard team used a grid-based method (interpolation by Kriging) to estimate
 rather than the Constrained Delaunay Triangulation method.  To do so, they divided the lake area
 into grid with a 100 m<sup>2</sup> cell size. One of the design decisions an investigator makes
 when using a grid-based technique is picking a grid-cell size that gives sufficiently fine 
-resolution to make a good approximation of the phenomenon being studied.  In view of the fact
+resolution to make a good estimate of the phenomenon being studied.  In view of the fact
 that the cell size used for the Harvard calculation was about one six-millionth of the overall area
 of the lake, I'd say that their methodology is much, much more than adequate.
 
-It is possible that the improvement to the estimate of lake-volume accuracy that is provided
-by the Delaunay Triangulation technique is not significant given the nature of the sounding
-data and the long-term changeability of the phenomenon being studied. There are, however,
-other aspects of the problem that could benefit from the use of the Delaunay. For example,
-the Harvard team implemented logic to remove conflicting samples from the data set.
-Considering that the soundings in their raw data were collected over a large period of time
-(the oldest dating from the early 20th century) using a variety of techniques and standards,
-it is not surprising that there were conflicts in certain places.  The Harvard process used
-spatial database queries to look for samples with significantly different values appearing
-in close proximity to each other. Their approach is workable, but one of the strengths 
+Even if the Constrained Delaunay Triangulation technique offers only a modest 
+advantage in the evaluation of lake volume, there are other aspects of the analysis
+of bathymetry data where the triangular mesh structure may be beneficial. For example,
+it could be useful in logic that removes anomalous samples from the data set.
+When the Harvard group assembled their data, they encountered instances of conflicting
+values in closely located samples (Hamilton, 2016). Considering that the soundings in the
+raw data for the study were collected over a large period of time, and were gathered using
+a variety of different technologies and standards, it is not surprising that there were conflicts
+in certain places.  The Harvard assembly process used spatial database queries to look
+for samples with significantly different values appearing in close proximity to each other.
+Their approach was effective, but I suspect that it was also time-consuming. One of the strengths 
 of the Delaunay is that it provides an efficient and highly effective technique for identifying
 which sample points are "adjacent" to others and comparing their values
 (see [Using Edge-Based Techniques](https://github.com/gwlucastrig/Tinfour/wiki/Using-Edge-Based-Techniques-Part-1).
-There may be opportunities for future investigators to refine the Harvard process by using the Delaunay Triangulation.
+The Delaunay may offer opportunities for future efforts to streamline the conflict resolution process
+and identify new relationships in the data.
 
 #  Conclusion
-This informal tutorial explored a technique that used the Constrained Delaunay Triangulation
-to estimate a lake volume from soundings and shoreline data. While it asserts that this technique
-is more accurate than grid-based techniques, it also concedes that, in reality, grid-based methods 
-are sufficient for practical applications (contour techniques are another matter entirely). 
+Although this tutorial focused on a specific task, estimating the volume of a 
+closed body of water, its underlying purpose was to illustrate the potential
+of the Constrained Delaunay Triangulation as a tool for organizing
+and analyzing data. In building a triangulated irregular network,
+the Delaunay technique provides a mathematically rigorous process for
+quantifying proximity relationships between samples in an unstructured
+data set. This tutorial used those relationships to support geometrical
+computations for one particular data product. But the Delaunay Triangulation
+has many other potential uses. I hope the examples above helped convey
+a sense of that potential.
 
-I believe that the techniques introduced in this article can be used for other
-bodies of water such as lakes and reservoirs. If anyone has knowledge of where I
-can find suitable data sets for investigation, I would welcome your assistance.
 
-Although I used the Tinfour software tools for my investigation, I tried to avoid
-specific details about the system in this write up. The techniques I describe should 
+#  Afterword
+Provided that suitable data is available, the techniques introduced in this article 
+can be used for many different bodies of water including lakes, reservoirs, and even rivers.
+If anyone has knowledge of where I can find suitable data sets for investigation, 
+I would be grateful to hear about them.
+
+Although I used the Tinfour stools for my investigation, I tried to avoid
+specific details about that software package in this write up. The techniques I describe should 
 be amenable to processing using other software libraries.   However, for those who
-wish more details, I am currently preparing a follow-on article that focuses
-specifically on the Tinfour implementation.
+wish more details, Part 2 of this tutorial provides specific steps and code examples
+for the lake volume computation.
 
  
  
