@@ -188,7 +188,7 @@ building the triangulation, and computing the volume.
  
 #  The Harvard Dataverse bathymetry set for Lake Victoria
 In 2016, Harvard University assembled a much higher resolution collection of sounding
-data based on more recent survey information and map data (Hamilton, 2018).
+data based on more recent survey information and map data (Hamilton, 2016).
 The data, contains "approximately" 4087217 million soundings as well as several analysis
 results.  It is provided at [LakeVicFish Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
 The Harvard team used a grid-based method (interpolation by Kriging) to estimate the lake volume
