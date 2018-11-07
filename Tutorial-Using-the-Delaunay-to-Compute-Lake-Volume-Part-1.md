@@ -249,7 +249,7 @@ Brown, Kevin (2018). "Volume Under a Triangle". *MathPages*. Web site
 accessed October, 2018 at [https://www.mathpages.com/home/kmath393.htm](https://www.mathpages.com/home/kmath393.htm)
  
 Hamilton S.E. (2016). *Creation of a Bathymetric Map of Lake Victoria, Africa.*
-Website accessed October, 2018 from http://dx.doi.org/10.7910/DVN/SOEKNR
+Website accessed October, 2018 from http://faculty.salisbury.edu/~sehamilton/LV_Bathy/
 
 Silsbe, G. (2015). *Lake Victoria Shapefiles.*  Data downloaded October, 2018 from
 https://figshare.com/articles/Lake_Victoria_Shapefiles/1494839/1
