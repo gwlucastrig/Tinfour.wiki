@@ -187,7 +187,7 @@ running on a low-end laptop computer, including application start-up, loading da
 building the triangulation, and computing the volume.
  
 #  The Salisbury University bathymetry set for Lake Victoria
-In 2016, investigators at Salisbury University working under NSF Award 1518532
+In 2016, investigators at [Salisbury University](https://www.salisbury.edu/) working under NSF Award 1518532
 assembled a much higher resolution collection of sounding
 data based on more recent survey information and map data (Hamilton, 2016).
 The data, contains "approximately" 4087217 million soundings as well as several analysis
