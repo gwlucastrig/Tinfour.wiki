@@ -186,28 +186,29 @@ Incidentally, the processing of the 12.6 thousand sample set required about 1 se
 running on a low-end laptop computer, including application start-up, loading data,
 building the triangulation, and computing the volume.
  
-#  The Harvard Dataverse bathymetry set for Lake Victoria
-In 2016, Harvard University assembled a much higher resolution collection of sounding
+#  The Salisbury University bathymetry set for Lake Victoria
+In 2016, investigators at Salisbury University working under NSF Award 1518532
+assembled a much higher resolution collection of sounding
 data based on more recent survey information and map data (Hamilton, 2016).
 The data, contains "approximately" 4087217 million soundings as well as several analysis
-results.  It is provided at [LakeVicFish Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
-The Harvard team used a grid-based method (interpolation by Kriging) to estimate the lake volume
+results.  It is provided at [LakeVicFish -- Harvard Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
+The investigators used a grid-based method (interpolation by Ordinary Kriging) to estimate the lake volume
 rather than the Constrained Delaunay Triangulation method.  To do so, they divided the lake area
 into grid with a 100 m<sup>2</sup> cell size. One of the design decisions an investigator makes
 when using a grid-based technique is picking a grid-cell size that gives sufficiently fine 
 resolution to make a good estimate of the phenomenon being studied.  In view of the fact
-that the cell size used for the Harvard calculation was about one six-millionth of the overall area
+that the cell size used for the Salisbury calculation was about one six-millionth of the overall area
 of the lake, I'd say that their methodology is much, much more than adequate.
 
 Even if the Constrained Delaunay Triangulation technique offers only a modest 
 advantage in the evaluation of lake volume, there are other aspects of the analysis
 of bathymetry data where the triangular mesh structure may be beneficial. For example,
 it could be useful in logic that removes anomalous samples from the data set.
-When the Harvard group assembled their data, they encountered instances of conflicting
+When the Salisbury team assembled their data, they encountered instances of conflicting
 values in closely located samples (Hamilton, 2016). Considering that the soundings in the
 raw data for the study were collected over a large period of time, and were gathered using
 a variety of different technologies and standards, it is not surprising that there were conflicts
-in certain places.  The Harvard assembly process used spatial database queries to look
+in certain places.  The Salisbury assembly process used spatial database queries to look
 for samples with significantly different values appearing in close proximity to each other.
 Their approach was effective, but I suspect that it was also time-consuming. One of the strengths 
 of the Delaunay is that it provides an efficient and highly effective technique for identifying
