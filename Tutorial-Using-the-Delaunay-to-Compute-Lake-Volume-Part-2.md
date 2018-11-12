@@ -26,17 +26,24 @@ Shapefile data posted by Greg Silsbe (Silsbe, 2015) at the website
 Tinfour is not a Geographical Information System (GIS). The fact that so many of the
 examples that show up in the Tinfour documentation are geophysical in nature is mainly
 a matter of convenience and the availability of data. To access some of that data, Tinfour
-does partially implement a Shapefile reader.  The reader can access the Shapefile geometry
-(the .shp files), but it does not yet include code to read the metadata (the .dbf files).
-Unfortunately, the sounding depth values in the Silsbe data were given in the metadata
-files. To process them for this tutorial, I used a commercial application called 
-[ArcPy](https://www.esri.com/arcgis-blog/products/arcgis-desktop/analytics/what-is-arcpy/)
-to extract the metadata and write a comma-separated-value file (CSV), a text file giving one
-sounding per line as three floating-point numbers separated by commas. 
+does partially implement a Shapefile reader. Shapefiles are a GIS industry standard for
+storing information about geographic features such as lakes, islands, roads, geopolitical
+borders, etc.   A Shapefile product is packaged in a
+set of closely coupled files that all share the same root name, but use different extensions.
+Geometry information for the entities in the data set are given in a file with the
+extension "SHP".  Metadata information for each entity in the geometry file is given
+in a file with the extension "DBF".  
 
-The lake outline data and island polygons were read directly from the Shapefiles 
-supplied in the Silsbe data set.  The logic for these operations is implemented in
-the class BathymetryData in the Tinfour example code. 
+In the case of the Silsbe data, the soundings were given in a Shapefile named "finbath".
+The geometry file indicated the position of the soundings  and the metadata file indicated
+the depth. This information was extracted directly from the Shapefiles using the 
+Tinfour ShapefileReader class. Both position and depth data were given in meters.
+The lake outline data and island polygons were also read directly from the Shapefiles.
+Again, the position data was specified in meters using the same coordinate system
+as the soundings.  
+
+The logic for these operations is implemented in the class BathymetryData in
+the Tinfour example code. 
 
 #  The Process
 As described in Part 1 of this tutorial, the calculation used the outline of the lake and
