@@ -231,13 +231,13 @@ to the constraints, the Tinfour IQuadEdge classes carry their integer index.
 
 When a polygon constraint is added to the Tin, all the edges that lie in
 its interior are populated with the index of the constraint. The edges also
-know whether they are the border of the polygon, or unabmiguously in 
+know whether they are the border of the polygon, or unambiguously in 
 its interior.  If an edge lies on the border of the polygon, it doesn't
 give us sufficient information to know whether the triangle it belongs to
 is a water triangle or a land triangle. But if it is in the interior
 of a water polygon, the isWater() method returns true.
 
-A triangle will be a water triangle is at least one of its
+A triangle will be a water triangle if at least one of its
 edges returns true for the isWater() method. The other two
 edges might be borders, but if at least one is in the
 interior, then the entire area of the triangle is in
