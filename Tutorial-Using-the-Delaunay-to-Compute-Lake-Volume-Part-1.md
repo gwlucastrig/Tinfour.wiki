@@ -194,11 +194,60 @@ The data, contains "approximately" 4087217 million soundings as well as several 
 results.  It is provided at [LakeVicFish -- Harvard Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
 The investigators used a grid-based method (interpolation by Ordinary Kriging) to estimate the lake volume
 rather than the Constrained Delaunay Triangulation method.  To do so, they divided the lake area
-into grid with a 100 m<sup>2</sup> cell size. One of the design decisions an investigator makes
+into grid with a 100 m cell size. One of the design decisions an investigator makes
 when using a grid-based technique is picking a grid-cell size that gives sufficiently fine 
 resolution to make a good estimate of the phenomenon being studied.  In view of the fact
 that the cell size used for the Salisbury calculation was about one six-millionth of the overall area
 of the lake, I'd say that their methodology is much, much more than adequate.
+
+For their project, the Salisbury University team applied a revised methodology for digitizing
+the shoreline that excluded the Nile River and some wetland areas that had been drained
+since previous map efforts. Thus they arrived at a somewhat smaller value for the overall area.
+Based strictly on polygon geometry from the Salisbury Shapefiules, the area can be computed
+as shown below using the[Shoelace formula](https://en.wikipedia.org/wiki/Shoelace_formula)
+
+| Element                  | Value                     |
+| ------------------------ | ------------------------- |
+| Lake Surface Area(water) | 57,886.4 km<sup>2</sup>   |
+| Island Surface Area      |  2,060.1 km<sup>2</sup>   |
+| Overall Enclosed Area    | 59,946.5 km<sup>2</sup>   |
+ 
+The table below shows an example of values for volume and surface area using a grid-based
+method and the Constrained Delaunay Triangulation method.  Because the Tinfour software package
+does not support the Kriging technique used by the Salisbury University team, 
+I used its Natural Neighbor Interpolator. So the estimates shown
+below will be somewhat different from the Salisbury results. And,   
+as in the tables above, the values in the table are shown with more digits than 
+are really appropriate for the resolution of the  data.
+The extra precision is supplied to illustrate the character of the calculations
+used to provide the figures.
+ 
+
+| Data                  | Delaunay                  | Raster (grid)              |
+| --------------------- | ------------------------- | -------------------------- |
+| Lake Volume           |   2,424.04 km<sup>3</sup> |    2,423.45 km<sup>3</sup> |
+| Surface Area (water)  |  57,886.42 km<sup>2</sup> |   57,885.66 km<sup>2</sup> |
+| Avg. Depth            |      41.88 m              |       41.87                |
+| Avg. sample spacing   |     123.65 m              |         n/a                | 
+| Number of Elements    |  6,979,210 triangles      |  12,358,635 grid cells     | 
+| Time to compute       |         82 sec.           |         295 sec.           |
+ 
+The differences in computated values for volume, area, and average depth are all small
+enough to fall within reasonable limits of significance for the data. 
+One thing that does stand out is how much faster the Delaunay method was than the raster.
+This isn't surprising because, internally, the natural neighbor technique reproduces
+a lot of the steps that are performed by the Delaunay technique just to assemble the
+data it needs to conduct the interpolation.  Also, because the grid needs to cover a
+rectangular area that fully encloses the lake, many of its grid cells fall outside
+the bounds of the shoreline polygon or within the bounds of an island. In fact,
+only 5,788,566 cells were identified as lying over water (the relationship
+between this number and the surface area calculation is a natural consequence
+of the 100 meter grid spacing). 
+
+The table also reveals a consequence of the smaller area specified by
+the Salisbury University's digitized shoreline compared to previous efforts.
+In results in an increased estimate for the average depth of the lake
+compared to the traditional figure of 40 meters.
 
 Even if the Constrained Delaunay Triangulation technique offers only a modest 
 advantage in the evaluation of lake volume, there are other aspects of the analysis
