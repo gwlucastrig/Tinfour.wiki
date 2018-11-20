@@ -117,7 +117,7 @@ mesh, they become data sources for estimating bottom depth in shallow water.
 Although the shoreline data gives us the overall bounds of the
 lake, we also have to account for any islands that would
 reduce the overall volume computation. The Lake Victoria Shapefiles
-include 791 islands. Again, we treat the islands as constraints.  
+include 791 islands. Again, we treat the islands as constraints.
 When we add them to the mesh, they extend the partitioning of
 the collection of triangles into "water triangles" and "land triangles".
 
