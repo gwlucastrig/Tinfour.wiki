@@ -1,5 +1,3 @@
-**Under Construction:  Corrections and more content will be coming soon. Comments and suggestions are welcome**
-
 #  Introduction
 In this tutorial, I will show how to use a Constrained Delaunay Triangulation (CDT)
 to compute the volume of an enclosed body of water such as a lake or reservoir.
@@ -171,7 +169,7 @@ article on Lake Victoria (Wikipedia, 2018).
 
 | Data                  | Tinfour                   | Wikipedia              |
 | --------------------- | ------------------------- | ---------------------- |
-| Lake Volume           | 2667737 km<sup>3</sup>    | 2672000 km<sup>3</sup> |
+| Lake Volume           | 2667.74 km<sup>3</sup>    | 2672.00 km<sup>3</sup> |
 | Surface Area          |   66768 km<sup>2</sup>    |   66800 km<sup>2</sup> |
 | Avg. Depth            |      39.96 m              |      40 m              |
 | Avg. sample spacing   |    1603.07 m              | n/a                    |   
@@ -203,14 +201,14 @@ of the lake, I'd say that their methodology is much, much more than adequate.
 For their project, the Salisbury University team applied a revised methodology for digitizing
 the shoreline that excluded the Nile River and some wetland areas that had been drained
 since previous map efforts. Thus they arrived at a somewhat smaller value for the overall area.
-Based strictly on polygon geometry from the Salisbury Shapefiules, the area can be computed
-as shown below using the [Shoelace formula](https://en.wikipedia.org/wiki/Shoelace_formula)
+Based strictly on polygon geometry from the Salisbury Shapefiles, the area can be computed
+as shown below using the [Shoelace formula](https://en.wikipedia.org/wiki/Shoelace_formula).
 
 | Element                  | Value                     |
 | ------------------------ | ------------------------- |
-| Lake Surface Area(water) | 57,886.4 km<sup>2</sup>   |
-| Island Surface Area      |  2,060.1 km<sup>2</sup>   |
-| Overall Enclosed Area    | 59,946.5 km<sup>2</sup>   |
+| Lake Surface Area(water) | 57,886.42 km<sup>2</sup>   |
+| Island Surface Area      |  2,060.11 km<sup>2</sup>   |
+| Overall Enclosed Area    | 59,946.53 km<sup>2</sup>   |
  
 The table below shows an example of values for volume and surface area using a grid-based
 method and the Constrained Delaunay Triangulation method.  Because the Tinfour software package
@@ -241,7 +239,7 @@ rectangular area that fully encloses the lake, many of its grid cells fall outsi
 the bounds of the shoreline polygon or within the bounds of an island. In fact,
 only 5,788,566 cells were identified as lying over water (the relationship
 between this number and the surface area calculation is a natural consequence
-of the 100 meter grid spacing). 
+of the 100-meter grid spacing). 
 
 The table also reveals a consequence of the smaller area specified by
 the Salisbury University's digitized shoreline compared to previous efforts.
