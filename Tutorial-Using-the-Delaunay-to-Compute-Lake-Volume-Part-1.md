@@ -1,5 +1,5 @@
 #  Introduction
-In this tutorial, I will show how to use a Constrained Delaunay Triangulation (CDT)
+In this article, I will show how to use a Constrained Delaunay Triangulation (CDT)
 to compute the volume of an enclosed body of water such as a lake or reservoir.
 While computations of this type are usually performed using other methods,
 the approach described below provides a good illustration of the uses and versatility 
