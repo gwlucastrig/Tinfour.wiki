@@ -258,38 +258,48 @@ the interior.
 That's about it.  Here's the output from the LakeVolumeExample application.
 Since the Shapefiles for the lake and island areas define polygons,
 it is possible to compute their area using simple methods. Those calculations
-are included in the output as a reference. Fortunately, the Net Area from the
-Shapefiles matches the Surface Area computed using the triangulation.
+are included in the output as a reference. At first I was puzzled by the fact
+that the Net Area from the Shapefiles does not exactly match the Surface Area computed using the
+triangulation. It turns out that some of the polygon features in the source data are simple triangles
+that do not contain soundings.  Because they don't contain internal edges (all edges are constraint borders),
+the isWater() method does not detect that they are water features and they are not added to the tally.
+
+
+	Input Data
+	  Soundings
+		 Count:             12679
+		 Min (x,y,z):      345486.7, -332106.7,    -79.50 (feature 2197)
+		 Max (x,y,z):      705660.9,   54640.2,     -0.50 (feature 5276)
+		 width,height:     360174.2,  386746.9
+		 Nominal Spacing:    5037.1
+
+	Data from Shapefiles
+	  Lake area        6.93840107e+10     69,384,010,673 m2   69384.0 km2
+	  Island area      2.61629720e+09      2,616,297,199 m2    2616.3 km2
+	  Net area (water) 6.67677135e+10     66,767,713,474 m2   66767.7 km2
+	  Lake shoreline   3.84310964e+06          3,843,110 m     3843.1 km
+	  Island shoreline 3.23382902e+06          3,233,829 m     3233.8 km
+	  Total shoreline  7.07693866e+06          7,076,939 m     7076.9 km
+	  N Islands        741
+
+	Computations from Constrained Delaunay Triangulation
+	  Volume           2.66773715e+12  2,667,737,147,208 m3    2667.7 km3
+	  Surface Area     6.67677170e+10     66,767,717,048 m2   66767.7 km2
+	  Avg depth       39.96 m
+	  N Triangles     69717
+	  Est. Sample Spacing  1603.07 m
+
+
+
+	Time to load data             148.3 ms
+	Time to build TIN             259.2 ms
+	Time to compute lake volume    54.2 ms
+	Time for all analysis         313.4 ms
+	Time for all operations       461.7 ms
+ 
 The estimated sample spacing (average distance between soundings) was computed by
 averaging the lengths of all water edges (this criteria excluded the
 perimeter edges of the overall TIN).
-
-	Input Data
-		Soundings
-		Count:             12679
-		Min (x,y,z):      345486.7, -332106.7,    -79.50
-		Max (x,y,z):      705660.9,   54640.2,     -0.50
-		width,height:     360174.2,  386746.9
-		Nominal Spacing:    5037.1
-
-	Data from Shapefiles
-		Lake area       6.938401e+10
-		Island area     2.616297e+09
-		Net area        6.676771e+10
-		N Islands       741
-
-	Computations from Constrained Delaunay Triangulation
-		Volume          2.667737e+12
-		Surface Area    6.676772e+10
-		Avg depth      39.96
-		N Triangles    69717
-		Est. Sample Spacing  1603.07
-
-
-	Completed processing in 1095.8 ms
- 
-
- 
 
 #  References
 
