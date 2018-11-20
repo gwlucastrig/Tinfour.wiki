@@ -204,7 +204,7 @@ For their project, the Salisbury University team applied a revised methodology f
 the shoreline that excluded the Nile River and some wetland areas that had been drained
 since previous map efforts. Thus they arrived at a somewhat smaller value for the overall area.
 Based strictly on polygon geometry from the Salisbury Shapefiules, the area can be computed
-as shown below using the[Shoelace formula](https://en.wikipedia.org/wiki/Shoelace_formula)
+as shown below using the [Shoelace formula](https://en.wikipedia.org/wiki/Shoelace_formula)
 
 | Element                  | Value                     |
 | ------------------------ | ------------------------- |
@@ -216,11 +216,10 @@ The table below shows an example of values for volume and surface area using a g
 method and the Constrained Delaunay Triangulation method.  Because the Tinfour software package
 does not support the Kriging technique used by the Salisbury University team, 
 I used its Natural Neighbor Interpolator. So the estimates shown
-below will be somewhat different from the Salisbury results. And,   
-as in the tables above, the values in the table are shown with more digits than 
-are really appropriate for the resolution of the  data.
-The extra precision is supplied to illustrate the character of the calculations
-used to provide the figures.
+below will be somewhat different from the Salisbury results. And, as in the tables above, 
+the values in the table are shown with more digits than are really appropriate 
+for the resolution of the  data. The extra precision is supplied to reveal the
+character of the calculations used to provide the figures.
  
 
 | Data                  | Delaunay                  | Raster (grid)              |
