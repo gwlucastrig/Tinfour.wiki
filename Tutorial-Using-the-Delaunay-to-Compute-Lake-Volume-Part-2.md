@@ -254,6 +254,16 @@ the interior.
 	  return false;
 	}
 
+The isWater() method also comes in handy when estimating the distance between soundings.
+The Delaunay triangulation structure organizes the input data so that each
+sample vertex is connected to its nearby neighbors. So the triangulation provides
+a meaningful way of knowing which pairs of vertices to consider when tabulating
+the average distance between soundings. We simply look at the lengths of the
+connecting edges. But, in doing so, we want to only consider neighboring pairs
+where both vertices in the edge are soundings. The isWater() method will return a
+value of true only if that condition is met.
+
+
 #  Wrapping it up
 That's about it.  Here's the output from the LakeVolumeExample application.
 Since the Shapefiles for the lake and island areas define polygons,
@@ -261,7 +271,7 @@ it is possible to compute their area using simple methods. Those calculations
 are included in the output as a reference. At first I was puzzled by the fact
 that the Net Area from the Shapefiles does not exactly match the Surface Area computed using the
 triangulation. It turns out that some of the polygon features in the source data are simple triangles
-that do not contain soundings.  Because they don't contain internal edges (all edges are constraint borders),
+that do not contain soundings.  Because triangles don't contain internal edges (all edges are constraint borders),
 the isWater() method does not detect that they are water features and they are not added to the tally.
 
 
@@ -287,7 +297,7 @@ the isWater() method does not detect that they are water features and they are n
 	  Surface Area     6.67677170e+10     66,767,717,048 m2   66767.7 km2
 	  Avg depth       39.96 m
 	  N Triangles     69717
-	  Est. Sample Spacing  1603.07 m
+	  Est. Sample Spacing  2361.11 m
 
 
 
@@ -296,10 +306,7 @@ the isWater() method does not detect that they are water features and they are n
 	Time to compute lake volume    54.2 ms
 	Time for all analysis         313.4 ms
 	Time for all operations       461.7 ms
- 
-The estimated sample spacing (average distance between soundings) was computed by
-averaging the lengths of all water edges (this criteria excluded the
-perimeter edges of the overall TIN).
+
 
 #  References
 
