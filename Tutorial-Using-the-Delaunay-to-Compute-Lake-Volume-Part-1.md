@@ -172,7 +172,7 @@ article on Lake Victoria (Wikipedia, 2018).
 | Lake Volume           | 2667.74 km<sup>3</sup>    | 2672.00 km<sup>3</sup> |
 | Surface Area          |   66768 km<sup>2</sup>    |   66800 km<sup>2</sup> |
 | Avg. Depth            |      39.96 m              |      40 m              |
-| Avg. sample spacing   |    1603.07 m              | n/a                    |   
+| Avg. sample spacing   |    2361.11 m              | n/a                    |   
  
 The Tinfour estimates include more digits of precision than are appropriate
 for the accuracy and resolution of the source data.  The extra digits are
@@ -225,11 +225,11 @@ character of the calculations used to provide the figures.
 | Lake Volume           |   2,424.04 km<sup>3</sup> |    2,423.45 km<sup>3</sup> |
 | Surface Area (water)  |  57,886.42 km<sup>2</sup> |   57,885.66 km<sup>2</sup> |
 | Avg. Depth            |      41.88 m              |       41.87                |
-| Avg. sample spacing   |     123.65 m              |         n/a                | 
+| Avg. sample spacing   |     105.03 m              |         n/a                | 
 | Number of Elements    |  6,979,210 triangles      |  12,358,635 grid cells     | 
 | Time to compute       |         82 sec.           |         295 sec.           |
  
-The differences in computated values for volume, area, and average depth are all small
+The differences in computed values for volume, area, and average depth are all small
 enough to fall within reasonable limits of significance for the data. 
 One thing that does stand out is how much faster the Delaunay method was than the raster.
 This isn't surprising because, internally, the natural neighbor technique reproduces
