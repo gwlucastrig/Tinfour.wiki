@@ -117,11 +117,15 @@ code below, LakeData implements a Java Consumer that accepts objects
 of type SimpleTriangle.  The SimpleTriangle consists of three 
 Tinfour edges. The first thing that LakeData does when it receives
 a triangle from Tinfour is to extract the edges and see if they
-are enclosed in a constraint that defines "water".  If at least
-one of them is, then the code knows that the triangle lies
-within the polygon defining the lake outline and that it can
-be used to make a contribution to the volume calculation.
-If not, it is ignored.
+are enclosed in a constraint that defines "water".  If at least one of the three edges
+is unambiguously in the interior of the constraint, then the code knows that the
+whole triangle lies within the polygon defining the lake outline. If that condition
+is met, the triangle is used to make a contribution to the volume calculation.
+If not, it is ignored.  The word *unambiguous* is important here. If an edge
+lies on the boundary of a constraint polygon, it does not provide enough information
+for the process to know if if the triangle is inside or outside the constraint.
+So the process looks for edges that are inside the polygon and not touching
+the border except, perhaps, at an endpoint. 
 
 Here's most of the code for LakeData.  If you'd like, you can give it
 a quick scan.  I will break it out into parts in the discussion
