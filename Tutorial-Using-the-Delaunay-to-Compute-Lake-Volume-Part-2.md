@@ -259,9 +259,9 @@ The Delaunay triangulation structure organizes the input data so that each
 sample vertex is connected to its nearby neighbors. So the triangulation provides
 a meaningful way of knowing which pairs of vertices to consider when tabulating
 the average distance between soundings. We simply look at the lengths of the
-connecting edges. But, in doing so, we want to only consider neighboring pairs
-where both vertices in the edge are soundings. The isWater() method will return a
-value of true only if that condition is met.
+connecting edges. But, we only want to consider those edges that lie in water
+areas and connect pairs of soundings. The isWater() method will help us exclude edges
+that lie outside the constrained areas or on their borders.
 
 
 #  Wrapping it up
