@@ -265,7 +265,10 @@ a meaningful way of knowing which pairs of vertices to consider when tabulating
 the average distance between soundings. We simply look at the lengths of the
 connecting edges. But, we only want to consider those edges that lie in water
 areas and connect pairs of soundings. The isWater() method will help us exclude edges
-that lie outside the constrained areas or on their borders.
+that lie outside the constrained areas or on their borders. It turns out that for the
+Lake Victoria sample data, the sample spacing measured using the Delaunay triangulation
+and restricting the tally to "water edges" is about two thirds of the value estimated
+from the raw data using simple arithmetic.
 
 
 #  Wrapping it up
@@ -285,7 +288,7 @@ the isWater() method does not detect that they are water features and they are n
 		 Min (x,y,z):      345486.7, -332106.7,    -79.50 (feature 2197)
 		 Max (x,y,z):      705660.9,   54640.2,     -0.50 (feature 5276)
 		 width,height:     360174.2,  386746.9
-		 Nominal Spacing:    5037.1
+		 Nominal Spacing:    3561.7
 
 	Data from Shapefiles
 	  Lake area        6.93840107e+10     69,384,010,673 m2   69384.0 km2
