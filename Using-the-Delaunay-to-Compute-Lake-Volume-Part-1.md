@@ -137,8 +137,7 @@ do that the hard way, we could derive an equation by using
 Green's Theorem and evaluating the contour integral of the
 function z = f(x,y) over the boundaries of the triangle.
 Fortunately, the [MathPages](https://www.mathpages.com/home/kmath393.htm)
-website offers a much simpler way of finding the same result (Brown, 2018)
-
+website offers a much simpler way of finding the same result (Brown, 2018).
 It turns out that the volume of the water mass can be computed by taking
 the average of the depth for the three vertices and multiplying
 that times the area of the triangle computed from just its (x,y)
