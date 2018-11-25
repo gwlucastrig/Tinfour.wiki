@@ -27,8 +27,8 @@ lines between depth measurements to indicate the general depth of water masses. 
 computers,  it has become common to use interpolation techniques to produce grid products.
 But many older data products are available solely as digitized contours.
 While volume computations are generally performed using contours or grids, I prefer to go
-straight to the source. After all, contours are a derived product that often interpreted
-by eye or poorly understood computer programs. As such, they add one more layer of potential
+straight to the source. After all, a contour map is a derived product that is often interpreted
+by eye or poorly understood computer programs. As such, using contours adds one more layer of potential
 error to the estimation process. And grid techniques are subject to resolution and interpolation issues that 
 can also affect the accuracy of the calculated depth and surface area for bodies of water.
 On the other hand, bathymetry data in the form of soundings is a natural candidate
