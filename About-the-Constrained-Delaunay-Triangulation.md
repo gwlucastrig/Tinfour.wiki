@@ -22,7 +22,7 @@ are connected.
 Now let's consider an example where connecting vertices to
 their immediate neighbors is not necessarily the best treatment of
 a data set. The Delaunay provides an excellent tool for treating 
-terrestrial surface elevations derived from scattered points
+terrestrial surface elevations when they are derived from scattered points
 such as survey positions, GPS data, or Lidar information.
 But it is only effective when the elevation data can be modeled as
 a continuous surface (or, at least, approximated by a continuous surface).
