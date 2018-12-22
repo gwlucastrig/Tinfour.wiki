@@ -121,7 +121,7 @@ used in the picture below are based on the same palette and scale that
 were applied in the temperature plot above, the two figures look quite different.
 This stark contrast is due to the discontinuous nature of the Voronoi surface.
 
-[[images/IntroductionToNaturalNeighborInterpolation/image002.png]]
+![Voronoi Diagram of Surface Temperature](images/IntroductionToNaturalNeighborInterpolation/image002.png)
 
 Despite its discontinuous nature, the Voronoi has a useful
 characteristic that is readily apparent on inspection. Each edge in the
