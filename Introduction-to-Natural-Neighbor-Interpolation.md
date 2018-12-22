@@ -157,7 +157,7 @@ the structure. Some of the area from the neighbor polygons is transferred
 to the inertion polygon. And some of the edges coverd by the new polygon
 are subsumed.
 
-[[images/IntroductionToNaturalNeighborInterpolation/InsertionPicture3.png]]
+![Query Point Insertion for Voronoi Diagram](images/IntroductionToNaturalNeighborInterpolation/InsertionPicture3.png)
 
 # The Interpolation
 The insertion of the query point into the Voronoi Diagram establishes
