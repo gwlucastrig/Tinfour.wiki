@@ -24,7 +24,7 @@ a one hour period in October of 2018. When we use the term "unstructured data"
 for sample sets such as the one shown, we are referring to the fact that there
 is no identifiable structure in the placement of the sample positions.
 
-[[images/IntroductionToNaturalNeighborInterpolation/image001.png]]
+![Natural Neighbor Interpolation of Surface Temperature](images/IntroductionToNaturalNeighborInterpolation/image001.png)
 
 To create the figure, I used the Tinfour implementation of
 the natural-neighbors technique to interpolate a value for each pixel in the
