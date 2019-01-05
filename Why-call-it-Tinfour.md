@@ -9,11 +9,14 @@ The “tin” part of the name is straightforward. The acronym TIN stands for Tr
 Finally, the "four" part of the name reflects a bit of project history.   The logic used in the current TIN implementation was preceded by three distinctly different approaches to creating a TIN that were tried and, ultimately, rejected. So it took four tries to get the software right.
 
 
-
+<br>
+<br>
+<br>
 
 
 
 **References**
+
 Fat Cow (2018). _Free Farm-Fresh Web Icons_ [https://www.fatcow.com/free-icons](https://www.fatcow.com/free-icons)
 
 Guibas, L., Stolfi, J (1985). “Primitives for the Manipulation of General Subdivisions and the Computation of Voronoi Diagrams”, ACM Transactions on Graphics, Vol 4, No. 2, April 1985, p 74-123.
