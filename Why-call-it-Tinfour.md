@@ -6,7 +6,7 @@ The “tin” part of the name is straightforward. The acronym TIN stands for Tr
 
 ![Quad-Edge Data Structure](images/WhyCallItTinfour/QuadEdge2.png)
 
-Finally, the "four" part of the name reflects a bit of project history.   The logic used in the current TIN implementation was preceded by three distinctly different approaches to creating a TIN that were tried and, ultimately, rejected. So it took four tries to get the software right.
+Finally, the "four" part of the name reflects a bit of project history.   The logic used in the current TIN implementation was preceded by three distinctly different approaches to creating a TIN that were tried and, ultimately, rejected. So it took four tries to get the software right. Referring to that fact in the project name is a recognition that, to whatever degree the Tinfour package is successful, it is due as much to persistence as inspiration.
 
 
 <br>
