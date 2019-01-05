@@ -4,7 +4,7 @@ The “tin” part of the name is straightforward. The acronym TIN stands for Tr
 
 ![Cake Icon from FatCow 2018](images/WhyCallItTinfour/piece_of_cake_32_by_32.png) The “four” part is a bit more nuanced. In French, the word “four” means oven.  So you can think of Tinfour as a kind of oven for baking TINs. This etymology is also the inspiration for the cake icon that shows up in some of the Tinfour applications (by the way, authentic _petit fours_ are really quite good).   Of course, in English the word “four” is just a number.   And its use in the name Tinfour is a reflection of the quad-edge structure that serves as the building block for the graph-theoretical structures the software produces. 
 
-![Quad-Edge Data Structure](images/WhyCallItTinfour/QuadEdge2.png)
+                     ![Quad-Edge Data Structure](images/WhyCallItTinfour/QuadEdge2.png)
 
 Finally, the "four" part of the name reflects a bit of project history.   The logic used in the current TIN implementation was preceded by three distinctly different approaches to creating a TIN that were tried and, ultimately, rejected. So it took four tries to get the software right. Referring to that fact in the project name is a recognition that, to whatever degree the Tinfour package is successful, it is due as much to persistence as inspiration.
 
