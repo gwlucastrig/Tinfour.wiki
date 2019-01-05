@@ -2,9 +2,18 @@ Recently, a couple of users asked why this project is called Tinfour. So it seem
 
 The “tin” part of the name is straightforward. The acronym TIN stands for Triangulated Irregular Network.  The core data structure used in the Tinfour project, the [Delaunay Triangulation](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations), is a specific kind of TIN with a number of desirable properties.
 
-![Cake Icon](images/WhyCallItTinfour/piece_of_cake_32_by_32.png) The “four” part is a bit more nuanced. In French, the word “four” means oven.  So you can think of Tinfour as a kind of oven for baking TINs. This etymology is also the inspiration for the cake icon that shows up in some of the Tinfour applications (by the way, authentic _petit fours_ are really quite good).   Of course, in English the word “four” is just a number.   And its use in the name Tinfour is a reflection of the quad-edge structure that serves as the building block for the graph-theoretical structures the software produces. 
+![Cake Icon from FatCow 2018](images/WhyCallItTinfour/piece_of_cake_32_by_32.png) The “four” part is a bit more nuanced. In French, the word “four” means oven.  So you can think of Tinfour as a kind of oven for baking TINs. This etymology is also the inspiration for the cake icon that shows up in some of the Tinfour applications (by the way, authentic _petit fours_ are really quite good).   Of course, in English the word “four” is just a number.   And its use in the name Tinfour is a reflection of the quad-edge structure that serves as the building block for the graph-theoretical structures the software produces. 
 
 ![Quad-Edge Data Structure](images/WhyCallItTinfour/QuadEdge.png)
-**The Quad-Edge Data Structure popularized by Guibas and Stolfi (1985)**
 
 Finally, the "four" part of the name reflects a bit of project history.   The logic used in the current TIN implementation was preceded by three distinctly different approaches to creating a TIN that were tried and, ultimately, rejected. So it took four tries to get the software right.
+
+
+
+
+
+
+**References**
+Fat Cow (2018). _Free Farm-Fresh Web Icons_ [https://www.fatcow.com/free-icons](https://www.fatcow.com/free-icons)
+
+Guibas, L., Stolfi, J (1985). “Primitives for the Manipulation of General Subdivisions and the Computation of Voronoi Diagrams”, ACM Transactions on Graphics, Vol 4, No. 2, April 1985, p 74-123.
