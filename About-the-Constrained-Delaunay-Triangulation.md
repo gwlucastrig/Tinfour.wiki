@@ -76,9 +76,8 @@ was restored.  The outer bounds of a Delaunay Triangulation is always a convex p
 
 <img src="images/AboutTheCDT/ConstrainedDelaunayTriangulation.png" 
    alt="Constrained Delaunay Triangulation Logo"
-   title="Constrained Delaunay Triangulation>
-/>
-
+   title="Constrained Delaunay Triangulation">
+ 
 Let's conclude this wiki page with a practical example. Geographic
 Information Systems (GIS) use constraints to support a feature
 called "breaklines".  Breaklines are line-based representations
