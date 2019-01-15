@@ -74,7 +74,10 @@ it was omitted from the mesh by the vertex-connection logic. In the second trian
 the outlines were added as a series of constrained edges, so the missing edge
 was restored.  The outer bounds of a Delaunay Triangulation is always a convex polygon, so the first two triangulations include edges that are exterior to the letters. The LogoCDT application specified the letter shapes using Tinfour's PolygonContraint class. The polygon-based constraint provides a way of dividing the overall TIN extent into separate sub regions (the data and non-data areas).  The rendering logic in LogoCDT used this information to decide which edges to suppress when it drew the image.  
 
-![Constrained Delaunay Triangulation CDT](images/AboutTheCDT/ConstrainedDelaunayTriangulation.png)
+<img src="images/AboutTheCDT/ConstrainedDelaunayTriangulation.png" 
+   alt="Constrained Delaunay Triangulation Logo"
+   title="Constrained Delaunay Triangulation>
+/>
 
 Let's conclude this wiki page with a practical example. Geographic
 Information Systems (GIS) use constraints to support a feature
