@@ -170,6 +170,7 @@ Fortunately, it's easy to trick Netbeans into treating a Maven project as ordina
 Simply remove or rename the pom.xml files from the code hierarchy. The pom.xml file is the key
 configuration file used by Maven and, if it isn't in the code tree, Netbeans doesn't consider
 the code to be a Maven project.  Note, though, that Tinfour includes five pom.xml files. So you'll
-have to take care of them all.    
+have to take care of them all. You'll also have to configure the project properties to find the
+both the sources folders (the one's named src/main/java) and the resources folder that was described above. 
   
  
