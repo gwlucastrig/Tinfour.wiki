@@ -7,8 +7,11 @@ that both the source code and compiled API will remain accessible to developers
 and researchers who wish to use it in their own implementations. 
 
 The overall code base is organized into four separate modules: core, gis, analysis, and demo.
-Each module includes a distinct set of functions and utilities.  And each module is
-associated with a compiled Jar file.  If you wish, you can obtain these Jar files
+Although Tinfour may seem a rather small software project to be divided into so many
+separate modules, this approach has an advantage. It allows developers to select
+only the modules that they need for their own applications. Each module includes a
+distinct set of functions that are separated by general purpose and external dependencies.
+And each module is associated with its own compiled Jar file.  If you wish, you can obtain these Jar files
 directly from the [Maven Central Repository](https://search.maven.org/search?q=Tinfour) website, or you can build them yourself.
 
 A description of the Tinfour modules, and their dependencies, is given in the table below:
