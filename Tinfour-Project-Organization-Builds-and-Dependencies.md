@@ -75,6 +75,23 @@ Their compiled Jar files may be obtained via the Maven Central Repository.
 
 </table>
 
+As indicated above, the Tinfour package has two external dependencies. The first dependency is the 
+[laszip4j](https://github.com/mreutegg/laszip4j) package. Laszip4j allows the test and demonstration applications
+to read Lidar products in the highly specialized LAZ data compression
+format ("LAS" is the standard format for terrestrial Lidar data, the "Zip" is a
+call out to traditional compression methods).  This dependency is not part of the core functions, but
+is necessary for access to these data products.
+
+The second dependency is the [Apache Commons Math Library](https://commons.apache.org/proper/commons-math/).
+This dependency is required by the linear algebra and statistics functions
+needed by the Geographically Weighted Regression classes which
+are part of the non-core functionality. If you have
+an alternate linear algebra library in your own software, it would be
+possible to refactor the Tinfour code to perform the core regression
+functions using the alternative. You would, however, have to remove
+those functions that specifically require statistics elements
+(such as the T-Distribution) or provide your own alternative
+
 # Tinfour and the Maven Build Process
 Starting with Release 2.0, Tinfour uses the Maven build process. Maven has many
 useful features, but if you don't have Maven installed on your own system
