@@ -69,7 +69,7 @@ Apache Commons Math 3*<br>
 </tr>
 <tr>
 <td colspan=3>*Apache Commons Math 3 and laszip4j are external projects.<br>
-Compiled Jar files may be obtained via the Maven Central Repository.
+Their compiled Jar files may be obtained via the Maven Central Repository.
 </td>
 </tr>
 
