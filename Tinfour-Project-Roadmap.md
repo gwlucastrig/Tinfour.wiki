@@ -4,22 +4,6 @@ contributions from other developers. Migration to a  multi-contributor approach
 will be dependent on code maturity and public interest
 (i.e. whether anyone actually wants to work on it).
 
-## Current Work ##
-
-### The Constrained Delaunay Triangulation (CDT)###
-As of 5 February 2017, implementation of the Constrained Delaunay Triangulation (CDT) including
-support for restoring Delaunay conformity after constraints are added is complete.
-A CDT capability is now available in both the standard library and in the Tinfour Viewer application.
-
-A few minor improvements will follow in the following weeks
-
-1. Improvements to CDT rendering in the Tinfour Viewer, with point-reduction logic added
-   when zooming out over a large area of data (Done, 28 Feb 2017).
-2. Small performance improvements and implementation clean up.
-3. Additional documentation.
-
-
-   
 ## Future Work ##
 Future work will, of course, depend on whether the Tinfour project
 develops a user community. The items below describes some ideas we
