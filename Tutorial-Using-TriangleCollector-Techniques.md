@@ -100,8 +100,8 @@ Tinfour TIN, constructs a SimpleTriangle object to pass into the
 TriangleConsumer's "accept" method, and then returns control to the
 main application code.  At that point, the example prints the results:
 
-> Number of triangles   186
-> Total area:             0.92
+        Number of triangles   186
+        Total area:             0.92
 
  
 The mathematician Boris Nikolaevich Delaunay, for whom the Delaunay Triangulation is named,
@@ -111,14 +111,14 @@ vertices, _N_, the number of triangles in the triangulation is roughly _2N_.
 number of triangles does approach _2N_.  Just out of curiosity, I also tried running
 the example above with a larger number of vertices: 100000.
 
-> Number of triangles  199968
-> Total area:             1.00
+        Number of triangles  199968
+        Total area:             1.00
 
 As you can see, the ratio of vertices to triangles does, indeed approach
 a factor of two.
 
 # Conclusion
-One thing that you don't see in the example code above is the moderately complex code needed to
+One thing that you don't see in the example code above is the complexity of the code needed to
 loop through the set of triangles that comprise the TIN. At the beginning of this wiki
 article, I described the TriangleCollector implementation as "elegant". Its ability
 to encapsulate complexity and present a developer with a simple Application Programmer Interface (API)
