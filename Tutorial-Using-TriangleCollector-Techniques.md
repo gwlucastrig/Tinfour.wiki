@@ -1,7 +1,7 @@
 
 #  Introduction
 One of the best things that happens to an open-source project is
-when a user contributes an idea or implements code that extends the software
+when a user contributes an idea that extends the software
 beyond its original concept. The TriangleCollector class is one of those
 contibutions. It was provided by a user who needed a convenient way to
 process the collection of triangles that comprises a Delaunay Triangulation.
