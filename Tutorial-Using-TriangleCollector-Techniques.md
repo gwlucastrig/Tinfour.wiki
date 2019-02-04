@@ -125,7 +125,7 @@ One thing that you don't see in the example code above is the complexity of the 
 loop through the set of triangles that comprise the TIN. At the beginning of this wiki
 article, I described the TriangleCollector implementation as "elegant". Its ability
 to encapsulate complexity and present a developer with a simple Application Programmer Interface (API)
-is just what I was thinking when I used that term.
+is just what I was referring to when I used that term.
 
 You can find further, more ambitious use of the TriangleCollector in some of the other code
 examples in the Tinfour project.  Again, the [Lake Volume Example](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1) demonstrates a real-world application of the collector.
