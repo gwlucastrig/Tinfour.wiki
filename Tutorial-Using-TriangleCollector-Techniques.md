@@ -42,7 +42,7 @@ The first step in using the TriangleCollector is to define a "triangle consumer"
 So we will start this example by describing what a consumer does.
 
 In Java version 1.8, Oracle introduced the idea of a Java "Consumer".  The Java Consumer
-interface provides an alternate way to implement a loop in am application.
+interface provides an alternate way to implement a loop in an application.
 In a consumer loop, an implementation of the Consumer interface receives objects
 via the accept method. Control of the loop itself is handed over to an external
 code module. This approach is somewhat inside-out from the usual way of thinking
@@ -53,6 +53,9 @@ an external loop.
 This description sounds rather more abstract than I prefer.  The actual process is
 much easier to understand when you look at some code.  First, let's look at the consumer
 itself.
+
+	import java.util.function.Consumer;
+	import org.tinfour.common.SimpleTriangle;
 
 	class TriangleConsumer implements Consumer<SimpleTriangle> {
 
