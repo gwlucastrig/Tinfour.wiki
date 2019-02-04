@@ -15,7 +15,7 @@ a few suggestions on how to take advantage of its features.
 # Why the TriangleCollector is Needed
 The design of the Tinfour software library is strongly influenced by the need to
 process large data sets. Some of the geophysical data sets Tinfour supports
-can include multiple millions of data points. To process such large collections
+can include multiple millions of sample points. To process such large collections
 of vertices, the Tinfour software needs to be both fast and conservative in its
 use of memory. Thus, the data objects created by Tinfour tend to be quite lean
 in their design.
@@ -117,8 +117,8 @@ the example above with a larger number of vertices: 100000.
         Number of triangles  199968
         Total area:             1.00
 
-As you can see, the ratio of vertices to triangles does, indeed approach
-a factor of two.
+As you can see, the ratio of vertices to triangles does indeed become closer to
+a factor of two as the number of vertices grows.
 
 # Conclusion
 One thing that you don't see in the example code above is the complexity of the code needed to
