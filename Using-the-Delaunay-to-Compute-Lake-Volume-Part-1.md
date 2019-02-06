@@ -281,7 +281,7 @@ can be used for many different bodies of water including lakes, reservoirs, and 
 If anyone has knowledge of where I can find suitable data sets for investigation, 
 I would be grateful to hear about them.
 
-Although I used the Tinfour stools for my investigation, I tried to avoid
+Although I used the Tinfour tools for my investigation, I tried to avoid
 specific details about that software package in this write up. The techniques I describe should 
 be amenable to processing using other software libraries.   However, for those who
 wish more details, Part 2 of this tutorial provides specific steps and code examples
