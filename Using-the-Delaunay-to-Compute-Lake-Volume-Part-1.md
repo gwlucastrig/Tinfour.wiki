@@ -191,7 +191,7 @@ The data, contains "approximately" 4087217 million soundings as well as several 
 results.  It is provided at [LakeVicFish -- Harvard Dataverse](https://dataverse.harvard.edu/dataverse/LakeVicFish).
 The investigators used a grid-based method (interpolation by Ordinary Kriging) to estimate the lake volume
 rather than the Constrained Delaunay Triangulation method.  To do so, they divided the lake area
-into grid with a 100-meter square cell size. One of the design decisions an investigator makes
+into grid with a 100-by-100 meter cell size. One of the design decisions an investigator makes
 when using a grid-based technique is picking a grid-cell size that gives sufficiently fine 
 resolution to make a good estimate of the phenomenon being studied.  In view of the fact
 that the cell size used for the Salisbury calculation was about one six-millionth of the overall area
@@ -238,7 +238,7 @@ rectangular area that fully encloses the lake, many of its grid cells fall outsi
 the bounds of the shoreline polygon or within the bounds of an island. In fact,
 only 5,788,566 cells were identified as lying over water (the relationship
 between this number and the surface area calculation is a natural consequence
-of the 100-meter grid spacing). 
+of the 100-by-100 meter grid spacing). 
 
 The table also reveals a consequence of the smaller area specified by
 the Salisbury University's digitized shoreline compared to previous efforts.
