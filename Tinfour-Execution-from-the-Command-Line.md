@@ -112,7 +112,8 @@ Basically, the classpath features a list of the Jar files all concatenated toget
 Linux, the command would be similar, except that it would use colons instead of semicolons. 
 
 The command above is rather unreadable.  Because all the jar files for this discussion are in
-the same folder, you can take advantage of Java's wildcard option:
+the same folder, you can take advantage of Java's wildcard option. Under Windows, the command 
+would be
 
 ```
     java -Xmx2000m -classpath * org.tinfour.demo.viewer.TinfourViewerMain
@@ -120,12 +121,44 @@ the same folder, you can take advantage of Java's wildcard option:
 
 Note that the example above uses a simple * for the wildcard, and not *.jar.  That unusual
 specification often confuses developers. It is not the intuitive choice, but it is the
-design choice the authors of Java made. And it is the way Java works..
+design choice the authors of Java made. So it is the way you have to invoke java with
+a wildcard.  
+
+Note that under Linux, the command is slightly different. If you were to invoke java
+using the wildcard as shown above, the shell would
+expand the * specification into a list of files from the current folder and the
+classpath would not work.  For Linux, you need to enclose the wildcard in quotes.
+
+```
+    java -Xmx2000m -classpath "*" org.tinfour.demo.viewer.TinfourViewerMain
+```
 
 The discussion above had you put all the Jar files into a single folder or directory.
 That configuration was used for its simplicity, but is not mandatory.  In fact, the classpath
 can point to anywhere on your computer's file system and the various Jar files used by an
 application do not even have to be in the same directory.
+
+### Invoking other applications from the demo module ###
+The Tinfour Demo module contains a number of other Java "main" classes that perform
+various tests and demonstrations. If you would like to invoke them from the command line,
+you may do so by substituting the appropriate target.  For example, I often run the
+performance tests outside of my IDE so that I can ensure that I am measuring the system
+run times without overhead or other noise-factors that might be introduced by the IDE.
+Suppose I wished to run the RepeatedBuildTest (which measures the time required to construct
+a Delaunay Triangulation) using an input file named "sample.csv".   I could do so with the
+following command:
+
+```
+    java -Xmx2000m -classpath * org.tinfour.demo.performance.RepeatedBuildTest -in sample.csv
+```
+This command vector tells java that it is to use RepeatedBuildTest as its main class.  The
+command-line arguments -in and sample.csv are passed into the Java main as elements of the
+"String []args" array.
+
+A description of many of the example, performance, and test applications in the Demo module
+is given in the document [Tinfour Algorithms and Data Elements](http://gwlucastrig.github.io/Tinfour/doc/TinfourAlgorithmsAndDataElements.pdf).
+
+
 
 ## The -Xmx2000m option ##
 Depending on how large your input files are, the -Xmx2000m option may be unnecessary.
