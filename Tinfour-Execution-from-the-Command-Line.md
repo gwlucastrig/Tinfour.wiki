@@ -1,0 +1,133 @@
+# Introduction #
+This wiki page describes how to run the Tinfour application from the command line
+or from a script or .bat file.  If you are using an Integrated Development Enviroment (IDE)
+such as Eclipse or Netbeans, they will take care of a number of the details for you.
+But if you need to invoke any of the Tinfour applications directly, these notes should help.
+
+## Tinfour Organization ##
+The Tinfour source-code project is organized into modules: demo, analysis, gis, and core. Each of these
+modules is associated with a unique Java jar file.   The demo module includes a number of Java
+"main" classes which can be run from an IDE or from the command line.  Most of these applications
+are simple demonstrations or test utilities, but the Tinfour Viewer (class: TinfourViewerMain) provides
+a user interface that allows users to explore and view data. In fact, the pictures on
+the main Tinfour project page were produced using the Tinfour Viewer.  The notes below
+provide information about running the viewer from the command line.
+
+> For more information about the organization and content of the Tinfour modules
+> and Jar files, see the Tinfour Wiki page
+> at [Tinfour Builds and Dependencies](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Builds-and-Dependencies)
+
+# Obtaining the Compiled Jar files #
+Starting with Release 2.0, the Tinfour software project moved to a Maven build
+environment. Having access to Maven simplifies a number of software build issues,
+but having access to Maven is not required for running the Tinfour Viewer. 
+Some of the alternative approaches will be discussed below.
+
+The one prerequisite to running the Tinfour Viewer is to obtain the six Java Jar
+files required by the application.  Four of these Jar files originate with the Tinfour
+project and two others are taken from other open-source software projects.
+All of them can be downloaded from a public Internet service called 
+[Maven Central](https://search.maven.org/) You may do so "by hand", or, if you prefer,
+you can build the Tinfour Jar files using Maven. The Maven build process automatically
+downloads the external resources required by an application.
+
+## Option 1: Downloading Jar Files from the Maven Central Repository ##
+To download the Tinfour and supporting Jar files, browse to the web site 
+[Sonatype](https://search.maven.org/) .  Sonatype provides a search option that lets you find
+and download the latest versions of Tinfour.  Download the following Jar files and store
+them on a single folder:
+
+1.  TinfourAnalysis (TinfourAnalysis-2.0.jar, or later)
+2.  TinfourCore (TinfourCore-2.0.jar, or later)
+3.  TinfourGis  (TinfourGis-2.0.jar, or later)
+4.  TinfourDemo (TinfourDemo-2.0.jar or later).
+5.  laszip  (laszip4j-0.5.jar)
+6.  Apache Commons Math3 (commons-math3-3.6.1.jar)
+
+Note that the versions of each Jar are subject to change. You may even prefer to
+use more recent versions of Tinfour, if they are available. But you should be able
+to obtain the above listed Jar files for the forseeable future.
+
+## Option 2: Building under Maven ##
+If you are set up to use Maven and have downloaded the Tinfour software release, you can build
+the Tinfour Jar files and automatically download the external resources using a standard
+"mvn install" operation.  The results will be stored in your local Maven repository.
+For your preliminary investigation, you may find it more convenient to copy these
+all to a single folder.  To locate the Jar files, start by looking in the main
+repository, which is usually located in the main user folder or directory under
+the name .m2/repository   Beneath that, you should be able to locate the following
+(again, the version numbers are subject to change).
+
+1.  org\tinfour\TinfourAnalysis\2.0\TinfourAnalysis-2.0.jar
+2.  org\tinfour\TinfourCore\2.0\TinfourCore-2.0.jar
+3.  org\tinfour\TinfourGis\2.0\TinfourGis-2.0.jar
+4.  org\tinfour\TinfourDemo\2.0\TinfourDemo-2.0.jar
+5.  org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar
+6.  com\github\mreutegg\laszip4j\0.5\laszip4j-0.5.jar
+
+# Running the Tinfour Viewer #
+To run the Tinfour Viewer application, you will need to have the Java Runtime Environment (JRE)
+or Java Devlopment Kit (JDK) installed on your computer.  Ideally, you would also have the
+path to the Java "java" executable established in your system PATH environment variable.
+If you do, you should be able to run the Tinfour Viewer application by opening up a command
+window and typing
+
+```
+     java -Xmx2000m -jar TinfourDemo-2.0.jar
+```
+
+If you do not have the the java executable in your PATH environment variable, you may be able to locate 
+the executable and type in the full path.  For example, under Windows, you may be able to enter the following
+command (with the appropriate adjustment for Java version number)
+
+```
+     "C:\Program Files\Java\jdk1.8.0_201\bin\java" -Xmx2000m -jar TinfourDemo-2.0.jar
+```
+
+The treatment of PATH under Linux is similar (though the exact location of Java will 
+be different).
+
+## The -jar option versus the -classpath option ##
+When the java executable runs, it uses a concept known as the "classpath" to find the Jar files that
+contain the compiled class files needed by the application.  The classpath is often specified
+using the command-line option -classpath.  The example above used a slightly different approach.
+When the TinfourDemo jar is packaged, the Tinfour build specification (the "pom.xml" file) for that
+module includes instructions telling the java executable how to run the TinfourViewer.  If you were
+to inspect the content of the TinfourDemo-2.0.jar file, you would find a MANIFEST.MF file which
+includes text specifying the main class for the Viewer (org.tinfour.demo.viewer.TinfourViewerMain)
+and a classpath setting specifying the names of the five other Jar files that were indicated
+in the discussion above.  The -jar command line option tells the java executable to
+use the specifications in the MANIFEST.MF file. 
+
+You could also run the application from the command line using the classpath option.
+With the classpath option, you specify the entire list of Jars needed to run the application
+(including the main TinfourDemo jar).  You would also have to specify the full name of the
+TinfourViewerMain class.  Under Windows, the command would look something like the following
+
+```
+    java -Xmx2000m -classpath TinfourDemo-2.0.jar;TinfourGis-2.0.jar;TinfourAnalysis-2.0.jar;TinfourCore-2.0.jar;laszip4j-0.5.jar;commons-math3-3.6.1.jar org.tinfour.demo.viewer.TinfourViewerMain
+```
+
+Basically, the classpath features a list of the Jar files all concatenated together with semicolons. Under
+Linux, the command would be similar, except that it would use colons instead of semicolons. 
+
+The command above is rather unreadable.  Because all the jar files for this discussion are in
+the same folder, you can take advantage of Java's wildcard option:
+
+```
+    java -Xmx2000m -classpath * org.tinfour.demo.viewer.TinfourViewerMain
+```
+
+Note that the example above uses a simple * for the wildcard, and not *.jar.  That unusual
+specification often confuses developers. It is not the intuitive choice, but it is the
+design choice the authors of Java made. And it is the way Java works..
+
+The discussion above had you put all the Jar files into a single folder or directory.
+That configuration was used for its simplicity, but is not mandatory.  In fact, the classpath
+can point to anywhere on your computer's file system and the various Jar files used by an
+application do not even have to be in the same directory.
+
+## The -Xmx2000m option ##
+Depending on how large your input files are, the -Xmx2000m option may be unnecessary.
+The -Xmx option tells Java the maximum amount of memory it is allowed to use.  In many cases,
+you can omit this option or use a smaller memory setting.
