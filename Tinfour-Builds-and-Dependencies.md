@@ -1,5 +1,3 @@
-**Under Construction -- Please return to this page when it is complete**
-
 # Introduction
 One of the goals of the Tinfour software project is to keep its structure and
 organization as simple as possible. Its design strives to avoids complicated
