@@ -149,7 +149,7 @@ a Delaunay Triangulation) using an input file named "sample.csv".   I could do s
 following command:
 
 ```
-    java -Xmx2000m -classpath * org.tinfour.demo.performance.RepeatedBuildTest -in sample.csv
+ java -Xmx2000m -classpath * org.tinfour.demo.performance.RepeatedBuildTest -in sample.csv
 ```
 This command vector tells java that it is to use RepeatedBuildTest as its main class.  The
 command-line arguments -in and sample.csv are passed into the Java main as elements of the
