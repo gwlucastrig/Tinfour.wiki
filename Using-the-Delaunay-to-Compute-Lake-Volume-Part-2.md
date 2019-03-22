@@ -1,5 +1,3 @@
-**Under Construction:  Corrections and more content will be coming soon. Comments and suggestions are welcome**
-
 #  Introduction
 In Part 1 of this turtorial, I introduced a technique for computing lake volume using
 the Constrained Delaunay Triangulation. In that article, I tried to focus on the
