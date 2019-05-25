@@ -67,7 +67,7 @@ the three dimensional data has a uniform metric, we can use them to perform geom
 calculations such as volume and surface area using simple algebra with no
 special scaling or spherical geometry considerations.
 
-
+<a name="why_we_need_constraints"></a>
 ##  Why we need constraints
 While we can build a Delaunay Triangulation using just the soundings as an
 input, the soundings by themselves are not sufficient to make a good
