@@ -132,10 +132,13 @@ Adding the supplemental bathymetry points to the data collection brings the SVM 
 
 In developing the SVM, I experimented with a number of different approaches to interpolating values for the flat-triangle regions.   In the end, I elected to use the structure of the Delaunay Triangulation itself as a way of expediting the interpolation process. The edge-iterator methods provided by the Tinfour library made it easy to identify cases where a flat triangle shared a common edge with a non-flat triangle.  In such cases, the algorithm interpolates a depth value for the midpoint, M, of the common edge and inserts the vertex M into the triangulation as shown in the figure below.
 
-The depth value for M is computed using a weighted average based on the distances S1 from the bathymetry point D to M and S2 from the shoreline vertex C to M. Inserting the new midpoint vertex into the triangulation replaces the flat triangle ABC with two non-flat triangles.  It also has the benefit of slightly increasing the computed volume contribution for the area covered by the original triangle DBA.
+![Flat Triangle Remediation](images/ReservoirVolume/TwoTrigLabelsB.png)
+
+The depth value for M is computed using a weighted average based on the distances S<sub>1</sub> from the bathymetry point D to M and S<sub>2</sub> from the shoreline vertex C to M. Inserting the new midpoint vertex into the triangulation replaces the flat triangle ABC with two non-flat triangles.  It also has the benefit of slightly increasing the computed volume contribution for the area covered by the original triangle DBA.
 
 The flat-triangle remediation technique is a multi-pass process in which non-zero depth values gradually diffuse into the near-shore area.   Each iteration of the interpolation has a performance cost. So the flat-triangle remediation increases the overall runtime for the SVM software. The results are shown below.   While the compute volume is still not a perfect match for the TWDB values, the interpolation did close the gap. 
 
+An interpolation process such as the one used in SVM necessarily makes assumptions about how the bottom behaves. In applying a linear interpolation, SVM treats the bottom as if it transitioned from shore elevation to bottom elevations at a fixed rate, with a constant slope.  In real-world scenarios, that is sometimes true.  Sometimes, though, the bottom falls off quite steeply from the shore.  And, in fact, one of the steepest drop offs in Alan Henry Reservoir is in the immediate vicinity of the Montford Dam. It is probably not an accident, then, that one of the track lines for the survey vessel closely parallels the dam itself. By collecting soundings along the edge of the dam, the TWDB’s survey improved the fit of the bathymetry data to the actual bottom in a region where the gradient was particularly steep.
 
 <table border=0 cellspacing=0 cellpadding=0>
  <tr>
@@ -175,3 +178,48 @@ The flat-triangle remediation technique is a multi-pass process in which non-zer
  </tr>
 </table>
 
+##  The TWDB’s Improvements to Lake-Bottom Representations
+While both the SVM and the TWDB models address the issue of flat triangles using interpolation, the Texas Water Development Board takes the modeling one step further by addressing issues related to deeper-water areas. The TWDB developed an elegant technique that adds supplemental information to the bathymetry samples to reinforce features that are not well-represented by the survey data.  The figure below shows two views of the Alan Henry bathymetry.   The panel on the left was rendered using just the soundings collected by the survey (file AH17_surveypts.shp).  The panel on the right was rendered using the enhanced bathymetry data set created by the TWDB using their HydroEdit software suite (file AH17_AEIDWpts_vol.shp).  
+ 
+![Addition of AEIDW Points](images/AlanHenryComparison.png)
+
+The panel on the right reveals the presence of at least two submerged riverbeds on the lake bottom.   Once you know that the relic rivers are there, it is easy to see signs of them in the unenhanced survey data in the left panel. In places where the track lines cross the riverbeds, the 4.4 foot (1.34 m) sample spacing is dense enough to capture the deep spots. But because the track lines are so far apart, the sounding data does not provide sufficient detail to connect the deep samples into a bathymetric structure. By itself, the soundings data set does not carry enough information to represent the riverbeds.
+
+The HydroEdit system addresses this shortcoming in a two part process. First, the TWDB digitizes the paths of the original rivers using old U.S. Geological Survey (USGS) quadrangle maps and aerial photographs taken before the construction of the Montford Dam in 1991. Next, this digitized information is used to support a directed interpolation process which supplements the original soundings with computed bottom elevation points placed in the vicinity of the relic rivers. It is these supplemental points that reveal the structure of the rivers in the figure above. They also contribute information about the deeper water along the submerged riverbeds to the overall volume calculation for the reservoir volume.
+
+Here I must emphasize that the TWDB is not “inventing data”.  The reason that the riverbeds show up so well in the figure is because the digitized paths add new information to the sample set. The TWDB could have accomplished the same effect by running a track line along the path of the submerged riverbeds, but the expense and technical challenges of doing so would have been prohibitive. 
+
+The figure below shows a close-up view of the bathymetry data augmented with points interpolated using the AEIDW technique (file AH17_AEIDWpts_vol.shp).   Points were introduced near the path of the riverbed and in between track lines.
+
+![Structure of AEIDW Interpolated Points](images/ReservoirVolume/RiverChannelFromAEIDWColor.jpg)
+
+
+##  The AEIDW technique
+The digitized riverbeds give information about the horizontal positions of the features, but do not include elevation (depth) data. All vertical coordinates for the supplemental bottom elevation points are interpolated from measured bathymetry.  So you may wonder how the directed interpolation process used by the TWDB yields features that a conventional interpolation does not.
+
+The HydroEdit software interpolates supplemental data points using a technique called Anisotropic Elliptical Inverse Distance Weighting (AEIDW). AEIDW is an extension of the conventional IDW technique that is widely used in geophysical analysis (an excellent introduction to IDW is given at GIS Geography, 2018) IDW uses distance factors to adjust the degree to which neighboring samples contribute to the interpolated value for an interpolated point. AEIDW extends IDW based on the ideas of Venkatesh Merwade who argued for the importance of directionality in interpolation hydrographic data (Merwade, 2004).  
+
+To get an intuition for the AEIDW technique, imagine yourself wading along a slow-moving river with steeply banked sides.   The slope to your left and right will be quite a bit larger than the slope upstream or down.  And, if you wanted to estimate the elevation of the riverbed where you stood, you might find that sample points taken 500 feet upstream and down were actually more relevant to your interpolation that one taken 50 feet to your left. In an isotropic data set, distance-weighting factors are uniform in all directions. In an anisotropic data set, distance-weighting factors must be adjusted based on direction.   
+Merwade argued that because “river channels have anisotropic terrain” (p. 90), interpolations performed in the vicinity of rivers must consider the direction of the riverbed.  The TWDB’s digitized river data provides the information required to establish directionality and select which samples are included in the interpolation of vertices along their paths.  And, as we can see from the appearance of recognizable riverbeds in the figure above, that interpolation is sufficient to recover the structure of the bottom features and capture their contribution to the overall bottom estimate. 
+
+##  Using AEIDW data in SVM
+While SVM does not implement AEIDW functions, it can take advantage of the AEIDW-enhanced data set provided by the TWDB.  When SVM processed the augmented Alan Henry data with the optional flat-triangle remediation, the resulting volume estimate of 96,193 acre-ft was very close to the official value of 96,207.   The figure below shows plots of SVM results for the AEIDW data and the computed reservoir volumes for Alan Henry Reservoir as a function of water-level elevation the TWDB’s official results for the lake (from file AlanHenry_2005-07_r2016-11.txt). The fact that the SVM results so closely match those of the more sophisticated hydrographic tool gives evidence of the effectiveness of a volumetric computation based on the Delaunay Triangulation.  
+
+##  Conclusion and Acknowledgements
+The Simple Volumetric Model demonstrates one of the many uses of the versatile Delaunay Triangulation. But it does have one suboptimal feature that is visible in many of the images in this article. Near the shore, the geometry of the boundary edges leads to a number of “skinny” triangles and fan-like structures in the mesh.  In future work, I intend to investigate the use of Delaunay Refinement algorithms to adjust the structure of the mesh and produce more robust, uniform triangles. Fortunately, volumetric computations are not affected by skinny triangles.  But for applications that involve movement or flow (storm surge prediction, sediment transport, oxygenation and nutrient diffusion, etc.), the geometry of skinny triangles can lead to degraded numerical computations.
+
+To conclude this article, I’d like to thank the Texas Water Development Board for providing a valuable resource for public use. It is uncommon to find such a wealth of hydrographic information on the web.  The TWDB approach to the collection and dissemination of publically funded data is an example of the way information should be handled. I commend them on a job done right.
+
+##  References
+GIS Geography (2018). Inverse Distance Weighting (IDW) Interpolation. Accessed May, 2019 from https://gisgeography.com/inverse-distance-weighting-idw-interpolation
+ 
+Lucas, G. (2018). Using the Delauany to Compute Lake Volume – Part 1. Retrieved May, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1
+
+McEwen, T., Pothina, D., & Negusse, S. (2011). Improving efficiency and repeatability of lake volume estimates using Python. Proceedings of the 10th Python in Science Conference. (SCIPY 2011). Retrieved May, 2019 from http://conference.scipy.org/proceedings/scipy2011/pdfs/tyler_mcewen.pdf
+
+Merwade, V., & Maidment, D. (2004), Geospatial Description of River Cannels in Three Dimensions (CRWR Online Report -04-08) University of Texas at Austin,  Center for Research in Water Resources. Retrieved May, 2019 from https://repositories.lib.utexas.edu/handle/2152/6995.
+ 
+Texas Water Development Board. (2018). Volumetric and Sedimentation Survey of Alan Henry Reservoir, August 2017 Survey.  Austin, TX. Retrieved May, 2019 from http://www.twdb.texas.gov/hydro_survey/alanhenry/2017-08/AlanHenry2017_FinalReport.pdf
+
+Texas Water Development Board. (2019). Completed Surveys & Data. Retrieved May, 2019 from http://www.twdb.texas.gov/surfacewater/surveys/completed/list/index.asp
+ 
