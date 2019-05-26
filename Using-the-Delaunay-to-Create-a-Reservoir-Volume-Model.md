@@ -21,7 +21,7 @@ Estimating the surface area for a body of water is straightforward. All we have 
 
 Let’s look at a real-world example. In 2017, the Texas Water Development Board (TWDB) conducted a detailed bathymetric survey of Alan Henry Reservoir, a body of water that serves as part of the water supply for the City of Lubbock, Texas (TWDB, 2017, p. 1).  The TWDB does an extraordinary job of curating and publishing the information it collects in its surveys.  The data they posted on their website provides a valuable resource for researchers and was essential to the development of SVM.   Here is a view of the information from the 2017 survey (TWDB, 2019).
 
-![Alan Henry Reservoir Survey Lines](https://github.com/gwlucastrig/Tinfour/wiki/images/ReservoirVolume/AlanHenrySurveyLines1.png)
+![Alan Henry Reservoir Survey Lines](images/ReservoirVolume/AlanHenrySurveyLines1.png)
 
 As the picture above illustrates, bathymetry data is collected along “track lines” of soundings that follow the path of a moving vessel.  Along the track lines, soundings are spaced close together (SVM computed an average of 4.4 feet, or 1.34 meters, between points).  But the spacing between track lines is much larger. Naturally, the spacing between track lines is a compromise between higher accuracy achieved through closer spacing and cost factors that limit how many lines can be collected. Over time, the TWDB has settled on a spacing of about 500 feet, or 150 meters (McEwen, p. 104).  
 
@@ -194,13 +194,13 @@ The figure below shows a close-up view of the bathymetry data augmented with poi
 
 ![Structure of AEIDW Interpolated Points](images/ReservoirVolume/RiverChannelFromAEIDWColor.jpg)
 
-
 ##  The AEIDW technique
 The digitized riverbeds give information about the horizontal positions of the features, but do not include elevation (depth) data. All vertical coordinates for the supplemental bottom elevation points are interpolated from measured bathymetry.  So you may wonder how the directed interpolation process used by the TWDB yields features that a conventional interpolation does not.
 
 The HydroEdit software interpolates supplemental data points using a technique called Anisotropic Elliptical Inverse Distance Weighting (AEIDW). AEIDW is an extension of the conventional IDW technique that is widely used in geophysical analysis (an excellent introduction to IDW is given at [GIS Geography, 2018](https://gisgeography.com/inverse-distance-weighting-idw-interpolation/)). IDW uses distance factors to adjust the degree to which neighboring samples contribute to the interpolated value for an interpolated point. AEIDW extends IDW based on the ideas of Venkatesh Merwade who argued for the importance of directionality in interpolation hydrographic data (Merwade, 2004).  
 
-To get an intuition for the AEIDW technique, imagine yourself wading along a slow-moving river with steeply banked sides.   The slope to your left and right will be quite a bit larger than the slope upstream or down.  And, if you wanted to estimate the elevation of the riverbed where you stood, you might find that sample points taken 500 feet upstream and down were actually more relevant to your interpolation that one taken 50 feet to your left. In an isotropic data set, distance-weighting factors are uniform in all directions. In an anisotropic data set, distance-weighting factors must be adjusted based on direction.   
+To get an intuition for the AEIDW technique, imagine yourself wading along a slow-moving river with steeply banked sides.   The slope to your left and right will be quite a bit larger than the slope upstream or down.  And, if you wanted to estimate the elevation of the riverbed where you stood, you might find that sample points taken 500 feet upstream and down were actually more relevant to your interpolation that one taken 50 feet to your left. In an isotropic data set, distance-weighting factors are uniform in all directions. In an anisotropic data set, distance-weighting factors must be adjusted based on direction. 
+  
 Merwade argued that because “river channels have anisotropic terrain” (p. 90), interpolations performed in the vicinity of rivers must consider the direction of the riverbed.  The TWDB’s digitized river data provides the information required to establish directionality and select which samples are included in the interpolation of vertices along their paths.  And, as we can see from the appearance of recognizable riverbeds in the figure above, that interpolation is sufficient to recover the structure of the bottom features and capture their contribution to the overall bottom estimate. 
 
 ##  Using AEIDW data in SVM
