@@ -1,7 +1,4 @@
-
-#  Using the Delaunay Triangulation to Create a Simple Reservoir-Volume Model
-
-##  Introduction
+#  Introduction
 The previous article in this series described a technique for using the Delaunay Triangulation
 to estimate the volume of Lake Victoria in Africa 
 ([Lucas, 2018](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1)).
@@ -15,7 +12,7 @@ Considering the importance of water resources, it is not surprising that there a
 > Note: The source code for the Simple Volumetric Model and supporting software 
 > packages is available at the Tinfour Software Project website.  
 
-#  The Problem
+##  The Problem
 Estimating the surface area for a body of water is straightforward. All we have to do is digitize the shoreline (accounting for islands, dams, inlets, and coves) and compute the area of the enclosing polygons.  Estimating volume is a harder because it requires information about the depth (or bottom elevation) at a large number of locations across the body of water. Information about depth (bathymetry) is usually collected using a differential global positioning system (DGPS) coupled to a sonar-based fathometer to perform bottom-depth measurements, or soundings, at a large number of positions on the lake.  Collecting bathymetry information is an expensive and time-consuming process. And most surveys are limited in how completely they can cover a lake. Even when not constrained by schedule and budget, survey vessels are restricted to navigable water. In areas where a boat cannot go, depth data is unavailable.  
 
 Let’s look at a real-world example. In 2017, the Texas Water Development Board (TWDB) conducted a detailed bathymetric survey of Alan Henry Reservoir, a body of water that serves as part of the water supply for the City of Lubbock, Texas (TWDB, 2017, p. 1).  The TWDB does an extraordinary job of curating and publishing the information it collects in its surveys.  The data they posted on their website provides a valuable resource for researchers and was essential to the development of SVM.   Here is a view of the information from the 2017 survey (TWDB, 2019).
@@ -24,7 +21,7 @@ Let’s look at a real-world example. In 2017, the Texas Water Development Board
 
 As the picture above illustrates, bathymetry data is collected along “track lines” of soundings that follow the path of a moving vessel.  Along the track lines, soundings are spaced close together (SVM computed an average of 4.4 feet, or 1.34 meters, between points).  But the spacing between track lines is much larger. Naturally, the spacing between track lines is a compromise between higher accuracy achieved through closer spacing and cost factors that limit how many lines can be collected. Over time, the TWDB has settled on a spacing of about 500 feet, or 150 meters (McEwen, p. 104).  
 
-##  What the Simple Volumetric Model Does
+#  What the Simple Volumetric Model Does
 Most hydrographic models use some kind of interpolation and modeling technique to transform sample points into a regular grid of depth points.  Because of their structural simplicity, grid representations of data are widely used in Geographic Information Systems (GIS) and geophysical models. In GIS applications, the term “raster” is used for grid data sets.   Raster representations provide a convenient form for approximating surface area and volume for geophysical features.
 
 The Simple Volumetric Model takes a different approach. It models the volume directly from the measured bottom elevations using a Delaunay mesh technique. The mesh connects neighboring points into a network of triangular facets describing the bottom of the lake.  SVM computes the volume of the triangular column of water above each facet. The sum of these volumes gives the overall quantity of water in the lake or reservoir.   
@@ -37,7 +34,7 @@ The Delaunay mesh approach has the appealing characteristic of representing a tr
 
 That being said, I do not want to suggest that there is anything intrinsically wrong with raster representations of data. For the pictures above, I picked a very coarse grid.  I did so to convey ideas, not to suggest a viable practice. If the grid cell size were made smaller, the computed volume would approach the same values as the triangular mesh computation.   Geophysical analysts generally specify a raster cell size that is appropriate to the density and accuracy of the data collection. Broadly speaking, the cell size should be not more than half the size of the smallest feature of interest. For example, to ensure that the grid faithfully indicates the presence of a 20 meter depression in reservoir bottom, a cell size of 10 meters would be required.  For the Alan Henry survey, the sample spacing along track lines averages 4.4 feet.  For their analysis, TWDB used a cell size of 2 feet by 2 feet (TWDB, 2018, p 10).
 
-##  The Procedure
+## The Procedure
 In addition to the bathymetry sample, the Simple Volumetric Model requires a specification for the boundaries of the water mass. Typically, this information is obtained from an industry-standard Shapefile that supplies polygons based on the geometry of the shoreline when the reservoir is filled to capacity. The model uses the enclosing polygons to restrict the analysis to the part of the triangle mesh that covers the body of water (see Lucas 2018,[Why we need constraints](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1#why_we_need_constraints)). For the Alan Henry survey, the shoreline data is based on the “conservation pool elevation” of 2220 feet (677 m) above mean sea level (MSL).   
 
 As the reservoir volume declines, the shoreline elevation follows.  The amount of water in the column above each triangular facet also decreases.  Gradually, the reduced water volume uncovers triangular sections that would be submerged when the water level was high. Recognizing this behavior, we see that computing volume and surface area as a function of water level is just a matter of bookkeeping.  The Simple Volumetric Model accounts for the volume contribution of submerged or partially submerged triangles and removes the dry triangles from the calculation.
@@ -47,7 +44,7 @@ The graphs below show the results from the Simple Volumetric Model using the TWD
 ![Alan Henry Reservoir Volume](images/ReservoirVolume/AlanHenryReservoirVolume.png)
 ![Alan Henry Reservoir Surface Area](images/ReservoirVolume/AlanHenryReservoirSurfaceArea.png)
 
-##  Refining the Model
+#  Refining the Model
 The official results from the TWDB provide a standard against which the results from the SVM can be compared. 
 And it turns out that the initial volume estimate from SVM falls short of those given by the TWDB (TWDB, 2017, p. 2).
 
@@ -178,7 +175,7 @@ The flat-triangle remediation technique is a multi-pass process in which non-zer
 
 An interpolation process such as the one used in SVM necessarily makes assumptions about how the bottom behaves. In applying a linear interpolation, SVM treats the bottom as if it transitioned from shore elevation to bottom elevations at a fixed rate, with a constant slope.  In real-world scenarios, that is sometimes true.  Sometimes, though, the bottom falls off quite steeply from the shore.  And, in fact, one of the steepest drop offs in Alan Henry Reservoir is in the immediate vicinity of the Montford Dam. It is probably not an accident, then, that one of the track lines for the survey vessel closely parallels the dam itself. By collecting soundings along the edge of the dam, the TWDB’s survey improved the fit of the bathymetry data to the actual bottom in a region where the gradient was particularly steep.
 
-##  The TWDB’s Improvements to Lake-Bottom Representations
+#  The TWDB’s Improvements to Lake-Bottom Representations
 While both the SVM and the TWDB models address the issue of flat triangles using interpolation, the Texas Water Development Board takes the modeling one step further by addressing issues related to deeper-water areas. The TWDB developed an elegant technique that adds supplemental information to the bathymetry samples to reinforce features that are not well-represented by the survey data.  The figure below shows two views of the Alan Henry bathymetry.   The panel on the left was rendered using just the soundings collected by the survey (file AH17_surveypts.shp).  The panel on the right was rendered using the enhanced bathymetry data set created by the TWDB using their HydroEdit software suite (file AH17_AEIDWpts_vol.shp).  
  
 ![Addition of AEIDW Points](images/ReservoirVolume/AlanHenryComparison.png)
@@ -206,12 +203,12 @@ Merwade argued that because “river channels have anisotropic terrain” (p. 90
 While SVM does not implement AEIDW functions, it can take advantage of the AEIDW-enhanced data set provided by the TWDB.  When SVM processed the augmented Alan Henry data with the optional flat-triangle remediation, the resulting volume estimate of 96,193 acre-ft was very close to the official value of 96,207.   The figure below shows plots of SVM results for the AEIDW data and the computed reservoir volumes for Alan Henry Reservoir as a function of water-level elevation the TWDB’s official results for the lake (from file AlanHenry_2005-07_r2016-11.txt). The fact that the SVM results so closely match those of the more sophisticated hydrographic tool gives evidence of the effectiveness of a volumetric computation based on the Delaunay Triangulation.
 ![Graphs using AEIDW data](images/ReservoirVolume/VolumeComparisonAEIDW.png)
 
-##  Conclusion and Acknowledgements
+#  Conclusion and Acknowledgements
 The Simple Volumetric Model demonstrates one of the many uses of the versatile Delaunay Triangulation. But it does have a suboptimal feature that is visible in many of the images in this article. Near the shore, the geometry of the boundary edges leads to a number of “skinny” triangles and fan-like structures in the mesh.  In future work, I intend to investigate the use of Delaunay Refinement algorithms to adjust the structure of the mesh and produce more robust, uniform triangles. Fortunately, volumetric computations are not affected by skinny triangles.  But for applications that involve movement or flow (storm surge prediction, sediment transport, oxygenation and nutrient diffusion, etc.), the geometry of skinny triangles can lead to degraded numerical computations.
 
 To conclude this article, I’d like to thank the Texas Water Development Board for providing a valuable resource for public use. It is uncommon to find such a wealth of hydrographic information on the web.  The TWDB approach to the collection and dissemination of publically funded data is an example of the way information should be handled. I commend them on a job done right.
 
-##  References
+#  References
 GIS Geography (2018). Inverse Distance Weighting (IDW) Interpolation. Accessed May, 2019 from https://gisgeography.com/inverse-distance-weighting-idw-interpolation
  
 Lucas, G. (2018). Using the Delauany to Compute Lake Volume – Part 1. Retrieved May, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1
