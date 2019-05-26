@@ -21,7 +21,7 @@ Estimating the surface area for a body of water is straightforward. All we have 
 
 Let’s look at a real-world example. In 2017, the Texas Water Development Board (TWDB) conducted a detailed bathymetric survey of Alan Henry Reservoir, a body of water that serves as part of the water supply for the City of Lubbock, Texas (TWDB, 2017, p. 1).  The TWDB does an extraordinary job of curating and publishing the information it collects in its surveys.  The data they posted on their website provides a valuable resource for researchers and was essential to the development of SVM.   Here is a view of the information from the 2017 survey (TWDB, 2019).
 
-![Alan Henry Reservoir Survey Lines](images/ReservoirVolume/AlanHenrySurveyLines1.png)
+![Alan Henry Reservoir Survey Lines](https://github.com/gwlucastrig/Tinfour/wiki/images/ReservoirVolume/AlanHenrySurveyLines1.png)
 
 As the picture above illustrates, bathymetry data is collected along “track lines” of soundings that follow the path of a moving vessel.  Along the track lines, soundings are spaced close together (SVM computed an average of 4.4 feet, or 1.34 meters, between points).  But the spacing between track lines is much larger. Naturally, the spacing between track lines is a compromise between higher accuracy achieved through closer spacing and cost factors that limit how many lines can be collected. Over time, the TWDB has settled on a spacing of about 500 feet, or 150 meters (McEwen, p. 104).  
 
