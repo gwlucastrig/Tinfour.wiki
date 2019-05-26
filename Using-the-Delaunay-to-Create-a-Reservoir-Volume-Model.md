@@ -182,7 +182,7 @@ An interpolation process such as the one used in SVM necessarily makes assumptio
 ##  The TWDB’s Improvements to Lake-Bottom Representations
 While both the SVM and the TWDB models address the issue of flat triangles using interpolation, the Texas Water Development Board takes the modeling one step further by addressing issues related to deeper-water areas. The TWDB developed an elegant technique that adds supplemental information to the bathymetry samples to reinforce features that are not well-represented by the survey data.  The figure below shows two views of the Alan Henry bathymetry.   The panel on the left was rendered using just the soundings collected by the survey (file AH17_surveypts.shp).  The panel on the right was rendered using the enhanced bathymetry data set created by the TWDB using their HydroEdit software suite (file AH17_AEIDWpts_vol.shp).  
  
-![Addition of AEIDW Points](images/AlanHenryComparison.png)
+![Addition of AEIDW Points](images/ReservoirVolume/AlanHenryComparison.png)
 
 The panel on the right reveals the presence of at least two submerged riverbeds on the lake bottom.   Once you know that the relic rivers are there, it is easy to see signs of them in the unenhanced survey data in the left panel. In places where the track lines cross the riverbeds, the 4.4 foot (1.34 m) sample spacing is dense enough to capture the deep spots. But because the track lines are so far apart, the sounding data does not provide sufficient detail to connect the deep samples into a bathymetric structure. By itself, the soundings data set does not carry enough information to represent the riverbeds.
 
