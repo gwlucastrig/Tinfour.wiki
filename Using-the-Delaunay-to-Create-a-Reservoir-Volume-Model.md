@@ -1,4 +1,3 @@
-**Under Construction -- Text and Images Coming Soon**
 
 #  Using the Delaunay Triangulation to Create a Simple Reservoir-Volume Model
 
