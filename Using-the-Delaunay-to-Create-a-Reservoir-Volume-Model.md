@@ -132,7 +132,7 @@ by the survey vessel. The outline of the area is obtained from the digitized sho
 
 There are two ways to remediate the flat-triangle features. First, if we can find sources of additional
 data in the near-shore area, we can use them to prevent some of the flat triangles from occurring.
-Second, we can modify the remaining flat triangles by inserting vertices with non-zero depth
+Second, we can modify the remaining flat triangles by inserting synthetic vertices with non-zero depth
 values into their structures. 
 
 For Alan Henry Reservoir, the TWDB was able to digitize supplementary depth data from aerial
