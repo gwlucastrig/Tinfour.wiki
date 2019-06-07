@@ -60,7 +60,10 @@ volume and surface area as a function of water level is just a matter of bookkee
 All a mesh-based model needs to do is add up the contributions of submerged and partially submerged
 triangles and remove the dry triangles from the calculation.
 
-The graphs below show the results from the Simple Volumetric Model using the TWDB data for Alan Henry Reservoir. The graphs model water volume and surface area for water levels starting at about 2145 feet above mean sea level (MSL) where the reservoir is essential empty to the conservation pool elevation of 2220 feet MSL where the reservoir is filled to capacity. 
+The graphs below show the results from the Simple Volumetric Model using the TWDB data for Alan Henry Reservoir.
+The graphs model water volume and surface area for water levels starting at about 2145 feet above mean sea level (MSL)
+where the reservoir is essentially empty to the conservation pool elevation of 2220 feet MSL where
+the reservoir is essentially full. 
 
 ![Alan Henry Reservoir Volume](images/ReservoirVolume/AlanHenryReservoirVolume.png)
 ![Alan Henry Reservoir Surface Area](images/ReservoirVolume/AlanHenryReservoirSurfaceArea.png)
@@ -108,7 +111,7 @@ Let’s consider the differences in the two results and see if we find out what 
  </tr>
  <tr>
   <td>Run Time (seconds)</td>
-  <td>7.8</td>
+  <td>4.42</td>
   <td>N/A</td>
  </tr>
 </table>
@@ -118,10 +121,16 @@ survey vessels can only collect bathymetry data in navigable waters. This restri
 in shallow, near-shore regions of the reservoir. Near the boundaries of the reservoir, the Delaunay triangulation
 often forms triangles that consist solely of vertices contributed by the shoreline polygons. Since all of these vertices
 are set to the conservation-pool elevation, the resulting triangles are treated as having a depth of zero.
-So the flat, near-shore triangles make no contribution to the overall water volume estimate,
-even though we know that they are covered with water and should make at least some contribution to the overall volume.
-The initial run of the SVM resulted in 203 acres of flat triangles, or nearly 7 percent of the conservation-pool area.
-Consequently, the model treated a significant portion of the reservoir as if they made no contribution to the overall volume.
+
+So the flat, near-shore triangles make no contribution to the estimated capacity of the reservoir.
+But when the reservoir is full, or nearly full, those triangles will be covered with water.
+So they do, in fact, contribute to overall volume of the water mass. A calculation that does
+not correct for the flat triangle areas may substantially underestimate the reservoir capacity.
+
+The initial run of SVM found 203 acres of flat triangles, or nearly 7 percent of the total
+conservation pool area. Clearly, that is an unacceptably large portion of the reservoir
+to neglect in our calculations. So, to accurately model the capacity of the reservoir,
+our model requires some means of adjusting for the flat triangles.
 
 We can gain insight into ways to improve the flat-triangle features by looking at the geometry of the mesh
 in areas where the form. The figure below illustrates the layout of flat triangles for a the southeast
@@ -160,13 +169,13 @@ flat triangles in the mesh.
  </tr>
  <tr>
   <td>Flat Triangle Count</td>
-  <td'>12,687</td>
+  <td>12,687</td>
   <td'>8628</td>
  </tr>
 </table>
 
 Although the supplemental bathymetry points bring the SVM results closer to the 96,207 figure cited by the TWDB,
-they do not eliminate all the flat triangles. To eliminate the remaining flat triangles,
+they do not eliminate all the flat triangles. To remediate the remaining flat triangles,
 we turn to a triangle-modification approach. As noted above, the source data does not include information about
 the reservoir bottom within the areas marked by flat triangles. But the flat triangles do lie within
 the bounds of the shoreline polygons. So we know that they are covered with water to at least some small depth.
@@ -215,7 +224,7 @@ The flat-triangle remediation technique is a multi-pass process in which non-zer
  </tr>
  <tr>
   <td>Run Time (seconds)</td>
-  <td>30.2</td>
+  <td>7.99</td>
   <td>N/A</td>
  </tr>
 </table>
@@ -225,7 +234,7 @@ An interpolation process such as the one used in SVM necessarily makes assumptio
 
 #  The TWDB’s Improvements to Lake-Bottom Representations
 While both the SVM and the TWDB models address the issue of flat triangles using interpolation,
-the Texas Water Development Board takes the modeling one step further by improving the treatment of deeper-water areas.
+the Texas Water Development Board takes the modeling one step further by improving the treatment of deep-water areas.
 The TWDB developed an elegant technique that adds supplemental information to the bathymetry samples
 to reinforce bottom features that are not well-represented by the survey data. The figure below shows two views of the Alan Henry bathymetry. The panel on the left was rendered using just the soundings collected by the survey (file AH17_surveypts.shp). The panel on the right was rendered using the enhanced bathymetry data set created by the TWDB using their HydroTools software suite (file AH17_AEIDWpts_vol.shp). 
  
