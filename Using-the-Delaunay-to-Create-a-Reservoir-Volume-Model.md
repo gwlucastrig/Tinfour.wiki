@@ -121,11 +121,10 @@ survey vessels can only collect bathymetry data in navigable waters. This restri
 in shallow, near-shore regions of the reservoir. Near the boundaries of the reservoir, the Delaunay triangulation
 often forms triangles that consist solely of vertices contributed by the shoreline polygons. Since all of these vertices
 are set to the conservation-pool elevation, the resulting triangles are treated as having a depth of zero.
-
-So the flat, near-shore triangles make no contribution to the estimated capacity of the reservoir.
-But when the reservoir is full, or nearly full, those triangles will be covered with water.
-So they do, in fact, contribute to overall volume of the water mass. A calculation that does
-not correct for the flat triangle areas may substantially underestimate the reservoir capacity.
+These flat, near-shore triangles make no contribution to the estimated capacity of the reservoir.
+But when the reservoir is full, or nearly full, the areas corresponding to the flat triangles will
+be covered with water. And a calculation that does not account for the volume associated with the
+flat triangle areas may substantially underestimate the reservoir capacity.
 
 The initial run of SVM found 203 acres of flat triangles, or nearly 7 percent of the total
 conservation pool area. Clearly, that is an unacceptably large portion of the reservoir
