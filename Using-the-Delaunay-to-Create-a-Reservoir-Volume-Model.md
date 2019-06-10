@@ -5,7 +5,12 @@ to estimate the volume of Lake Victoria in Africa
 In this article, I will extend that technique to an application that has more immediate and practical uses:
 estimating changes in the volume and surface area of a reservoir or public water supply based on observed changes in water level.
 
-One notable characteristic of Lake Victoria, other than its enormous size, is that the lake volume and water level tends to remain the same from season to season and even from year to year. A public water supply is seldom so stable. Drought and consumer demand can result in substantial changes in the amount of water available in a lake or reservoir. When the managers of a public water supply need to assess the state of their resources, the primary indicator of water volume is the water level. So a model that can accurately estimate water volume based on observed elevation the lake surface is a useful tool. 
+One notable characteristic of Lake Victoria, other than its enormous size, is that the lake volume and water
+level tend to remain the same from season to season and even from year to year. A public water supply
+is seldom so stable. Drought and consumer demand can result in substantial changes in the amount of water
+available in a lake or reservoir. When the managers of a public water supply need to assess the state
+of their resources, the primary indicator of water volume is the water level. So a model that can
+accurately estimate water volume based on observed elevation of the lake surface is a useful tool. 
 
 Considering the importance of water resources, it is not surprising that there are sophisticated professional hydrographic models
 for estimating reservoir volume. This article will discuss the development of a more modest tool,
