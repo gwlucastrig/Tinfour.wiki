@@ -10,7 +10,8 @@ level tend to remain the same from season to season and even from year to year. 
 is seldom so stable. Drought and consumer demand can result in substantial changes in the amount of water
 available in a lake or reservoir. When the managers of a public water supply need to assess the state
 of their resources, the primary indicator of water volume is the water level. So a model that can
-accurately estimate water volume based on observed elevation of the lake surface is a useful tool. 
+accurately estimate water volume based on the observed elevation of the shoreline or surface
+can provide valuable insight into trends, capacity, and the reservoir's ability to meet public needs. 
 
 Considering the importance of water resources, it is not surprising that there are sophisticated professional hydrographic models
 for estimating reservoir volume. This article will discuss the development of a more modest tool,
