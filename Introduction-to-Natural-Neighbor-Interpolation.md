@@ -45,7 +45,7 @@ eventually we would encounter a convex outer boundary of the data set.
 Second, when we think about natural-neighbor interpolation, it
 is useful to separate the *position* of the samples from the *value*
 of the samples. In the example above, I chose temperature as the phenomenon of
-interest because uses a completely different unit system and coordinate scale
+interest because it uses a completely different unit system and coordinate scale
 than the Cartesian coordinates of the sample point positions. That choice
 emphasizes that the idea that the value can be thought of as a function of the
 position, but that position and value elements are separate entities. In the
