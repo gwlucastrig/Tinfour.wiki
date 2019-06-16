@@ -42,8 +42,8 @@ take the trouble of dealing with builds, dependencies, and libaries.
 The Tinfour "fat jar" is available at the Maven Central Repository as a file called
 TinfourDemo-2.1-jar-with-dependencies.jar (you may substitute the latest version as appropriate).
 It still requires that you have Java installed on your system before you run it,
-but depending on which version of Java you have, you may be able to run the main TinfourViewer
-demonstration by simple double-clicking on the file from your file system explorer.
+but depending on which version of Java you've installed, you may be able to run the main TinfourViewer
+demonstration by simply double-clicking on the file from your file system explorer.
 Alternately, you can run it from the command-line using the following command:
 
     java -jar TinfourDemo-2.1-jar-with-dependencies.jar
