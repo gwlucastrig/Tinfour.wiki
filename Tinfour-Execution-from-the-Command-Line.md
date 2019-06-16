@@ -27,9 +27,29 @@ The one prerequisite to running the Tinfour Viewer is to obtain the six Java Jar
 files required by the application.  Four of these Jar files originate with the Tinfour
 project and two others are taken from other open-source software projects.
 All of them can be downloaded from a public Internet service called 
-[Maven Central](https://search.maven.org/) You may do so "by hand", or, if you prefer,
+[Sonatype's Maven Central Repository](https://search.maven.org/search?q=Tinfour) 
+or [Maven Central](http://central.maven.org/maven2/org/tinfour/) 
+You may download these files "by hand" using your web browser, or, if you prefer,
 you can build the Tinfour Jar files using Maven. The Maven build process automatically
 downloads the external resources required by an application.
+
+# An Alternate: Running Tinfour Demonstration Applications with the Tinfour "Fat Jar"
+Starting with Tinfour Release 2.1 (June, 2019), the release also includes a "fat jar"
+which bundles all the dependencies into a single jar file.  This approach is convenient
+if you just want to run one of the Tinfour demo applications and do not want to
+take the trouble of dealing with builds, dependencies, and libaries.
+
+The Tinfour "fat jar" is available at the Maven Central Repository as a file called
+TinfourDemo-2.1-jar-with-dependencies.jar (you may substitute the latest version as appropriate).
+It still requires that you have Java installed on your system before you run it,
+but depending on which version of Java you have, you may be able to run the main TinfourViewer
+demonstration by simple double-clicking on the file from your file system explorer.
+Alternately, you can run it from the command-line using the following command:
+
+    java -jar TinfourDemo-2.1-jar-with-dependencies.jar
+
+ 
+# General Options for Downloading and Running Tinfour
 
 ## Option 1: Downloading Jar Files from the Maven Central Repository ##
 To download the Tinfour and supporting Jar files, browse to the web site 

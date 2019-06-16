@@ -11,9 +11,18 @@ separate modules, this approach has an advantage. It allows developers to select
 only the modules that they need for their own applications. Each module includes a
 distinct set of functions that are separated by general purpose and external dependencies.
 And each module is associated with its own compiled Jar file.  If you wish, you can obtain these Jar files
-directly from the [Maven Central Repository](https://search.maven.org/search?q=Tinfour) website, or you can build them yourself.
+directly from [Sonatype's Maven Central Repository](https://search.maven.org/search?q=Tinfour) website,
+or the [Maven Central Repository](http://central.maven.org/maven2/org/tinfour/),
+ot or you can build them yourself.
 
-A description of the Tinfour modules, and their dependencies, is given in the table below:
+
+
+The table below gives a description of the Tinfour modules, and their dependencies. If you are building
+your own software, this information will help you integrate the modules with your project.
+Starting with Tinfour Release 2.1 (June, 2019), the release also includes a "fat jar"
+which bundles all the dependencies into a single jar file.  If you would just like to run the Tinfour
+Viewer demonstration program you may do so by accessing the Java jar file TinfourDemo-2.1-jar-with-dependencies.jar
+(you may substitute the latest version as appropriate).
  
 <table>
 <tr>
