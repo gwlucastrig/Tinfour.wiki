@@ -34,7 +34,7 @@ you can build the Tinfour Jar files using Maven. The Maven build process automat
 downloads the external resources required by an application.
 
 # An Alternate: Running Tinfour Demonstration Applications with the Tinfour "Fat Jar"
-Starting with Tinfour Release 2.1 (June, 2019), the release also includes a "fat jar"
+Starting with Tinfour Release 2.1 (June, 2019), the release also includes a pre-built "fat jar"
 which bundles all the dependencies into a single jar file.  This approach is convenient
 if you just want to run one of the Tinfour demo applications and do not want to
 take the trouble of dealing with builds, dependencies, and libaries.
