@@ -20,8 +20,11 @@ the purpose of SVM is not to compete with established software solutions, but to
 the Delaunay Triangulation. Even so, I think that looking at the implementation of the SVM will provide a good
 introduction to some of the issues inherent in modeling the hydrography of a public water supply. 
 
-> Note: The source code for the Simple Volumetric Model and supporting software 
-> packages is available at the Tinfour Software Project website. 
+> **Note:** The source code for the Simple Volumetric Model and supporting software 
+> packages is available at the Tinfour Software Project website. At this time, 
+> a Graphical User Interface (GUI) is not available, so the model must be run from 
+> the command-line (text interface).  If there is sufficient user interest, a GUI
+> will be developed for a future release of the Tinfour software.
 
 ##  The Problem
 Estimating the surface area for a body of water is straightforward. All we have to do is digitize the shoreline (accounting for islands, dams, inlets, and coves) and compute the area of the enclosing polygons. Estimating volume is a harder because it requires information about the depth (or bottom elevation) at a large number of locations across the body of water. Information about depth (bathymetry) is usually collected using a differential global positioning system (DGPS) coupled to a sonar-based fathometer to perform bottom-depth measurements, or soundings, at a large number of positions on the lake. Collecting bathymetry information is an expensive and time-consuming process. And most surveys are limited in how completely they can cover a lake. Even when not constrained by schedule and budget, survey vessels are restricted to navigable water. In areas where a boat cannot go, depth data is unavailable. 
