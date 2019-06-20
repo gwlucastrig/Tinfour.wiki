@@ -4,6 +4,49 @@ or from a script or .bat file.  If you are using an Integrated Development Envir
 such as Eclipse or Netbeans, they will take care of a number of the details for you.
 But if you need to invoke any of the Tinfour applications directly, these notes should help.
 
+## A Brief Introduction to Java ##
+Java-based applications are not true programs. A Java application is a set of instructions
+that are interpreted by a program called the _Java Virtual Machine (JVM)_.
+To run a Java application, the Java executable must be installed on your system.
+So, before you can run any of the Tinfour demonstration applications, you must first
+have Java installed on your system.
+
+The good news is that downloading and installing a Java virtual machine is
+fairly straightforward. Furthermore, Java applications are so common that
+there is a fair chance that the Java executable is already installed on your
+computer.
+
+There are plenty of resources on the web describing how to download
+and install Java. And since many of which do a better job explaining the issues
+than I ever could, I will not go into too much detail here.  You may find
+Java installation packages at the Oracle web site and other locations.
+For Windows systems, there is a good discussion of how to set up a command
+window and configure environment variables at [How to Run a Java Program from the Command Line](https://www.maketecheasier.com/run-java-program-from-command-prompt/)
+ 
+There are two types of Java installations:  the _Java Development Kit (JDK)_ and the _Java Runtime Environment (JRE)_ .
+The JDK is for people who want to write and build Java applications. The JRE is just for
+people who want to run Java.  You can install either.  The JDK is, of course, larger than the JRE,
+but not so large that it should be a problem on a modern file system. 
+
+### Jar Files ###
+Java application code is stored in files called "Jar" files (short for _Java Archive_).
+In Java development, it is traditional to separate different modules from an application
+into separate Jar files. This approach is a good way to manage the complexity
+of an full-sized application, but is not always convenient for the Java neophyte
+(or, for that matter, experienced Java developers).  So, in the Tinfour
+software distribution, some of the Jars are separated into separate modules
+and some of them are bundled into large Jars with "all dependencies included".
+You can recognize the _fat jars_ because they all have the phrase
+"jar-with-dependencies" in their names.
+
+### The Tinfour Viewer Jar ###
+The TinfourViewer demonstration application is the one that was used
+to produce a lot of the pictures of geophysical data on the Tinfour site.
+Depending on which version of Java you install, you may be able to
+launch the viewer from your file system browser (Windows File Explorer, etc.)
+by simply double-clicking on the jar file TinfourDemo-2.1-jar-with-dependencies.jar
+(substituting the version number for the later release, as necessary, details below).
+The other demo's need to be launched from a command prompt.
 ## Tinfour Organization ##
 The Tinfour source-code project is organized into modules: demo, analysis, gis, and core. Each of these
 modules is associated with a unique Java jar file.   The demo module includes a number of Java
