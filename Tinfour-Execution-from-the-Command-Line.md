@@ -1,5 +1,5 @@
 # Introduction #
-This wiki page describes how to run the Tinfour application from the command line
+This wiki page describes how to run the various Tinfour applications from the command line
 or from a script or .bat file.  If you are using an Integrated Development Enviroment (IDE)
 such as Eclipse or Netbeans, they will take care of a number of the details for you.
 But if you need to invoke any of the Tinfour applications directly, these notes should help.
@@ -25,8 +25,8 @@ window and configure environment variables at [How to Run a Java Program from th
  
 There are two types of Java installations:  the _Java Development Kit (JDK)_ and the _Java Runtime Environment (JRE)_ .
 The JDK is for people who want to write and build Java applications. The JRE is just for
-people who want to run Java.  You can install either.  The JDK is, of course, larger than the JRE,
-but not so large that it should be a problem on a modern file system. 
+people who want to run the Java applications that other people write.  You can install either the JDK or JRE.
+The JDK is, of course, larger than the JRE, but not so large that it should be a problem on a modern file system. 
 
 ### Jar Files ###
 Java application code is stored in files called "Jar" files (short for _Java Archive_).
