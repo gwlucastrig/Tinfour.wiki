@@ -174,7 +174,7 @@ TinfourViewerMain class.  Under Windows, the command would look something like t
 Basically, the classpath features a list of the Jar files all concatenated together with semicolons. Under
 Linux, the command would be similar, except that it would use colons instead of semicolons. 
 
-The command above is rather unreadable.  Because all the jar files for this discussion are in
+The command above is basically unreadable.  Because all the jar files for this discussion are in
 the same folder, you can take advantage of Java's wildcard option. Under Windows, the command 
 would be
 
