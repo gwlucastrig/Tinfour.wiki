@@ -70,9 +70,9 @@ All a mesh-based model needs to do is add up the contributions of submerged and 
 triangles and remove the dry triangles from the calculation.
 
 The graphs below show the results from the Simple Volumetric Model using the TWDB data for Alan Henry Reservoir.
-The graphs model water volume and surface area for water levels starting at about 2145 feet above mean sea level (MSL)
-where the reservoir is essentially empty to the conservation pool elevation of 2220 feet MSL where
-the reservoir is essentially full. 
+The graphs plot water volume and surface area for water levels starting at about 2145 feet above mean sea level (MSL),
+where the reservoir is essentially empty. They extend to the conservation pool elevation of 2220 feet MSL,
+where the reservoir is essentially full. 
 
 ![Alan Henry Reservoir Volume](images/ReservoirVolume/AlanHenryReservoirVolume.png)
 ![Alan Henry Reservoir Surface Area](images/ReservoirVolume/AlanHenryReservoirSurfaceArea.png)
@@ -137,11 +137,11 @@ flat triangle areas may substantially underestimate the reservoir capacity.
 
 The initial run of SVM found 203 acres of flat triangles, or nearly 7 percent of the total
 conservation pool area. Clearly, that is an unacceptably large portion of the reservoir
-to neglect in our calculations. So, to accurately model the capacity of the reservoir,
+to neglect in our calculations. So, to accurately assess the capacity of the reservoir,
 our model requires some means of adjusting for the flat triangles.
 
 We can gain insight into ways to improve the flat-triangle features by looking at the geometry of the mesh
-in areas where the form. The figure below illustrates the layout of flat triangles for a the southeast
+in areas where they form. The figure below illustrates the layout of flat triangles for a the southeast
 section of the reservoir. The dark line in the middle of the section consists of samples collected
 by the survey vessel. The outline of the area is obtained from the digitized shoreline polygons.
 
@@ -185,19 +185,31 @@ flat triangles in the mesh.
 Although the supplemental bathymetry points bring the SVM results closer to the 96,207 figure cited by the TWDB,
 they do not eliminate all the flat triangles. To remediate the remaining flat triangles,
 we turn to a triangle-modification approach. As noted above, the source data does not include information about
-the reservoir bottom within the areas marked by flat triangles. But the flat triangles do lie within
-the bounds of the shoreline polygons. So we know that they are covered with water to at least some small depth.
+the reservoir bottom within the areas that exhibit flat triangles. But the flat triangles do lie within
+the bounds of the shoreline polygons. And we know that they are covered with water to at least some small depth.
 Thus it seems reasonable to introduce artificial vertex points with non-zero depth values into the flat
 triangle features. These depth values can be obtained through interpolation between the shoreline vertex
 values and known data samples from the survey.
 
-In developing the SVM, I experimented with a number of different approaches to interpolating values for the flat-triangle regions. In the end, I elected to use the structure of the Delaunay Triangulation itself as a way of expediting the interpolation process. The edge-iterator methods provided by the Tinfour library made it easy to identify cases where a flat triangle shared a common edge with a non-flat triangle. In such cases, the algorithm interpolates a depth value for the midpoint, M, of the common edge and inserts the vertex M into the triangulation as shown in the figure below.
+In developing the SVM, I experimented with a number of different approaches to interpolating values
+for the flat-triangle regions. In the end, I elected to use the structure of the Delaunay Triangulation
+itself as a way of expediting the interpolation process. The edge-iterator methods provided
+by the Tinfour library made it easy to identify cases where a flat triangle shared a common edge
+with a non-flat triangle. In such cases, the algorithm interpolates a depth value for the midpoint, M,
+of the common edge and inserts the vertex M into the triangulation as shown in the figure below.
 
 ![Flat Triangle Remediation](images/ReservoirVolume/TwoTrigLabelsB.png)
 
-The depth value for M is computed using a weighted average based on the distances S<sub>1</sub> from the bathymetry point D to M and S<sub>2</sub> from the shoreline vertex C to M. Inserting the new midpoint vertex into the triangulation replaces the flat triangle ABC with two non-flat triangles. It also has the benefit of slightly increasing the computed volume contribution for the area covered by the original triangle DBA.
+The depth value for M is computed using a weighted average based on the distances S<sub>1</sub> from the
+bathymetry point D to M and S<sub>2</sub> from the shoreline vertex C to M. Inserting the new midpoint
+vertex into the triangulation replaces the flat triangle ABC with two non-flat triangles.
+It also has the benefit of slightly increasing the computed volume contribution for the area
+covered by the original triangle DBA.
 
-The flat-triangle remediation technique is a multi-pass process in which non-zero depth values gradually diffuse into the near-shore area. Each iteration of the interpolation has a performance cost. So the flat-triangle remediation increases the overall runtime for the SVM software. The results are shown below. While the compute volume is still not a perfect match for the TWDB values, the interpolation did close the gap. 
+The flat-triangle remediation technique is a multi-pass process in which non-zero depth values gradually
+diffuse into the near-shore area. Each iteration of the interpolation has a performance cost.
+So the flat-triangle remediation increases the overall runtime for the SVM software. The results are shown below.
+While the computed volume is still not a perfect match for the TWDB values, the interpolation did close the gap. 
 
 <table border=0 cellspacing=0 cellpadding=0>
  <tr>
@@ -244,17 +256,39 @@ An interpolation process such as the one used in SVM necessarily makes assumptio
 While both the SVM and the TWDB models address the issue of flat triangles using interpolation,
 the Texas Water Development Board takes the modeling one step further by improving the treatment of deep-water areas.
 The TWDB developed an elegant technique that adds supplemental information to the bathymetry samples
-to reinforce bottom features that are not well-represented by the survey data. The figure below shows two views of the Alan Henry bathymetry. The panel on the left was rendered using just the soundings collected by the survey (file AH17_surveypts.shp). The panel on the right was rendered using the enhanced bathymetry data set created by the TWDB using their HydroTools software suite (file AH17_AEIDWpts_vol.shp). 
+to reinforce bottom features that are not well-represented by the survey data. The figure below shows two
+views of the Alan Henry bathymetry. The panel on the left was rendered using just the soundings
+collected by the survey (data from file AH17_surveypts.shp). The panel on the right was rendered
+using the enhanced bathymetry data set created by the TWDB using their HydroTools
+software suite (data from file AH17_AEIDWpts_vol.shp). 
  
 ![Addition of AEIDW Points](images/ReservoirVolume/AlanHenryComparison.png)
 
-The panel on the right reveals the presence of at least two submerged riverbeds on the lake bottom. Once you know that the relic rivers are there, it is easy to see signs of them in the unenhanced survey data in the left panel. In places where the track lines cross the riverbeds, the 4.4 foot (1.34 m) sample spacing is dense enough to capture the deep spots. But because the track lines are so far apart, the sounding data does not provide sufficient detail to connect the deep samples into a bathymetric structure. By itself, the soundings data set does not carry enough information to represent the riverbeds.
+The panel on the right reveals the presence of at least two submerged riverbeds on the lake bottom.
+Once you know that the relic rivers are there, it is easy to see signs of them in the unenhanced
+survey data in the left panel. In places where the track lines cross the riverbeds,
+the 4.4 foot (1.34 m) sample spacing is dense enough to capture the deep spots.
+But because the track lines are so far apart, the sounding data does not provide
+sufficient detail to connect the deep samples into a bathymetric structure. By itself,
+the soundings data set does not carry enough information to represent the riverbeds.
 
-The HydroTools system addresses this shortcoming in a two part process. First, the TWDB digitizes the paths of the original rivers using old U.S. Geological Survey (USGS) quadrangle maps and aerial photographs taken before the construction of the Montford Dam in 1991. Next, this digitized information is used to support a directed interpolation process which supplements the original soundings with computed bottom elevation points placed in the vicinity of the relic rivers. It is these supplemental points that reveal the structure of the rivers in the figure above. They also contribute information about the deeper water along the submerged riverbeds to the overall volume calculation for the reservoir volume.
+The HydroTools system addresses this shortcoming in a two part process. First, the TWDB digitizes
+the paths of the original rivers using old U.S. Geological Survey (USGS) quadrangle maps and
+aerial photographs taken before the construction of the Montford Dam in 1991.
+Next, this digitized information is used to support a directed interpolation
+process which supplements the original soundings with computed bottom elevation
+points placed in the vicinity of the relic rivers. It is these supplemental points that reveal
+the structure of the rivers in the figure above. They also contribute information about
+the deeper water along the submerged riverbeds to the overall volume calculation for the reservoir volume.
 
-Here I must emphasize that the TWDB is not “inventing data”. The reason that the riverbeds show up so well in the figure is because the digitized paths add new information to the sample set. The TWDB could have accomplished the same effect by running a track line along the path of the submerged riverbeds, but the expense and technical challenges of doing so would have been prohibitive. 
+Here I must emphasize that the TWDB is not “inventing data”. The reason that the riverbeds show up so well
+in the figure is that the digitized paths add new information to the sample set. The TWDB could
+have accomplished the same effect by running a track line along the path of the submerged riverbeds,
+but the expense and technical challenges of doing so would have been prohibitive. 
 
-The figure below shows a close-up view of the bathymetry data augmented with points interpolated using the AEIDW technique (file AH17_AEIDWpts_vol.shp). Points were introduced near the path of the riverbed and in between track lines.
+The figure below shows a close-up view of the bathymetry data augmented with points interpolated using
+the AEIDW technique that is described below. These points were introduced near the path of the
+riverbed to enrich the data set in the regions between track lines.
 
 ![Structure of AEIDW Interpolated Points](images/ReservoirVolume/RiverChannelFromAEIDWColor.jpg)
 
@@ -268,7 +302,15 @@ To get an intuition for the AEIDW technique, imagine yourself wading along a slo
 Merwade argued that because “river channels have anisotropic terrain” (p. 90), interpolations performed in the vicinity of rivers must consider the direction of the riverbed. The TWDB’s digitized river data provides the information required to establish directionality and select which samples are included in the interpolation of vertices along their paths. And, as we can see from the appearance of recognizable riverbeds in the figure above, that interpolation is sufficient to recover the structure of the bottom features and capture their contribution to the overall bottom estimate. 
 
 ##  Using AEIDW data in SVM
-While SVM does not implement AEIDW functions, it can take advantage of the AEIDW-enhanced data set provided by the TWDB. When SVM processed the augmented Alan Henry data with the optional flat-triangle remediation, the resulting volume estimate of 96,193 acre-ft was very close to the official value of 96,207. The figure below shows plots of SVM results for the AEIDW data and the computed reservoir volumes for Alan Henry Reservoir as a function of water-level elevation the TWDB’s official results for the lake (from file AlanHenry_2005-07_r2016-11.txt). The fact that the SVM results so closely match those of the more sophisticated hydrographic tool gives evidence of the effectiveness of a volumetric computation based on the Delaunay Triangulation.
+While SVM does not implement AEIDW functions, it can take advantage of the AEIDW-enhanced data set provided by the TWDB.
+When SVM processed the augmented Alan Henry data with the optional flat-triangle remediation,
+the resulting volume estimate of 96,193 acre-ft was very close to the official value of 96,207.
+The figure below shows plots of SVM results for the AEIDW data and the computed reservoir volumes
+for Alan Henry Reservoir as a function of water-level elevation the TWDB’s official results
+for the lake (data from file AlanHenry_2005-07_r2016-11.txt). The fact that the SVM results so closely
+match those of the more sophisticated hydrographic tool gives evidence of the effectiveness
+of a volumetric computation based on the Delaunay Triangulation.
+
 ![Graphs using AEIDW data](images/ReservoirVolume/VolumeComparisonAEIDW.png)
 
 #  Conclusion and Acknowledgements
