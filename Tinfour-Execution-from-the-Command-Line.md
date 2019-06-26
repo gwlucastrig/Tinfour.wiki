@@ -136,9 +136,9 @@ Some of the alternative approaches will be discussed below.
 The one prerequisite to running the Tinfour Viewer is to obtain the six Java Jar
 files required by the application.  Four of these Jar files originate with the Tinfour
 project and two others are taken from other open-source software projects.
-All of them can be downloaded from a public Internet service called 
-[Sonatype's Maven Central Repository](https://search.maven.org/search?q=Tinfour) 
-or [Maven Central](http://central.maven.org/maven2/org/tinfour/) 
+All of them can be downloaded from public Internet services including 
+[Sonatype's Maven Central Repository](https://search.maven.org/search?q=Tinfour),
+and the [Maven Central](http://central.maven.org/maven2/org/tinfour/) website.
 You may download these files "by hand" using your web browser, or, if you prefer,
 you can build the Tinfour Jar files using Maven. The Maven build process automatically
 downloads the external resources required by an application.
