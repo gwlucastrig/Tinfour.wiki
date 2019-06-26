@@ -7,20 +7,21 @@ While that remains our primary goal, the Tinfour Project is also working to crea
 applications that can be run by users to perform their own data viewing and analysis tasks.
 
 Of course, that effort is just getting started. Tinfour includes
-two applications of general interest &ndash; the Tinfour Viewer and the
+two applications of general interest &ndash; the Tinfour Viewer, and the
 Simple Volumetric Model (SVM) &ndash; as well as a number of more specialized
-demo and test applications.  Right now, though, those applications need to be run 
-from a command-line interface using either a command or terminal window. 
+demo and test applications.  Right now, though, those applications often need to be run 
+from a command-line interface using either a command or terminal window (alternate ways
+of invoking some applications are discussed below).
  
 This wiki page describes how to run the various Tinfour applications from the command line
 or from a script or .bat file.  If you are using an Integrated Development Environment (IDE)
 such as Eclipse or Netbeans, they will take care of a number of the details for you.
 But if you need to invoke any of the Tinfour applications directly, these notes should help.
 
-## A Brief Introduction to the Command Windows ##
+## A Brief Introduction to Command Windows ##
 All the major operating systems provide some kind of terminal or command window interface.
 Under Windows 7, the "Command Prompt" could be found in the Start menu under the "Accessories"
-folder.  Under Windows 10, there are a lot of different ways to start it, but the easiest is
+folder.  Under Windows 10, there are a lot of different ways to open a command window, but the easiest is
 probably to move your mouse pointer over the desktop and press a SHIFT-RIGHT click.
 This action will raise a context menu with an menu item labeled "Open Command Window".
 Under Linux, command prompts are basically the way things work, so no further explanation
@@ -30,7 +31,7 @@ system here, but would welcome information form experienced users).
 In the command window, programs are invoked by typing their name (or path) in the 
 command line and pressing the Enter key. For example, the Java runtime executable
 (see below) is invoked by typing the name _java_ at the command line. However,
-the command window can run commands if it knows where to find it.  Both Windows and Linux
+the command window can invoke a program only if it knows where to find it.  Both Windows and Linux
 use a concept called the "PATH environment variable".  The PATH variable provides a list
 of places where the command line interface should look for programs.  Under windows, you
 can see the specifications in your PATH variable by typing the command _SET PATH_.  Despite
@@ -39,12 +40,12 @@ to the command window.  Under many Linux shells, you can inspect your PATH envir
 variable by typing the command _printenv_.
 
 As discussed below, Tinfour applications are all written in Java and must be
-run using the Java runtime executeable. When you attempt to run the Java runtime
+run using the Java runtime executable. When you attempt to run the Java runtime
 by typing the simple command _java_, the command window will find it only if
 the PATH variable includes a specification for the location of the version of Java
 installed on your system.  This is true for all programs. Depending which installer
 was used to put Java on your system, the installer may have modified the PATH
-as part of its proceedures.  If not, you can modify the PATH, or you can run Java
+as part of its procedures.  If not, you can modify the PATH, or you can run Java
 by typing the full path.  To do so under Windows, you might enter a command such
 as follows (adjusting for the version of Java installed on your system):
 
