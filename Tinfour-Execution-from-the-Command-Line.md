@@ -147,7 +147,7 @@ downloads the external resources required by an application.
 Starting with Tinfour Release 2.1 (June, 2019), the release also includes a pre-built "fat jar"
 which bundles all the dependencies into a single jar file.  This approach is convenient
 if you just want to run one of the Tinfour demo applications and do not want to
-take the trouble of dealing with builds, dependencies, and libaries.
+take the trouble of dealing with builds, dependencies, and libraries.
 
 The Tinfour "fat jar" is available at the Maven Central Repository as a file called
 TinfourDemo-2.1-jar-with-dependencies.jar (you may substitute the latest version as appropriate).
