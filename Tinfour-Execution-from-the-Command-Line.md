@@ -1,8 +1,73 @@
 # Introduction #
+In its current release, the Tinfour Project is attempting to broaden its
+focus and make its software more accessible to our users.  Originally,
+the project was intended to provide a software library that could used by
+developers and computer programmers to incorporate into their own applications.
+While that remains our primary goal, the Tinfour Project is also working to create small-scale
+applications that can be run by users to perform their own data viewing and analysis tasks.
+
+Of course, that effort is just getting started. Tinfour includes
+two applications of general interest &ndash; the Tinfour Viewer and the
+Simple Volumetric Model (SVM) &ndash; as well as a number of more specialized
+demo and test applications.  Right now, though, those applications need to be run 
+from a command-line interface using either a command or terminal window. 
+ 
 This wiki page describes how to run the various Tinfour applications from the command line
-or from a script or .bat file.  If you are using an Integrated Development Enviroment (IDE)
+or from a script or .bat file.  If you are using an Integrated Development Environment (IDE)
 such as Eclipse or Netbeans, they will take care of a number of the details for you.
 But if you need to invoke any of the Tinfour applications directly, these notes should help.
+
+## A Brief Introduction to the Command Windows ##
+All the major operating systems provide some kind of terminal or command window interface.
+Under Windows 7, the "Command Prompt" could be found in the Start menu under the "Accessories"
+folder.  Under Windows 10, there are a lot of different ways to start it, but the easiest is
+probably to move your mouse pointer over the desktop and press a SHIFT-RIGHT click.
+This action will raise a context menu with an menu item labeled "Open Command Window".
+Under Linux, command prompts are basically the way things work, so no further explanation
+is needed here (lacking access to a Mac OS platform, I cannot comment on that operating
+system here, but would welcome information form experienced users).
+
+In the command window, programs are invoked by typing their name (or path) in the 
+command line and pressing the Enter key. For example, the Java runtime executable
+(see below) is invoked by typing the name _java_ at the command line. However,
+the command window can run commands if it knows where to find it.  Both Windows and Linux
+use a concept called the "PATH environment variable".  The PATH variable provides a list
+of places where the command line interface should look for programs.  Under windows, you
+can see the specifications in your PATH variable by typing the command _SET PATH_.  Despite
+its name, this command will not change the settings in the PATH variable, but will print them out
+to the command window.  Under many Linux shells, you can inspect your PATH environment
+variable by typing the command _printenv_.
+
+As discussed below, Tinfour applications are all written in Java and must be
+run using the Java runtime executeable. When you attempt to run the Java runtime
+by typing the simple command _java_, the command window will find it only if
+the PATH variable includes a specification for the location of the version of Java
+installed on your system.  This is true for all programs. Depending which installer
+was used to put Java on your system, the installer may have modified the PATH
+as part of its proceedures.  If not, you can modify the PATH, or you can run Java
+by typing the full path.  To do so under Windows, you might enter a command such
+as follows (adjusting for the version of Java installed on your system):
+
+    "C:\Program Files\Java\jdk1.8.0_91\bin\java" -version
+ 
+There are a number of ways to modify the PATH variable.  Some change it as a permanent
+system setting. Others change it only within a session. I recommend using Google to find
+the method that is best suited to your needs.
+
+### Redirecting Text Output to a File ###
+Although command-line interfaces are rather old-fashioned, there are a lot
+of special techniques they allow you to do.  One of the most useful is
+the ability to redirect the text output from a program to be stored
+in a data file.  Under both Windows and Linux, this action is accomplished
+using the &gt; symbol.  For example, 
+ 
+    "C:\Program Files\Java\jdk1.8.0_91\bin\java" -version > MyFile.txt
+
+will redirect the output from the version command introduced above to a
+standard text file.  Many of the Tinfour demonstration applications
+write their output to the command window's "standard output".
+Using the redirection operator allows you to capture that output for future review.
+
 
 ## A Brief Introduction to Java ##
 Java-based applications are not true programs. A Java application is a set of instructions
@@ -21,7 +86,8 @@ and install Java. And since many of which do a better job explaining the issues
 than I ever could, I will not go into too much detail here.  You may find
 Java installation packages at the Oracle web site and other locations.
 For Windows systems, there is a good discussion of how to set up a command
-window and configure environment variables at [How to Run a Java Program from the Command Line](https://www.maketecheasier.com/run-java-program-from-command-prompt/)
+window and configure environment variables at
+[How to Run a Java Program from the Command Line](https://www.maketecheasier.com/run-java-program-from-command-prompt/)
  
 There are two types of Java installations:  the _Java Development Kit (JDK)_ and the _Java Runtime Environment (JRE)_ .
 The JDK is for people who want to write and build Java applications. The JRE is just for
@@ -161,7 +227,7 @@ When the java executable runs, it uses a concept known as the "classpath" to fin
 contain the compiled class files needed by the application.  The classpath is often specified
 using the command-line option -classpath.  The example above used a slightly different approach.
 When the TinfourDemo jar is packaged, the Tinfour build specification (the "pom.xml" file) for that
-module includes instructions telling the java executable how to run the TinfourViewer.  If you were
+module includes instructions telling the Java executable how to run the TinfourViewer.  If you were
 to inspect the content of the TinfourDemo-2.1.jar file, you would find a MANIFEST.MF file which
 includes text specifying the main class for the Viewer (org.tinfour.demo.viewer.TinfourViewerMain)
 and a classpath setting specifying the names of the five other Jar files that were indicated
