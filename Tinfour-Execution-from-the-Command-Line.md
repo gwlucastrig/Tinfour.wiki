@@ -19,6 +19,10 @@ or from a script or .bat file.  If you are using an Integrated Development Envir
 such as Eclipse or Netbeans, they will take care of a number of the details for you.
 But if you need to invoke any of the Tinfour applications directly, these notes should help.
 
+    **Note: ** The text below describes the use of a command-window.  Users working under
+    Windows may find it convenient to setup a shortcut to make this process a little easier.
+    Instructions for doing so are given in the wiki page [Tinfour Execution Shortcut for Windows](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Execution-Shortcut-for-Windows)
+
 ## A Brief Introduction to Command Windows ##
 All the major operating systems provide some kind of terminal or command window interface.
 Under Windows 7, the "Command Prompt" could be found in the Start menu under the "Accessories"
