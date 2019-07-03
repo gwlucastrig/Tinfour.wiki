@@ -21,7 +21,10 @@ But if you need to invoke any of the Tinfour applications directly, these notes 
 
     **Note: ** The text below describes the use of a command-window.  Users working under
     Windows may find it convenient to setup a shortcut to make this process a little easier.
-    Instructions for doing so are given in the wiki page [Tinfour Execution Shortcut for Windows](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Execution-Shortcut-for-Windows)
+    Instructions for doing so are given in the wiki page
+
+
+ [Tinfour Execution Shortcut for Windows](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Execution-Shortcut-for-Windows)
 
 ## A Brief Introduction to Command Windows ##
 All the major operating systems provide some kind of terminal or command window interface.
