@@ -2,7 +2,8 @@
 Many Tinfour applications require the use of a command window for execution.
 If you wish to run one of these applications under the Windows operating system,
 you may find it convenient to create a Windows shortcut.  The notes below
-describe how to do so.
+describe how to create a Windows shortcut that will open a command window
+and set the appropriate environment variables for use within that window.
 
 Before you can run Tinfour, you must have Java installed on your computer.
 Even if you haven't deliberately done so, there is a chance that a version
@@ -16,6 +17,9 @@ WindowsSetupJava.bat which sets environment variables that make it convenient
 to run Java from the command line.  Download this file to your system and
 use a text editor to configure it to your preferences.  Instructions for
 configuring the file are included in its internal REMARKS area.
+The environment variables are set by the WindowsSetupJava.bat file (a batch file).  It adjusts
+the PATH variable setting that will be used within the command window.  This .bat file will
+not change the standard system settings. It will only modify the settings used within the command window.  
 
 Once your WindowsSetupJava.bat is ready, you can set up a Windows shortcut for
 the command window that will execute the WindowsSetupJava.bar file when you
@@ -39,10 +43,10 @@ and present you with a suitable interface for running Tinfour applications.
 ![Command Shortcut Properties](images/ShortcutForWindows/ShortcutProperties.png)
  
 
-4.  The "Target" field includes the path to the cmd.exe.  Append the
+4.  In the figure below, note that the "Target" field includes the path to the cmd.exe.  Append the
     following option to the end of the main target setting (do not change
-	the path setting for cmd.exe).  Be sure to modify the path shown in
-	the example text below to match the appropriate settings for your system.
+    the path setting for cmd.exe).  Be sure to modify the path shown in
+    the example text below to match the appropriate settings for your system.
 
     /K c:\Tinfour-master\WindowsSetupJava.bat
 
