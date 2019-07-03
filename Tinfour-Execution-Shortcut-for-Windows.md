@@ -14,15 +14,15 @@ and its relationship with Java are given in the Wiki page
 # Steps for Setting up a Windows Shortcut #
 The main folder in the Tinfour software distribution includes a file called
 WindowsSetupJava.bat which sets environment variables that make it convenient
-to run Java from the command line.  Download this file to your system and
-use a text editor to configure it to your preferences.  Instructions for
+to run Java from the command line.  Copy or download this file to a stable location on your
+file system and use a text editor to configure it to your preferences.  Instructions for
 configuring the file are included in its internal REMARKS area.
 The environment variables are set by the WindowsSetupJava.bat file (a batch file).  It adjusts
 the PATH variable setting that will be used within the command window.  This .bat file will
 not change the standard system settings. It will only modify the settings used within the command window.  
 
 Once your WindowsSetupJava.bat is ready, you can set up a Windows shortcut for
-the command window that will execute the WindowsSetupJava.bar file when you
+the command window that will execute the WindowsSetupJava.bat file when you
 click on the shortcut.  Doing so will apply the environment variable settings
 and present you with a suitable interface for running Tinfour applications.
 
