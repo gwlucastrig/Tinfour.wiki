@@ -228,7 +228,7 @@ reference to that constraint. Unfortunately, adding such reference to the
 class defintion would increase the size of a single edge by 16 bytes
 for the standard IncrementalTin and 4 bytes for the semi-virtual implementation.
 However, when the IQuadEdges were created, there was room to add an integer
-within increasing the in-memory size of the objects. So instead of carrying a reference
+without increasing the in-memory size of the objects. So instead of carrying a reference
 to the constraints, the Tinfour IQuadEdge classes carry their integer index.
 
 When a polygon constraint is added to the Tin, all the edges that lie in
