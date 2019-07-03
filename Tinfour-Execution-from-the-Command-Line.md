@@ -305,6 +305,10 @@ is given in the document [Tinfour Algorithms and Data Elements](http://gwlucastr
 
 
 ## The -Xmx2000m option ##
-Depending on how large your input files are, the -Xmx2000m option may be unnecessary.
-The -Xmx option tells Java the maximum amount of memory it is allowed to use.  In many cases,
-you can omit this option or use a smaller memory setting.
+Depending on how large your input files are, it may become necessary to increase the amount
+of memory that the Java runtime allocates.  This parameter is controlled by the -Xmx option
+on the command line.  The example command above used the setting -Xmx2000M to increase the
+memory to 2000 megabytes. The default value for how much memory Java allocates depends
+on the particular version of the Java runtime that you are operating.  In older versions,
+the setting was quite small. In more recent versions, it may be large enough that 
+you can omit the -Xmx option.
