@@ -1,3 +1,5 @@
+** Under Construction:  Corrections and Additions Coming Soon **
+
 #  Introduction
 
 Part I of this series introduced the Simple Volumetric Model (SVM), an application that
@@ -26,21 +28,40 @@ for the Tinfour release you are using).  This Jar file is bundled with all the d
 and resource required for SVM.  You may launch it from the command window by changing
 the directory to the folder where the Jar file is located and typing the following command:
 
-    java -jar TinfourSvm-2.1-jar-with-dependencies.jar -help
+>   java -jar TinfourSvm-2.1-jar-with-dependencies.jar -help
 
 If your installation is setup correctly, this command will result in the application printing
 a short set of help information to the command window:
 
-	Usage information for Simple Volumetric Model (SVM)
-
-	  -properties  <file> Input properties file path
-	  -template           Prints an example properties file to the console
-	  -inspect     <file or directory>   Inspects and reports on the content
-						  of the specified Shapefile and its associated
-						  DBF file.  If a directory is specified, reports
-						  on the content of every Shapefile in the directory
+>	Usage information for Simple Volumetric Model (SVM)
+>
+>	  -properties  <file> Specifies the path for the input properties file
+>	  -template           Prints an example properties file to the console
+>	  -inspect     <file or directory>   
+>                         Inspects and reports on the content
+>						  of the specified Shapefile and its associated
+>						  DBF file.  If a directory is specified, reports
+>						  on the content of every Shapefile in the directory
 						  
 ## The SVM Properties File
+SVM uses the specifications in a properties file to determine where to obtain
+input bathymetry data and options for performing its analysis. The -properties
+obtion should be followed provide a valid path for the input specification.
+For example, if the specifications for analysis were given in a file named
+
+>    SVM_example.properties
+
+the command to process the problem it specifies would be
+
+>   java -jar TinfourSvm-2.1-jar-with-dependencies.jar -properties SVM_example.properties
+
+The properties file is a simple text file given in a syntax based on the conventions
+used in many Java applications.  To see what one looks like, you could type the following
+command
+
+>   java -jar TinfourSvm-2.1-jar-with-dependencies.jar -template
+
+
 
 						  
 #  References
