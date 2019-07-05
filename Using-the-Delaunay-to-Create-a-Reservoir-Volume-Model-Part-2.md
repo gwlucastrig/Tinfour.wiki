@@ -46,8 +46,8 @@ a short set of help information to the command window:
 ## The SVM Properties File
 SVM uses the specifications in a properties file to determine where to obtain
 input bathymetry data and options for performing its analysis. The -properties
-obtion should be followed provide a valid path for the input specification.
-For example, if the specifications for analysis were given in a file named
+option should be followed by a file-specification providing a valid path for the
+input proeprties file. For example, if the specifications for analysis were given in a file named
 
 >    SVM_example.properties
 
