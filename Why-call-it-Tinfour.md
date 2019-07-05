@@ -1,4 +1,4 @@
-Recently, a couple of users asked why this project is called Tinfour. So it seems appropriate to offer a bit of explanation. 
+Recently, a couple of users asked why this project is called Tinfour. So it now seems appropriate to offer an explanation. 
 
 The “tin” part of the name is straightforward. The acronym TIN stands for Triangulated Irregular Network.  The core data structure used in the Tinfour project, the [Delaunay Triangulation](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations), is a specific kind of TIN with a number of desirable properties.
 
