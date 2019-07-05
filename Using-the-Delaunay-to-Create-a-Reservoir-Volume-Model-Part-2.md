@@ -99,6 +99,7 @@ Survey results
 Analysis of DBF file 
 N Records:    189705
 N Fields:         12
+
                       width             min                   max           unique values
   0. x            F   19.11       1151977.209490        1193731.027240        189697
   1. y            F   19.11       7060277.335740        7079637.831040        189697
