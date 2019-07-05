@@ -4,7 +4,7 @@
 
 Part I of this series introduced the Simple Volumetric Model (SVM), an application that
 could compute the capacity, volume, and surface area for a lake or reservoir
-accounting for variations in water level.   The earlier article focused on 
+accounting for variations in water level (see [Lucas, 2019](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model))..   The earlier article focused on 
 the general principles and algorithms used in the model. This article will offer
 guidance on how to configure and use the application for your own data analysis
 purposes.
@@ -47,7 +47,7 @@ a short set of help information to the command window:
 SVM uses the specifications in a properties file to determine where to obtain
 input bathymetry data and options for performing its analysis. The -properties
 option should be followed by a file-specification providing a valid path for the
-input proeprties file. For example, if the specifications for analysis were given in a file named
+input properties file. For example, if the specifications for analysis were given in a file named
 
 >    SVM_example.properties
 
@@ -61,19 +61,64 @@ command
 
 >   java -jar TinfourSvm-2.1-jar-with-dependencies.jar -template
 
+The template file includes quite a bit of documentation describing the properties
+SVM supports and provides, as an example, the settings that were used for the
+Alan Henry Reservoir analysis in the previous article. 
+
+Finally, the -inspect option provides a way of printing the metadata for files giving
+data in the industry-standard Shapefile format.  I used this option when I was first
+trying to understand the content of the Alan Henry Reservoir Shapefiles that I used for
+the previous article. You may find this option useful if you do not have access to a
+GIS tool such as ArcGIS or QGIS. As an argument, it accepts either an individual Shapefile
+or a path to a folder containing multiple Shapefiles.  For example, if you had a
+folder containing the Alan Henry Shapefiles (Texas Water Development Board, 2018),
+you could obtain metadata using the command 
+
+>    java -jar TinfourSvm-2.1-jar-with-dependencies.jar -inspect AlanHenry > AlanHenryMetadata.txt
+
+The comamnds writes the metadata for all Shapefiles in a folder named AlanHenry to
+a text file called AlanHentryMetadata.txt.  Here's the results for the main bathymetry
+point data file.  Through inspection, I was able to determine that the data of interest
+was stored in the Shapefile attribute named "current_su".
+
+>    Shapefile Name:   AH17_surveypts.shp
+>    Shapefiile Type:  PointZ    (Z coordinate supplied)
+>    Bounds
+>       X Min,Max:  1151977.209487,  1193731.027240
+>       Y Min,Max:  7060277.335738,  7079637.831040
+>       Z Min,Max:             NaN,             NaN
+>    
+>    Survey results 
+>      N Records:         189705
+>      N Parts:           189705
+>      N Points:          189705
+>      Z Min:              2144.910000
+>      Z Max:              2215.100000
+>      Z Avg:              2187.663776
+>    
+>    Analysis of DBF file 
+>    N Records:    189705
+>    N Fields:         12
+>                          width             min                   max           unique values
+>      0. x            F   19.11       1151977.209490        1193731.027240        189697
+>      1. y            F   19.11       7060277.335740        7079637.831040        189697
+>      2. latitude     F   19.11            33.009788             33.064327        185171
+>      3. longitude    F   19.11          -101.164618           -101.028759        187340
+>      4. z            F   19.11             1.450000             71.580000          4563
+>      5. lake_eleva   F   19.11          2212.210000           2216.560000            15
+>      6. current_su   F   19.11          2144.910000           2215.100000          6166
+>      7. pre_impoun   F   19.11          2134.050000           2214.840000          7200
+>      8. sediment_t   F   19.11             0.000000             17.570000          1448
+>      9. sdi_filena   C  254    sdi:17062001          sdi:18051607                   807
+>     10. date         D    8    2017-06-20            2018-05-16                       7
+>     11. time         C  254    12:52:03.960000       18:55:01.670000             182738
+>    
 
 
 						  
 #  References
-GIS Geography (2018). Inverse Distance Weighting (IDW) Interpolation. Accessed May, 2019 from https://gisgeography.com/inverse-distance-weighting-idw-interpolation
  
-Lucas, G. (2018). Using the Delauany to Compute Lake Volume – Part 1. Retrieved May, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1
-
-McEwen, T., Pothina, D., & Negusse, S. (2011). Improving efficiency and repeatability of lake volume estimates using Python. Proceedings of the 10th Python in Science Conference. (SCIPY 2011). Retrieved May, 2019 from http://conference.scipy.org/proceedings/scipy2011/pdfs/tyler_mcewen.pdf
-
-Merwade, V., & Maidment, D. (2004), Geospatial Description of River Cannels in Three Dimensions (CRWR Online Report -04-08) University of Texas at Austin,  Center for Research in Water Resources. Retrieved May, 2019 from https://repositories.lib.utexas.edu/handle/2152/6995.
+Lucas, G. (2019). Using the Delauany to Create a Reservoir Volume Model. Retrieved May, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-a-Reservoir-Volume-Model.
  
-Texas Water Development Board. (2018). Volumetric and Sedimentation Survey of Alan Henry Reservoir, August 2017 Survey. Austin, TX. Retrieved May, 2019 from http://www.twdb.texas.gov/hydro_survey/alanhenry/2017-08/AlanHenry2017_FinalReport.pdf
-
-Texas Water Development Board. (2019). Completed Surveys & Data. Retrieved May, 2019 from http://www.twdb.texas.gov/surfacewater/surveys/completed/list/index.asp
+Texas Water Development Board &ndash; Hydrographic Survey Program [TWDB]. (2018). Volumetric and Sedimentation Survey of Alan Henry Reservoir, August 2017 Survey. Austin, TX. Retrieved May, 2019 from http://www.twdb.texas.gov/hydro_survey/alanhenry/2017-08/AlanHenry2017_FinalReport.pdf
  
