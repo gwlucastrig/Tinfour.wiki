@@ -80,42 +80,39 @@ The comamnds writes the metadata for all Shapefiles in a folder named AlanHenry 
 a text file called AlanHentryMetadata.txt.  Here's the results for the main bathymetry
 point data file.  Through inspection, I was able to determine that the data of interest
 was stored in the Shapefile attribute named "current_su".
+<code><pre>
+Shapefile Name:   AH17_surveypts.shp
+Shapefiile Type:  PointZ    (Z coordinate supplied)
+Bounds
+   X Min,Max:  1151977.209487,  1193731.027240
+   Y Min,Max:  7060277.335738,  7079637.831040
+   Z Min,Max:             NaN,             NaN
 
->    Shapefile Name:   AH17_surveypts.shp
->    Shapefiile Type:  PointZ    (Z coordinate supplied)
->    Bounds
->       X Min,Max:  1151977.209487,  1193731.027240
->       Y Min,Max:  7060277.335738,  7079637.831040
->       Z Min,Max:             NaN,             NaN
->    
->    Survey results 
->      N Records:         189705
->      N Parts:           189705
->      N Points:          189705
->      Z Min:              2144.910000
->      Z Max:              2215.100000
->      Z Avg:              2187.663776
->    
->    Analysis of DBF file 
->    N Records:    189705
->    N Fields:         12
->                          width             min                   max           unique values
->      0. x            F   19.11       1151977.209490        1193731.027240        189697
->      1. y            F   19.11       7060277.335740        7079637.831040        189697
->      2. latitude     F   19.11            33.009788             33.064327        185171
->      3. longitude    F   19.11          -101.164618           -101.028759        187340
->      4. z            F   19.11             1.450000             71.580000          4563
->      5. lake_eleva   F   19.11          2212.210000           2216.560000            15
->      6. current_su   F   19.11          2144.910000           2215.100000          6166
->      7. pre_impoun   F   19.11          2134.050000           2214.840000          7200
->      8. sediment_t   F   19.11             0.000000             17.570000          1448
->      9. sdi_filena   C  254    sdi:17062001          sdi:18051607                   807
->     10. date         D    8    2017-06-20            2018-05-16                       7
->     11. time         C  254    12:52:03.960000       18:55:01.670000             182738
->    
+Survey results 
+  N Records:         189705
+  N Parts:           189705
+  N Points:          189705
+  Z Min:              2144.910000
+  Z Max:              2215.100000
+  Z Avg:              2187.663776
 
-
-						  
+Analysis of DBF file 
+N Records:    189705
+N Fields:         12
+                      width             min                   max           unique values
+  0. x            F   19.11       1151977.209490        1193731.027240        189697
+  1. y            F   19.11       7060277.335740        7079637.831040        189697
+  2. latitude     F   19.11            33.009788             33.064327        185171
+  3. longitude    F   19.11          -101.164618           -101.028759        187340
+  4. z            F   19.11             1.450000             71.580000          4563
+  5. lake_eleva   F   19.11          2212.210000           2216.560000            15
+  6. current_su   F   19.11          2144.910000           2215.100000          6166
+  7. pre_impoun   F   19.11          2134.050000           2214.840000          7200
+  8. sediment_t   F   19.11             0.000000             17.570000          1448
+  9. sdi_filena   C  254    sdi:17062001          sdi:18051607                   807
+ 10. date         D    8    2017-06-20            2018-05-16                       7
+ 11. time         C  254    12:52:03.960000       18:55:01.670000             182738	
+</pre></code>			  
 #  References
  
 Lucas, G. (2019). Using the Delauany to Create a Reservoir Volume Model. Retrieved May, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-a-Reservoir-Volume-Model.
