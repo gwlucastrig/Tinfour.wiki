@@ -81,18 +81,18 @@ folder containing the Alan Henry Shapefiles (Texas Water Development Board, 2018
 you could obtain metadata using the command: 
 
 ```
-java -jar TinfourSvm-2.1-jar-with-dependencies.jar -inspect AlanHenry > AlanHenryMetadata.txt
+java -jar TinfourSvm-2.1-jar-with-dependencies.jar -inspect AlanHenry > AH_Metadata.txt
 ```
 
 The command writes the metadata for all Shapefiles in a folder named AlanHenry.
-For the example above, I redirected the output to a text file called AlanHenryMetadata.txt. 
+For the example above, I redirected the output to a text file called AH_Metadata.txt. 
 Here's the results for the main bathymetry sample points data file.  Based on the magnitude
-and range of the data values, we can deduce that the Shapefile stored the elevations for the reservoir bottom
-in feet above mean sea level (feet MSL) in the attribute named "current_su".
-When I was exploring the data, I ruled out the "pre_impoun" attribute because it appeared
+and range of the data values, we can deduce that the Shapefile stores the elevations for the
+reservoir bottom in the attribute named "current_su".
+I think that we can rule out the "pre_impoun" attribute because it appears
 to refer to the "pre-impoundment" elevations of the surface before the construction of the dam
 that created the reservoir.  Since it was likely that the bottom had changed over the years
-since then (due to sedimentation and other factors), I elected to use the "current" data.
+since then (due to sedimentation and other factors), it seems appropriate to use the "current-data" attribute.
 ```
 Shapefile Name:   AH17_surveypts.shp
 Shapefiile Type:  PointZ    (Z coordinate supplied)
