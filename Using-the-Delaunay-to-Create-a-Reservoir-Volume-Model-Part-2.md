@@ -4,7 +4,7 @@
 
 Part I of this series introduced the Simple Volumetric Model (SVM), an application that
 could compute the capacity, volume, and surface area for a lake or reservoir
-accounting for variations in water level (see [Lucas, 2019](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model))..   The earlier article focused on 
+accounting for variations in water level (see [Lucas, 2019](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)). The earlier article focused on 
 the general principles and algorithms used in the model. This article will offer
 guidance on how to configure and use the application for your own data analysis
 purposes.
@@ -28,42 +28,48 @@ for the Tinfour release you are using).  This Jar file is bundled with all the d
 and resources required for SVM.  You may launch it from the command window by changing
 the directory to the folder where the Jar file is located and typing the following command:
 
->   java -jar TinfourSvm-2.1-jar-with-dependencies.jar -help
-
+```
+java -jar TinfourSvm-2.1-jar-with-dependencies.jar -help
+```
 If your installation is setup correctly, this command will result in the application printing
 a short set of help information to the command window:
 
->	Usage information for Simple Volumetric Model (SVM)
->
->	  -properties  <file> Specifies the path for the input properties file
->	  -template           Prints an example properties file to the console
->	  -inspect     <file or directory>   
->                         Inspects and reports on the content
->						  of the specified Shapefile and its associated
->						  DBF file.  If a directory is specified, reports
->						  on the content of every Shapefile in the directory
+```
+Usage information for Simple Volumetric Model (SVM)
+
+  -properties  <file Specifies the path for the input properties file
+  -template           Prints an example properties file to the console
+  -inspect     <file or directory
+                      Inspects and reports on the content
+                      of the specified Shapefile and its associated
+                      DBF file.  If a directory is specified, reports
+                      the content of every Shapefile in the directory
+```
 						  
 ## The SVM Properties File
 SVM uses the specifications in a properties file to determine where to obtain
 input bathymetry data and options for performing its analysis. The -properties
 option should be followed by a file-specification providing a valid path for the
-input properties file. For example, if the specifications for analysis were given in a file named
+input properties file. For example, if the specifications for analysis were given
+in a file named _SVM_example.properties_, the command to process the problem it specifies would be:
 
->    SVM_example.properties
+```
+java -jar TinfourSvm-2.1-jar-with-dependencies.jar -properties SVM_example.properties
+```
 
-the command to process the problem it specifies would be
-
->   java -jar TinfourSvm-2.1-jar-with-dependencies.jar -properties SVM_example.properties
-
-The properties file is a simple text file given in a syntax based on the conventions
+The properties file is a simple text file formatted in a syntax based on the conventions
 used in many Java applications.  To see what one looks like, you could type the following
 command
 
->   java -jar TinfourSvm-2.1-jar-with-dependencies.jar -template
+```
+java -jar TinfourSvm-2.1-jar-with-dependencies.jar -template
+```
 
-The template file includes quite a bit of documentation describing the properties
-SVM supports and provides, as an example, the settings that were used for the
-Alan Henry Reservoir analysis in the previous article. 
+This command prints the text of an example SVM properties file to the command window.  If you
+wish, you can redirect the output to a file and then edit that file for your particular
+input data and desired results. The template file includes quite a bit of documentation describing
+the properties that SVM supports. It also provides, as an example, the settings that were used for the
+Alan Henry Reservoir analysis described in the previous article. 
 
 Finally, the -inspect option provides a way of printing the metadata for files giving
 data in the industry-standard Shapefile format.  I used this option when I was first
@@ -72,14 +78,21 @@ the previous article. You may find this option useful if you do not have access 
 GIS tool such as ArcGIS or QGIS. As an argument, it accepts either an individual Shapefile
 or a path to a folder containing multiple Shapefiles.  For example, if you had a
 folder containing the Alan Henry Shapefiles (Texas Water Development Board, 2018),
-you could obtain metadata using the command 
+you could obtain metadata using the command: 
 
->    java -jar TinfourSvm-2.1-jar-with-dependencies.jar -inspect AlanHenry > AlanHenryMetadata.txt
+```
+java -jar TinfourSvm-2.1-jar-with-dependencies.jar -inspect AlanHenry > AlanHenryMetadata.txt
+```
 
-The comamnds writes the metadata for all Shapefiles in a folder named AlanHenry to
-a text file called AlanHentryMetadata.txt.  Here's the results for the main bathymetry
-point data file.  Through inspection, I was able to determine that the data of interest
-was stored in the Shapefile attribute named "current_su".
+The command writes the metadata for all Shapefiles in a folder named AlanHenry.
+For the example above, I redirected the output to a text file called AlanHenryMetadata.txt. 
+Here's the results for the main bathymetry sample points data file.  Based on the magnitude
+and range of the data values, we can deduce that the Shapefile stored the elevations for the reservoir bottom
+in feet above mean sea level (feet MSL) in the attribute named "current_su".
+When I was exploring the data, I ruled out the "pre_impoun" attribute because it appeared
+to refer to the "pre-impoundment" elevations of the surface before the construction of the dam
+that created the reservoir.  Since it was likely that the bottom had changed over the years
+since then (due to sedimentation and other factors), I elected to use the "current" data.
 ```
 Shapefile Name:   AH17_surveypts.shp
 Shapefiile Type:  PointZ    (Z coordinate supplied)
