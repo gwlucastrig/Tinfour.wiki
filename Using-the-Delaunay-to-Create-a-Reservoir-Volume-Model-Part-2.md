@@ -80,7 +80,7 @@ The comamnds writes the metadata for all Shapefiles in a folder named AlanHenry 
 a text file called AlanHentryMetadata.txt.  Here's the results for the main bathymetry
 point data file.  Through inspection, I was able to determine that the data of interest
 was stored in the Shapefile attribute named "current_su".
-<code><pre>
+```
 Shapefile Name:   AH17_surveypts.shp
 Shapefiile Type:  PointZ    (Z coordinate supplied)
 Bounds
@@ -113,7 +113,8 @@ N Fields:         12
   9. sdi_filena   C  254    sdi:17062001          sdi:18051607                   807
  10. date         D    8    2017-06-20            2018-05-16                       7
  11. time         C  254    12:52:03.960000       18:55:01.670000             182738	
-</pre></code>			  
+```
+		  
 #  References
  
 Lucas, G. (2019). Using the Delauany to Create a Reservoir Volume Model. Retrieved May, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-a-Reservoir-Volume-Model.
