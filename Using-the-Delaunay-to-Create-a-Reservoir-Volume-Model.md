@@ -26,7 +26,7 @@ introduction to some of the issues inherent in modeling the hydrography of a pub
 > the command-line (text interface).  If there is sufficient user interest, a GUI
 > will be developed for a future release of the Tinfour software.
 >
-> More information on running the Simple Volumetric Model is provided in [Part 2](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model-Part-2) of this article.
+> Information on running the Simple Volumetric Model is provided in [Part 2](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model-Part-2) of this article.
 
 ##  The Problem
 Estimating the surface area for a body of water is straightforward. All we have to do is digitize the shoreline (accounting for islands, dams, inlets, and coves) and compute the area of the enclosing polygons. Estimating volume is a harder because it requires information about the depth (or bottom elevation) at a large number of locations across the body of water. Information about depth (bathymetry) is usually collected using a differential global positioning system (DGPS) coupled to a sonar-based fathometer to perform bottom-depth measurements, or soundings, at a large number of positions on the lake. Collecting bathymetry information is an expensive and time-consuming process. And most surveys are limited in how completely they can cover a lake. Even when not constrained by schedule and budget, survey vessels are restricted to navigable water. In areas where a boat cannot go, depth data is unavailable. 
