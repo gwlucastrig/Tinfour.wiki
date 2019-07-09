@@ -304,7 +304,9 @@ depth values.  Fortunately, the Arbuckle data supplies both.
   2. Elevation    F   19.11           786.560000            871.200000          8161
   3. Depth        F   19.11           -84.880000             -0.240000          8161
 ```
-Because depth values are given as negative numbers, its easy to use them as a source of "relative
+SVM operates on the assumption that the elevations given for the lake bottom are less than
+the elevation given for the shore.  Because depth values are given as negative numbers,
+they are consistent with this assumption. So its easy to use them as a source of "relative
 bottom elevation" measurements. We can simply set the shoreline-reference-value to
 zero. As a precaution, I also "hard-wire" the boundary depth value to zero as shown below:
 ```
@@ -312,9 +314,23 @@ samples      = Arbuckle_Collected_Points.shp | Depth
 bounds       = Arbuckle_Boundary.shp         | 0
 shorelineReferenceElevation = 0
 ```
-Had the depth values been positive, the SVM properties setting provides a syntax for
-specifying conversion values to data elements. Documentation for this feature is included
-in the properties template that was described above.
+Again, these settings work because the Arbuckle data gives depth as negative numbers.
+Some data sets give depth values as positive numbers.  For example, the Lake Victoria data
+discussed in the previous articles record depth values as a positive number in meters
+stored in a data field named "Z".  Fortunately, the SVM provides a syntax for scaling
+and adjusting the input values from a file.  For the Lake Victoria data, the following
+settings would apply:
+```
+samples = LV_Bathymetry_Points_V7.shp | Z  | -1 0
+bounds  = LakeVictoriaShoreline.shp   | 0
+```
+The settings following the metadata for the samples setting specify parameters for
+a numeric adjustment to the input values. The first value, -1, is a multiplicative
+factor. The second value, 0,  is an offset.  These two adjustments are applied
+in the order specified and have the net effect of negating the Z values and
+putting them into a form suitable for SVM.
+
+Documentation for this feature is included in the properties template that was described above.
 
 ## The Results
 Here's a look at the results from SVM's analysis of the Lake of the Arbuckles using the
