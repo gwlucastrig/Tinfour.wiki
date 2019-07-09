@@ -2,11 +2,13 @@
 
 #  Introduction
 
-Part I of this series introduced the Simple Volumetric Model (SVM), an application that
-could compute the capacity, volume, and surface area for a lake or reservoir
-accounting for variations in water level (see [Lucas, 2019](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)). The earlier article focused on 
-the general principles and algorithms used in the model. This article will offer
-guidance on how to configure and use the application for your own data analysis
+Two previous articles on this wiki site introduced the Simple Volumetric Model (SVM),
+an application that computes the capacity, volume, and surface area for a lake or reservoir
+accounting for variations in water level (see 
+[Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)).
+and [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1)).
+The earlier articles focused on the general principles and algorithms used in the model.
+This article will offer guidance on how to configure and use the application for your own data analysis
 purposes.
 
 The Simple Volumetric Model (SVM) was written as a demonstration application
@@ -45,16 +47,26 @@ Usage information for Simple Volumetric Model (SVM)
                       DBF file.  If a directory is specified, reports
                       the content of every Shapefile in the directory
 ```
-						  
+Often, it is convenient to rename the SVM Jar file to something shorter.  To save typing,
+also like to temporarily copy the Jar file to the folder where I am working. For the rest
+of the examples in the text to follow, we will assume that is what we've done and we will use
+the name "SVM.jar" in all our command example.  So, in the example above, the command becomes
+
+```
+java -jar SVM.jar -help
+```
+
+	
 ## The SVM Properties File
 SVM uses the specifications in a properties file to determine where to obtain
 input bathymetry data and options for performing its analysis. The -properties
 option should be followed by a file-specification providing a valid path for the
 input properties file. For example, if the specifications for analysis were given
-in a file named _SVM_example.properties_, the command to process the problem it specifies would be:
+in a file named _SVM_example.properties_, the command to process the problem it 
+specifies would be:
 
 ```
-java -jar TinfourSvm-2.1-jar-with-dependencies.jar -properties SVM_example.properties
+java -jar SVM.jar -properties SVM_example.properties
 ```
 
 The properties file is a simple text file formatted in a syntax based on the conventions
@@ -62,7 +74,7 @@ used in many Java applications.  To see what one looks like, you could type the 
 command
 
 ```
-java -jar TinfourSvm-2.1-jar-with-dependencies.jar -template
+java -jar SVM.jar -template
 ```
 
 This command prints the text of an example SVM properties file to the command window.  If you
@@ -73,64 +85,214 @@ Alan Henry Reservoir analysis described in the previous article.
 
 Finally, the -inspect option provides a way of printing the metadata for files giving
 data in the industry-standard Shapefile format.  I used this option when I was first
-trying to understand the content of the Alan Henry Reservoir Shapefiles that I used for
-the previous article. You may find this option useful if you do not have access to a
-GIS tool such as ArcGIS or QGIS. As an argument, it accepts either an individual Shapefile
-or a path to a folder containing multiple Shapefiles.  For example, if you had a
-folder containing the Alan Henry Shapefiles (Texas Water Development Board, 2018),
-you could obtain metadata using the command: 
+trying to understand the content of the Shapefiles that were used for
+the previous articles. If you have access to a conventional GIS tools such as ArcGIS or QGIS,
+you may use them to inspect (and edit) the content of your data sources.  If not, you
+may find the SVM -inspect option helpful, particularly since it prints its results in a 
+format well suited to the needs of users setting up SVM properties files.
+The -inspect option can be used to process either an individual Shapefile
+or an entire folder containing multiple Shapefiles.  For example, if you had a
+folder named ReservoirData that contained several Shapefiles you could use one
+of the following commands: 
 
 ```
-java -jar TinfourSvm-2.1-jar-with-dependencies.jar -inspect AlanHenry > AH_Metadata.txt
+java -jar SVM.jar -inspect ReservoirData/Sample1.shp > Sample1.txt
+java -jar SVM.jar -inspect ReservoirData > AllShapefiles.txt
+```
+For the example above, I redirected the output to a text files to be written to
+the current directory.  Redirection is a good way to preserve text for
+future review or incorporating it into documents for printing.  We will use the
+inspection results in our discussion below to help configure a properties file
+for processing 
+ 
+ 
+#  Configuring the SVM Properties File &ndash; Step-by-Step
+Now that we've introduced the basic operation of the Simple Volumetric Model, 
+let's trace through the steps of configuring a properties file for processing data. 
+
+Of course, before we can use SVM, we need some data to work with. For this article, we will use Shapefiles
+for the Lake of the Arbuckes which is the principle water supply reservoir
+for the city of Ardmore, Oklahoma.  The data was downloaded from the Oklahoma Water Resource Board's
+[Surface Water Studies](https://www.owrb.ok.gov/studies/surface/bathymetry.php) 
+website.
+
+The Arbuckle data includes two primary Shapefiles. *Arbuckle_Collected_Points.shp* gives sounding
+data (elevation points) collected during a bathymetric survey in 2016.   *Arbuckle_Boundary.shp* gives
+polygon features that trace the shoreline of the lake. In order to provide an accurate assessment
+of lake volume and surface area, SVM needs both.  Boundary files are required because they indicate
+the limits of the body of water being studied.  Without them, the SVM model would have to
+assume that it was operating over a region defined by a convex polygon. This concept was discussed
+in the article [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1),
+but it is illustrated quite nicely in the figure below which illustrates how Tinfour (and SVM) treats
+the data without the constraint polygons and how it appears after the shoreline features are added.
+It also provides us our first look at the Lake of the Arbuckles:
+
+[ARBUCKLE FIGURE]
+
+When processing data in SVM, it is critical that the input data use consistent horizontal and vertical
+coordinate systems.  Both the Arbuckle Shapefiles use the Oklahoma State Plan Coordinate System (South)
+which gives elevations and position data in feet. 
+
+The text below shows the content of s file named SvmArbuckle.properties that provides specifications
+for analyzing the Arbuckle data.  We will see where these settings came from in the discussion to follow.
+The main input properties are _samples_, _bounds_, and the input folder.
+The _samples_ specification indicates the name of the input soundings (data samples).
+The _bounds_ specificiation indicates the name of the polygon constrains file. The optional
+input and output folder specifications are a convenience feature so that the other
+settings do not have to include complete path specifications for the files of interest.
+
+```
+inputFolder  = C:/SvmExamples/Arbuckle/Shapefiles
+outputFolder = C:/SvmExamples/Arbuckle/Analysis
+
+samples      = Arbuckle_Collected_Points.shp | Elevation
+bounds       = Arbuckle_Boundary.shp         | Elevation
+#shorelineReferenceElevation = 872.2
+
+remediateFlatTriangles = true
+
+unitOfDistance = ft 
+unitOfArea     = acres    | 43560
+unitOfVolume   = acre-ft  | 43560
+
+report = SvmArbuckle.txt
+table  = SvmArbuckle.csv
+tableInterval = 0.5
 ```
 
-The command writes the metadata for all Shapefiles in a folder named AlanHenry.
-For the example above, I redirected the output to a text file called AH_Metadata.txt. 
-Here's the results for the main bathymetry sample points data file.  Based on the magnitude
-and range of the data values, we can deduce that the Shapefile stores the elevations for the
-reservoir bottom in the attribute named "current_su".
-I think that we can rule out the "pre_impoun" attribute because it appears
-to refer to the "pre-impoundment" elevations of the surface before the construction of the dam
-that created the reservoir.  Since it was likely that the bottom had changed over the years
-since then (due to sedimentation and other factors), it seems appropriate to use the "current-data" attribute.
+  
+  
+## Step 1: Inspection  
+The first step in setting up an SVM specification for a set of Shapefiles is to understand
+the structure of the input data. To gain some insight into the content we can review
+then using the -inspect option introduced above. The text below shows the output from
+the -inspect command, though I have remove some less important elements from the example.
 ```
-Shapefile Name:   AH17_surveypts.shp
-Shapefiile Type:  PointZ    (Z coordinate supplied)
+java -jar SVM.jar -inspect Arbuckle_Collected_Points.shp
+
+Shapefile Name:   Arbuckle_Collected_Points.shp
+Shapefiile Type:  Point
 Bounds
-   X Min,Max:  1151977.209487,  1193731.027240
-   Y Min,Max:  7060277.335738,  7079637.831040
-   Z Min,Max:             NaN,             NaN
-
-Survey results 
-  N Records:         189705
-  N Parts:           189705
-  N Points:          189705
-  Z Min:              2144.910000
-  Z Max:              2215.100000
-  Z Avg:              2187.663776
+   X Min,Max:  2254348.039955,  2277391.420049
+   Y Min,Max:   395668.459932,   420245.939977
 
 Analysis of DBF file 
-N Records:    189705
-N Fields:         12
-
+N Records:    100593
+N Fields:          4
                       width             min                   max           unique values
-  0. x            F   19.11       1151977.209490        1193731.027240        189697
-  1. y            F   19.11       7060277.335740        7079637.831040        189697
-  2. latitude     F   19.11            33.009788             33.064327        185171
-  3. longitude    F   19.11          -101.164618           -101.028759        187340
-  4. z            F   19.11             1.450000             71.580000          4563
-  5. lake_eleva   F   19.11          2212.210000           2216.560000            15
-  6. current_su   F   19.11          2144.910000           2215.100000          6166
-  7. pre_impoun   F   19.11          2134.050000           2214.840000          7200
-  8. sediment_t   F   19.11             0.000000             17.570000          1448
-  9. sdi_filena   C  254    sdi:17062001          sdi:18051607                   807
- 10. date         D    8    2017-06-20            2018-05-16                       7
- 11. time         C  254    12:52:03.960000       18:55:01.670000             182738	
+  0. XCoord       F   19.11       2254348.040000        2277391.420000         97362
+  1. YCoord       F   19.11        395668.460000         420245.940000         97397
+  2. Elevation    F   19.11           786.560000            871.200000          8161
+  3. Depth        F   19.11           -84.880000             -0.240000          8161
 ```
-		  
+
+A Shapefile is not actually a single file, but rather a set of multiple data files
+that includes the main shape/geometry file (.shp extension), as well as a database file
+(.dbf extension) which supplies the metadata for each geometric object in its companion file.
+The content of the DBF data file is established by whoever creates the Shapefile product,
+but it usually includes several named data fields.  In the case of the Arbuckle points
+file, it gives both the depth of the sounding data as well as the elevation of the
+lake bottom at the indicated positions.  SVM depends on the "lake bottom elevation"
+data for its analysis, so the SVM properties file for Arbuckle specifically 
+indicates the Elevation attribute in the line :
+```
+samples = Arbuckle_Collected_Points.shp | Elevation
+```
+Java properties files are written using "key-value pairs" separated by equal signs.
+In the text above, the work "samples" is the key that indicates that the line
+gives a specification for data sample points (a.k.a. "soundings" or "bathymetry points").
+The value "Arbuckle_Collected_Points.shp" gives the name of the Shapefile to be
+used to obtain sample points. It could optionally be a full-path or, if the input-folder
+setting is provided, could be just the file name.
+
+In the example, the pipe character is used as a separator for sub-elements of the properties value.
+That usage is a slight departure from the conventional Java key-value pair syntax. SVM uses it
+to introduce supplemental specifications. In this case, it means that SVM should sse the DBF data field
+"Elevation" from the Shapefile "Arbuckle_Collected_Points.shp". 
+
+Now let's look at the inspection results for the Arbuckle boundary file:
+```
+Shapefile Name:   Arbuckle_Boundary.shp
+Shapefiile Type:  Polygon
+Bounds
+   X Min,Max:  2253906.643200,  2278570.735276
+   Y Min,Max:   395248.015563,   420612.212538
+
+Analysis of DBF file 
+N Records:         1
+N Fields:          4
+                      width             min                   max           unique values
+  0. Shape_Leng   F   19.11        260839.217946         260839.217946             1
+  1. Shape_Area   F   19.11     102727022.065000      102727022.065000             1
+  2. Elevation    F   19.11           872.200000            872.200000             1
+  3. Acres        F   19.11          2358.297359           2358.297359             1
+```
+The bounds file contains only a single polygon for the entire lake. As with the soundings data,
+the boundary polygon has an associated Elevation attribute.  SVM uses this elevation data
+as the upper limit of the water level for modeling. In effect, it assumes that when the
+water raises to the elevation of the bounding polygons, the lake or reservoir is filled to capacity.
+SVM refers to this elevation parameter as the "shoreline reference elevation."
+Some data issuing authorities refer to it as the "conservation pool elevation."
+
+Not all data sets provide a convenient elevation attribute for the bounding polygons.
+In some cases, it is necessary for the properties file to specify an explicit value
+to be used for modeling.  In the example properties above, the specification is
+provided as a comment.
+```
+#shorelineReferenceElevation = 872.2
+```
+
+## Step 2: Correct for Flat Triangles 
+The next elements we will look at is the remediation setting for flat triangles.
+This setting tells SVM to make adjustments for the near-shore areas where
+data collection is incomplete and sometimes leads to the creation of flat triangles.
+This issue was discussed at length in [Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)).
+Except for testing purposes, it should always be set to true.
+
+## Step 2: Output Settings
+
+### Units of Measure
+The raw data for the Lake of the Arbuckles is given in feet.  While this unit system is 
+convenient for measuring depth (at least if you happen to be an American living in Oklahoma),
+it is less useful for the very large magnitude values that would be computed for 
+surface area and volume.  By convention, America water management authorities often
+use acres and acre-feet for these values. To format the output from SVM to Imperial units,
+the Arbuckle properties file uses the following settings:
+```
+unitOfDistance = ft 
+unitOfArea     = acres    | 43560
+unitOfVolume   = acre-ft  | 43560 
+```
+Note the use of the vertical-bar character to separate sub-elements in the specification.
+There are 43560 square feet in an acre. So these settings convert feet to be acres.
+Incidentally, you may be thinking that the number 43560 is a rather odd choice.
+Why not a round number like 50000?  Well, the origins of the acre may be lost to history,
+but I like to think that a long time ago a clever person realized that the number
+43560 had a lot of integer factors.  43560 = 3 &#215; 3 &#215; 5 &#215; 8 &#215; 11 &#215; 11 &#215;.
+The fact that it has so many integer factors makes it easy to parcel an acre out into
+smaller pieces whether it be thirds, halves, quarters, tenths, or even elevenths (okay, the last
+one is a bit unlikely).
+
+### Output Files
+By default, SVM will write its results to standard output.   However, if we wish, we can instruct it
+to write its output to permanent data files such as SvmArbuckle.txt and SvmArbuckle.csv.
+The report file just the text output during analysis and a summary of the results.
+The table file is a text file giving the computed volume and surface area values as a function
+of surface level.  The output from the table setting is written in a comma-separated-value (CSV)
+format that can be imported into Excel or other general-purpose analysis tools.
+The tableInterval setting just tells SVM what interval to use when selecting water levels
+for modeling.
+
+```	 	  
+report = SvmArbuckle.txt
+table  = SvmArbuckle.csv
+tableInterval = 0.5
+```	  
+
+
 #  References
- 
-Lucas, G. (2019). Using the Delauany to Create a Reservoir Volume Model. Retrieved May, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-a-Reservoir-Volume-Model.
- 
+
+Oklahoma Water Resource Board (2016). Lake of the Arbuckles, Collected Bathymetric Survey Points. Accessed July, 2019 from https://www.owrb.ok.gov/studies/surface/bathymetry.php
+
 Texas Water Development Board &ndash; Hydrographic Survey Program [TWDB]. (2018). Volumetric and Sedimentation Survey of Alan Henry Reservoir, August 2017 Survey. Austin, TX. Retrieved May, 2019 from http://www.twdb.texas.gov/hydro_survey/alanhenry/2017-08/AlanHenry2017_FinalReport.pdf
  
