@@ -25,7 +25,7 @@ and [Tinfour Execution Shortcut for Windows](https://github.com/gwlucastrig/Tinf
 
 ##  Getting Started
 Once Tinfour is set up, you should be able to launch the Simple Volumetric Model using the 
-"fat jar" file TinfourSvm-2.1-jar-with-dependencies.jar (making appropriate adjustements
+"fat jar" file TinfourSvm-2.1-jar-with-dependencies.jar (making appropriate adjustments
 for the Tinfour release you are using).  This Jar file is bundled with all the dependencies
 and resources required for SVM.  You may launch it from the command window by changing
 the directory to the folder where the Jar file is located and typing the following command:
@@ -121,11 +121,11 @@ data (elevation points) collected during a bathymetric survey in 2016.   *Arbuck
 polygon features that trace the shoreline of the lake. In order to provide an accurate assessment
 of lake volume and surface area, SVM needs both.  Boundary files are required because they indicate
 the limits of the body of water being studied.  Without them, the SVM model would have to
-assume that it was operating over a region defined by a convex polygon. This concept was discussed
+assume that it was operating over a region defined by a convex polygon. This concept was discussed extendively
 in the article [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1),
-but it is illustrated quite nicely in the figure below which illustrates how Tinfour (and SVM) treats
-the data without the constraint polygons and how it appears after the shoreline features are added.
-It also provides us our first look at the Lake of the Arbuckles:
+but it is illustrated quite nicely by the figure below which shows how Tinfour (and SVM) treats
+the data without the constraint polygons... And how it appears after the shoreline features are added.
+The figure also provides us our first look at a map of the Lake of the Arbuckles:
 
 ![Map of Lake of the Arbuckles](images/ReservoirVolume/ArbuckleBathymetry.jpg)
 
@@ -270,11 +270,13 @@ unitOfArea     = acres    | 43560
 unitOfVolume   = acre-ft  | 43560 
 ```
 Note the use of the vertical-bar character to separate sub-elements in the specification.
-There are 43560 square feet in an acre. So these settings convert feet to be acres.
+There are 43560 square feet in an acre. So these settings convert square feet to acres
+and cubic-feet to acre-feet.
+
 Incidentally, you may be thinking that the number 43560 is a rather odd choice.
 Why not a round number like 50000?  Well, the origins of the acre may be lost to history,
 but I like to think that a long time ago a clever person realized that the number
-43560 had a lot of integer factors.  43560 = 3 &#215; 3 &#215; 5 &#215; 8 &#215; 11 &#215; 11 &#215;.
+43560 had a lot of integer factors.  43560 = 3 &#215; 3 &#215; 5 &#215; 8 &#215; 11 &#215; 11.
 The fact that it has so many integer factors makes it easy to parcel an acre out into
 smaller pieces whether it be thirds, halves, quarters, tenths, or even elevenths (okay, the last
 one is a bit unlikely).
@@ -282,11 +284,11 @@ one is a bit unlikely).
 ### Output Files
 By default, SVM will write its results to standard output.   However, if we wish, we can instruct it
 to write its output to permanent data files such as SvmArbuckle.txt and SvmArbuckle.csv.
-The report file just the text output during analysis and a summary of the results.
-The table file is a text file giving the computed volume and surface area values as a function
+The _report_ file just the text output during analysis and a summary of the results.
+The _table_ file is a text file giving the computed volume and surface area values as a function
 of surface level.  The output from the table setting is written in a comma-separated-value (CSV)
 format that can be imported into Excel or other general-purpose analysis tools.
-The tableInterval setting just tells SVM what interval to use when selecting water levels
+The _tableInterval_ setting just tells SVM what interval to use when selecting water levels
 for modeling.
 
 ```	 	  
