@@ -297,6 +297,65 @@ table  = SvmArbuckle.csv
 tableInterval = 0.5
 ```	  
 
+## Using Depth Instead of Elevation
+Not all bathymetry data sets will supply the elevations of the lake bottom. Some will provide
+depth values.  Fortunately, the Arbuckle data supplies both.
+``` 
+  2. Elevation    F   19.11           786.560000            871.200000          8161
+  3. Depth        F   19.11           -84.880000             -0.240000          8161
+```
+Because depth values are given as negative numbers, its easy to use them as a source of "relative
+bottom elevation" measurements. We can simply set the shoreline-reference-value to
+zero. As a precaution, I also "hard-wire" the boundary depth value to zero as shown below:
+```
+samples      = Arbuckle_Collected_Points.shp | Depth
+bounds       = Arbuckle_Boundary.shp         | 0
+shorelineReferenceElevation = 0
+```
+Had the depth values been positive, the SVM properties setting provides a syntax for
+specifying conversion values to data elements. Documentation for this feature is included
+in the properties template that was described above.
+
+## The Results
+Here's a look at the results from SVM's analysis of the Lake of the Arbuckles using the
+settings described above:
+```
+Data from Shapefiles
+  Lake area        2.35917126e+03                2,359 acres
+  Island area      8.83329872e-01                    1 acres
+  Net area (water) 2.35828793e+03                2,358 acres
+  Lake shoreline   2.58312828e+05              258,313 ft
+  Island shoreline 2.52638984e+03                2,526 ft
+  Total shoreline  2.60839218e+05              260,839 ft
+  N Islands        5
+  N Soundings      100593
+  N Supplements    0
+  Bounds
+     x:     2253906.643,  2278570.735, (24664.092)
+     y:      395248.016,   420612.213, (25364.197)
+     z:         786.560,      871.200, (84.640)
+  Mean sounding spacing:          9.691 ft
+  Median sounding spacing:        7.365 ft
+
+
+Computations from Constrained Delaunay Triangulation
+  Volume              7.17988948e+04               71,799 acre-ft
+  Surface Area        2.35828793e+03                2,358 acres
+  Flat Area           5.80580692e-01                    1 acres
+  Avg depth           30.45 ft
+  N Triangles         226005
+  N Flat Triangles    35
+  Mean Vertex Spacing    92.95
+
+
+
+Time to load data                314.1 ms
+Time to build TIN               2376.5 ms
+Time to remedy flat triangles:  9455.3 ms
+Time to compute lake volume     4138.7 ms
+Time for all analysis          15970.7 ms
+Time for all operations        16284.8 ms
+```
 
 #  References
 
