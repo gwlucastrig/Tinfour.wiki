@@ -5,7 +5,7 @@
 Two previous articles on this wiki site introduced the Simple Volumetric Model (SVM),
 an application that computes the capacity, volume, and surface area for a lake or reservoir
 accounting for variations in water level (see 
-[Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)).
+[Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model))
 and [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1)).
 The earlier articles focused on the general principles and algorithms used in the model.
 This article will offer guidance on how to configure and use the application for your own data analysis
@@ -48,7 +48,7 @@ Usage information for Simple Volumetric Model (SVM)
                       the content of every Shapefile in the directory
 ```
 Often, it is convenient to rename the SVM Jar file to something shorter.  To save typing,
-also like to temporarily copy the Jar file to the folder where I am working. For the rest
+I also like to temporarily copy the Jar file to the folder where I am working. For the rest
 of the examples in the text to follow, we will assume that is what we've done and we will use
 the name "SVM.jar" in all our command example.  So, in the example above, the command becomes
 
@@ -127,19 +127,23 @@ but it is illustrated quite nicely in the figure below which illustrates how Tin
 the data without the constraint polygons and how it appears after the shoreline features are added.
 It also provides us our first look at the Lake of the Arbuckles:
 
-[ARBUCKLE FIGURE]
+![Map of Lake of the Arbuckles](images/ReservoirVolume/ArbuckleBathymetry.jpg)
 
 When processing data in SVM, it is critical that the input data use consistent horizontal and vertical
 coordinate systems.  Both the Arbuckle Shapefiles use the Oklahoma State Plan Coordinate System (South)
 which gives elevations and position data in feet. 
 
-The text below shows the content of s file named SvmArbuckle.properties that provides specifications
-for analyzing the Arbuckle data.  We will see where these settings came from in the discussion to follow.
+The text below shows the content of a file named SvmArbuckle.properties that provides specifications
+for analyzing the Arbuckle data.  We will see where these settings came from in the discussion below.
 The main input properties are _samples_, _bounds_, and the input folder.
 The _samples_ specification indicates the name of the input soundings (data samples).
-The _bounds_ specificiation indicates the name of the polygon constrains file. The optional
+The _bounds_ specification indicates the name of the polygon-constraints file. The optional
 input and output folder specifications are a convenience feature so that the other
 settings do not have to include complete path specifications for the files of interest.
+For this example, we will assume that the Arbuckle Shapefiles were downloaded and stored
+in a folder named "C:/SvmExamples/Arbuckle/Shapefiles" and that we wish to write the
+output reports to a folder named "C:/SvmExamples/Arbuckle/Analysis".  In your own work,
+you may adjust these settings as necessary.
 
 ```
 inputFolder  = C:/SvmExamples/Arbuckle/Shapefiles
@@ -186,15 +190,17 @@ N Fields:          4
   3. Depth        F   19.11           -84.880000             -0.240000          8161
 ```
 
-A Shapefile is not actually a single file, but rather a set of multiple data files
-that includes the main shape/geometry file (.shp extension), as well as a database file
-(.dbf extension) which supplies the metadata for each geometric object in its companion file.
+A Shapefile is not actually a single file, but rather a set of multiple data files.
+The Shapefile data set includes a main shape/geometry file which is assigned the extension ".shp".
+It also includes a "database" file (.dbf extension) that supplies the metadata for each geospatial 
+feature described in the geometry file.
+
 The content of the DBF data file is established by whoever creates the Shapefile product,
 but it usually includes several named data fields.  In the case of the Arbuckle points
 file, it gives both the depth of the sounding data as well as the elevation of the
 lake bottom at the indicated positions.  SVM depends on the "lake bottom elevation"
 data for its analysis, so the SVM properties file for Arbuckle specifically 
-indicates the Elevation attribute in the line :
+indicates the Elevation attribute in the line:
 ```
 samples = Arbuckle_Collected_Points.shp | Elevation
 ```
