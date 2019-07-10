@@ -121,9 +121,9 @@ provide "modeling constraints" that restrict the region processed by the analysi
 actual the limits of the body of water being studied. Without them, the SVM model would have to
 assume that it was operating over a region defined by a convex polygon. This concept was discussed at length
 in the article [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1).
-It is illustrated in the figure below which provides a nice illustrations how the Delaunay Triangulation (and SVM) treats
-the data without the constraint polygons and how it appears after the shoreline features are added.
-The figure also provides us our first look at a map of the Lake of the Arbuckles:
+It is illustrated by the figure below. The figure offers constrasting depictions of how the Delaunay Triangulation
+(and the SVM) treats the data without the constraint polygons, and how it appears
+after the shoreline features are added. The figure also provides us our first look at a map of the Lake of the Arbuckles:
 
 ![Map of Lake of the Arbuckles](images/ReservoirVolume/ArbuckleBathymetry.jpg)
 
@@ -133,7 +133,7 @@ which gives elevations and position data in feet.
 
 The text below shows the content of a file named SvmArbuckle.properties that provides specifications
 for analyzing the Arbuckle data.  We will see where these settings came from in the discussion below.
-The main input properties are _samples_, _bounds_, and the input folder.
+The main input properties are _samples_, _bounds_, and the _input folder_ settings.
 The _samples_ specification indicates the name of the data file containing input soundings (data samples).
 The _bounds_ specification indicates the name of the file that provides polygon constraints. 
 The optional input and output folder specifications are a convenience feature that tells SVM where to
@@ -152,6 +152,7 @@ outputFolder = C:/SvmExamples/Arbuckle/Analysis
 
 samples      = Arbuckle_Collected_Points.shp | Elevation
 bounds       = Arbuckle_Boundary.shp         | Elevation
+
 #shorelineReferenceElevation = 872.2
 
 remediateFlatTriangles = true
@@ -257,7 +258,7 @@ Except for testing purposes, it should always be set to true.
 
 ## Step 3: Output Settings
 
-### Step 3.a: Units of Measure
+### Step 3.a: Specify Units of Measure
 The raw data for the Lake of the Arbuckles is given in feet.  While this unit system is 
 convenient for measuring depth (at least if you happen to be an American living in Oklahoma),
 it is less useful for the very large magnitude values that would be computed for 
@@ -281,7 +282,7 @@ The fact that it has so many integer factors makes it easy to parcel an acre out
 smaller pieces whether it be thirds, halves, quarters, tenths, or even elevenths (okay, the last
 one is a bit unlikely).
 
-### Sterp 3.b: Output Files
+### Step 3.b: Specify Output Files
 By default, SVM will write its results to standard output.   However, if we wish, we can instruct it
 to write its output to permanent data files such as SvmArbuckle.txt and SvmArbuckle.csv.
 The _report_ file just the text output during analysis and a summary of the results.
@@ -343,8 +344,10 @@ output-table file, SvmArbuckle.csv.
 ![Model Output](images/ReservoirVolume/ArbuckleVolume.png)
 
 ## An Alternate Approach: Using Depth Instead of Elevation
-Not all bathymetry data sets will supply the elevations of the lake bottom. Some will provide
-depth values.  Fortunately, the Arbuckle data supplies both.
+Not all bathymetry data sets supply the elevations of the lake bottom. Some provide
+depth values instead.  One of the reasons that I selected the Arbuckle data
+as an example is that supplies both. This feature will allow us to explore
+an alternate approach to handling bathymetry sample that give depth values.
 ```
                       width             min                   max
   2. Elevation    F   19.11           786.560000            871.200000 
@@ -380,7 +383,7 @@ Documentation for this feature is included in the properties template that was d
 
 #  References
 
-Oklahoma Water Resource Board (2016). Lake of the Arbuckles, Collected Bathymetric Survey Points. Accessed July, 2019 from https://www.owrb.ok.gov/studies/surface/bathymetry.php
+Oklahoma Water Resource Board [OWRB](2016). Lake of the Arbuckles, Collected Bathymetric Survey Points. Accessed July, 2019 from https://www.owrb.ok.gov/studies/surface/bathymetry.php
 
 Texas Water Development Board &ndash; Hydrographic Survey Program [TWDB]. (2018). Volumetric and Sedimentation Survey of Alan Henry Reservoir, August 2017 Survey. Austin, TX. Retrieved May, 2019 from http://www.twdb.texas.gov/hydro_survey/alanhenry/2017-08/AlanHenry2017_FinalReport.pdf
  
