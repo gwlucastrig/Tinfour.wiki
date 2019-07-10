@@ -40,7 +40,9 @@ a short set of help information to the command window:
 Usage information for Simple Volumetric Model (SVM)
 
   -properties  <file> Specifies the path for the input properties file
+
   -template           Prints an example properties file to the console
+
   -inspect     <file or directory>
                       Inspects and reports on the content
                       of the specified Shapefile and its associated
