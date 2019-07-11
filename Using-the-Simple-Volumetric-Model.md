@@ -1,27 +1,53 @@
 **Under Construction:  Corrections and Additions Coming Soon**
 
 #  Introduction
-
 The previous article in this series introduced the Simple Volumetric Model (SVM),
 an application that computes the capacity, volume, and surface area for a lake or reservoir
-accounting for variations in water level (see 
-[Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)).
+accounting for variations in water level (see Lucas, 2019](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)).
 That article focused on the general principles and algorithms used in the model.
 This article will offer practical guidance on how to configure and use the application
 for your own data analysis purposes. If you are interested in running the SVM, this
 article will show you how.
 
-The Simple Volumetric Model (SVM) was written as a demonstration application
-for the Tinfour Software library.  At present, it is implemented as a text-only
-application that does not provide a Graphical User Interface (GUI).
-If there is sufficient interest from potential users, the Tinfour project will
-develop a truly interactive application with a mature GUI in the future.
+## The SVM Process
+During a drought, the most readily apparent indicator of a shrinking water volume
+for a lake or reservoir is the elevation of the surface and shoreline.
+The Simple Volumetric Model provides a tool for translating the observed
+water level to an estimated volume and capacity. SVM computes these values
+by using established spatial analysis techniques to process hydrographic
+survey data and create a digital model of the lake or reservoir structure.
+That model can relate changes in water level to water level to changes
+in the overall volume of the water mass.
 
-Until then, operating the SVM does require some knowledge of computer
-concepts and using a command-window interface.   Information about setting up Tinfour
-and launching a command-window is given in our companion wiki articles
-[Tinfour Execution from the Command Line](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Execution-from-the-Command-Line)
-and [Tinfour Execution Shortcut for Windows](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Execution-Shortcut-for-Windows).
+The hydrographic data that SVM uses is most commonly collected
+by survey vessels using sonar-based fathometers coupled to GPS systems.
+In this article, I use the _soundings_ collected by one such survey
+to demonstrate the procedures for operating SVM. The data I use was
+obtained from a 2016 survey of the Lake of the Arbuckles which is
+located in Murray County, Oklahoma.  The data was downloaded from the website
+for the Oklahoma Water Resource Board [OWRB] [Surface Water Studies](https://www.owrb.ok.gov/studies/surface/bathymetry.php).
+
+The results from the SVM model are illustrated in the figure below.
+
+![SVM Results for Lake of the Arbuckles](images/ReservoirVolume/ArbuckleVolume.png)
+
+One feature that is apparent in the graph above is that the relationship between 
+surface level and volume goes both ways. Given the level of the water's surface,
+we can estimate volume. Given the volume of the water mass, we can predict
+the surface level. SVM also provides a similar result for surface area
+with a similar relationship to water level. 
+
+> The Simple Volumetric Model (SVM) was written as a demonstration application
+> for the Tinfour Software library.  At present, it is implemented as a text-only
+> application that does not provide a Graphical User Interface (GUI).
+> If there is sufficient interest from potential users, the Tinfour project will
+> develop a truly interactive application with a mature GUI in the future.
+> 
+> Until then, operating the SVM does require some knowledge of computer
+> concepts and using a command-window interface.   Information about setting up Tinfour
+> and launching a command-window is given in our companion wiki articles
+> [Tinfour Execution from the Command Line](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Execution-from-the-Command-Line)
+> and [Tinfour Execution Shortcut for Windows](https://github.com/gwlucastrig/Tinfour/wiki/Tinfour-Execution-Shortcut-for-Windows).
 
 ##  Getting Started
 Once Tinfour is set up, you should be able to launch the Simple Volumetric Model using the 
@@ -109,23 +135,22 @@ for processing.
 Now that we've introduced the basic operation of the Simple Volumetric Model, 
 let's trace through the steps of configuring a properties file for processing data. 
 
-Of course, before we can use SVM, we need some data to work with. For this article, we will use Shapefiles
-for the Lake of the Arbuckes which is the principle water supply reservoir
-for the city of Ardmore, Oklahoma.  The data was downloaded from the Oklahoma Water Resource Board's
-[Surface Water Studies](https://www.owrb.ok.gov/studies/surface/bathymetry.php) 
-website.
+Of course, before we can use SVM, we need some data to work with. For this article, 
+we will use Shapefiles for the Lake of the Arbuckes which was mentioned above.
+The lake will serve as an interesting example because it is the principle water supply
+reservoir for the city of Ardmore, Oklahoma.  
 
 The Arbuckle data includes two primary Shapefiles. The file named "Arbuckle_Collected_Points.shp" gives sounding
-data (elevation points) collected during a bathymetric survey in 2016.   The file named "Arbuckle_Boundary.shp"
+data (elevation points) collected during the bathymetric survey of 2016.   The file named "Arbuckle_Boundary.shp"
 gives polygon features that trace the shoreline of the lake. In order to provide an accurate assessment
 of lake volume and surface area, SVM needs both.   Boundary files are required because they
 provide "modeling constraints" that restrict the region processed by the analysis logic to the
 actual the limits of the body of water being studied. Without them, the SVM model would have to
 assume that it was operating over a region defined by a convex polygon. This concept was discussed at length
-in the article [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1).
-It is illustrated by the figure below. The figure offers constrasting depictions of how the Delaunay Triangulation
-(and the SVM) treats the data without the constraint polygons, and how it appears
-after the shoreline features are added. The figure also provides us our first look at a map of the Lake of the Arbuckles:
+in my earlier article [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1).
+It is illustrated by the figure below. Its images offer constrasting depictions of how the Delaunay Triangulation
+(and the SVM) treats the data without the constraint polygons, and how that changes when
+shoreline constraints are added. The figure also provides us our first look at a map of the Lake of the Arbuckles:
 
 ![Map of Lake of the Arbuckles](images/ReservoirVolume/ArbuckleBathymetry.jpg)
 
@@ -133,7 +158,7 @@ When processing data in SVM, it is critical that the input data use consistent h
 coordinate systems.  Both the Arbuckle Shapefiles use the Oklahoma State Plan Coordinate System (South)
 which gives elevations and position data in feet. 
 
-The text below shows the content of a file named SvmArbuckle.properties that provides specifications
+The text below shows the content of a file named "SvmArbuckle.properties" that provides specifications
 for analyzing the Arbuckle data.  We will see where these settings came from in the discussion below.
 The main input properties are _samples_, _bounds_, and the _input folder_ settings.
 The _samples_ specification indicates the name of the data file containing input soundings (data samples).
@@ -340,10 +365,9 @@ Time to compute lake volume     4138.7 ms
 Time for all analysis          15970.7 ms
 Time for all operations        16284.8 ms
 ```
-The figure below shows a graph of the analysis results written to the
-output-table file, SvmArbuckle.csv.
-
-![Model Output](images/ReservoirVolume/ArbuckleVolume.png)
+The text above is taken from the metadata written to the _report_ file "SvmArbuckle.txt".
+An additional collection of text in comma-separated-value form was written
+to the _table_ file "SvmArbuckle.csv". 
 
 ## An Alternate Approach: Using Depth Instead of Elevation
 Not all bathymetry data sets supply the elevations of the lake bottom. Some provide
@@ -384,6 +408,8 @@ putting them into a form suitable for SVM.
 Documentation for this feature is included in the properties template that was described above.
 
 #  References
+
+Lucas, G. (2019). Using the Delaunay to Create a Reservoir Volume Model. Accessed July, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model
 
 Oklahoma Water Resource Board [OWRB]. (2016). Lake of the Arbuckles, Collected Bathymetric Survey Points. Accessed July, 2019 from https://www.owrb.ok.gov/studies/surface/bathymetry.php
 
