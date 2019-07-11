@@ -24,8 +24,9 @@ by survey vessels using sonar-based fathometers coupled to GPS systems.
 In this article, I use the _soundings_ collected by one such survey
 to demonstrate the procedures for operating SVM. The data I use was
 obtained from a 2016 survey of the Lake of the Arbuckles which is
-located in Murray County, Oklahoma.  The data was downloaded from the website
-for the Oklahoma Water Resource Board [OWRB] [Surface Water Studies](https://www.owrb.ok.gov/studies/surface/bathymetry.php).
+located in Murray County, Oklahoma.  The data was downloaded 
+from the Oklahoma Water Resource Board [OWRB]
+[Surface Water Studies](https://www.owrb.ok.gov/studies/surface/bathymetry.php) website.
 
 The results from the SVM model are illustrated in the figure below.
 
