@@ -16,7 +16,7 @@ The Simple Volumetric Model provides a tool for translating the observed
 water level to an estimated volume and capacity. SVM computes these values
 by using established spatial analysis techniques to process hydrographic
 survey data and create a digital model of the lake or reservoir structure.
-That model can relate changes in water level to water level to changes
+That model can relate changes in water level to changes
 in the overall volume of the water mass.
 
 The hydrographic data that SVM uses is most commonly collected
