@@ -288,7 +288,7 @@ Except for testing purposes, it should always be set to true.
 
 ### Step 3.a: Specify Units of Measure
 The raw data for the Lake of the Arbuckles is given in feet.  While this unit system is 
-convenient for measuring depth (at least if you happen to be an American living in Oklahoma),
+convenient for measuring depth (at least if you happen to be an American),
 it is less useful for the very large magnitude values that would be computed for 
 surface area and volume.  By convention, American water management authorities often
 use acres and acre-feet for these values. To format the output from SVM to Imperial units,
