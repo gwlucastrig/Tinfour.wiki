@@ -353,12 +353,12 @@ Data from Shapefiles
 
 
 Computations from Constrained Delaunay Triangulation
-  Volume              7.17988948e+04               71,799 acre-ft
+  Volume              7.17991898e+04               71,799 acre-ft
   Surface Area        2.35828793e+03                2,358 acres
-  Flat Area           5.80580692e-01                    1 acres
+  Flat Area           0.00000000e+00                    0 acres
   Avg depth           30.45 ft
-  N Triangles         226005
-  N Flat Triangles    35
+  N Triangles         226075
+  N Flat Triangles    0
   Mean Vertex Spacing    92.95
 
 
