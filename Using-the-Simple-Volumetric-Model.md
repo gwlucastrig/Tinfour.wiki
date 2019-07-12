@@ -38,6 +38,10 @@ we can estimate volume. Given the volume of the water mass, we can predict
 the surface level. SVM also provides a similar result for surface area
 with a similar relationship to water level. 
 
+The output products for SVM are a text-based summary of overall metadata for the
+body of water being studied and a table of water-level versus volume/area computations
+suitable for use in Excel, R, or other mainstream analysis tools. 
+
 > The Simple Volumetric Model (SVM) was written as a demonstration application
 > for the Tinfour Software library.  At present, it is implemented as a text-only
 > application that does not provide a Graphical User Interface (GUI).
