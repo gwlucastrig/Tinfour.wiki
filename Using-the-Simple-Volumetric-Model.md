@@ -3,7 +3,7 @@
 #  Introduction
 The previous article in this series introduced the Simple Volumetric Model (SVM),
 an application that computes the capacity, volume, and surface area for a lake or reservoir
-accounting for variations in water level (see [Lucas, 2019](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)).
+based on variations in water level (see [Lucas, 2019](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model)).
 That article focused on the general principles and algorithms used in the model.
 This article will offer practical guidance on how to configure and use the application
 for your own data analysis purposes. If you are interested in running the SVM, this
