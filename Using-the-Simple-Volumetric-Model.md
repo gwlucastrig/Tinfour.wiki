@@ -417,6 +417,22 @@ putting them into a form suitable for SVM.
 
 Documentation for this feature is included in the properties template that was described above.
 
+#  Future Work
+Future work on the Simple Volumetric Model will focus on improving the application's
+ability to integrate with a conventional GIS workflow.  SVM  already includes
+the ability to export raster data in Esri's ASCII grid file format. Because this feature
+is still in the testing and refinement phase, it was not included in these notes.
+The grid-export feature is documented in the properties-file
+template (see above). Currently, I am working on the implementation of a contouring-module that
+will allow SVM to create Shapefile output files giving contours for various water levels.
+Additionally, there are several small improvements in the works.
+
+Finally, development of a graphical user interface for SVM will be considered if
+there is enough user interest.
+
+As always, I welcome suggestions for improvements or new features.
+
+
 #  References
 
 Lucas, G. (2019). Using the Delaunay to Create a Reservoir Volume Model. Accessed July, 2019 from https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Create-a-Reservoir-Volume-Model
