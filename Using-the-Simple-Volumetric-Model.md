@@ -56,7 +56,7 @@ suitable for use in Excel, R, or other mainstream analysis tools.
 
 ##  Getting Started
 Once Tinfour is set up, you should be able to launch the Simple Volumetric Model using the 
-"fat jar" file TinfourSvm-2.1-jar-with-dependencies.jar (making appropriate adjustments
+"fat jar" file _TinfourSvm-2.1-jar-with-dependencies.jar_ (making appropriate adjustments
 for the Tinfour release you are using).  This Jar file is bundled with all the dependencies
 and resources required for SVM.  You may launch it from the command window by changing
 the directory to the folder where the Jar file is located and typing the following command:
@@ -304,14 +304,18 @@ unitOfVolume   = acre-ft  | 43560
 ```
 Note the use of the vertical-bar character to separate sub-elements in the specification.
 There are 43560 square feet in an acre. So these settings convert square feet to acres
-and cubic-feet to acre-feet.
+and cubic-feet to acre-feet. The conversion is performed by dividing the original
+units (in this case, feet) by the factor (in this case, 43560).  As an alternate example, 
+consider the case where the unit of distance were in meters.  Without a conversion factor,
+SVM would normally use a unit of area of square meters.  If we wished to display area values
+in hectares, we would specify a conversion factor of 10000.
 
 Incidentally, you may be thinking that the number 43560 is a rather odd choice.
 Why not a round number like 50000?  Well, the origins of the acre may be lost to history,
 but I like to think that a long time ago a clever person realized that the number
 43560 had a lot of integer factors.  43560 = 3 &#215; 3 &#215; 5 &#215; 8 &#215; 11 &#215; 11.
 The fact that it has so many integer factors makes it easy to parcel an acre out into
-smaller pieces whether it be thirds, halves, quarters, tenths, or even elevenths (okay, the last
+smaller pieces, whether it be thirds, halves, quarters, tenths, or even elevenths (okay, the last
 one is a bit unlikely).
 
 ### Step 3.b: Specify Output Files
