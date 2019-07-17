@@ -307,7 +307,8 @@ There are 43560 square feet in an acre. So these settings convert square feet to
 and cubic-feet to acre-feet. The conversion is performed by dividing the original
 units (in this case, feet) by the factor (in this case, 43560).  As an alternate example, 
 consider the case where the unit of distance were in meters.  Without a conversion factor,
-SVM would normally use a unit of area of square meters.  If we wished to display area values
+SVM would normally interpret the "meters" specification to indicate that area computations
+should be displayed in square meters.  If we wished to display area values
 in hectares, we would specify a conversion factor of 10000.
 
 Incidentally, you may be thinking that the number 43560 is a rather odd choice.
