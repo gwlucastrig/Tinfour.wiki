@@ -56,13 +56,13 @@ suitable for use in Excel, R, or other mainstream analysis tools.
 
 ##  Getting Started
 Once Tinfour is set up, you should be able to launch the Simple Volumetric Model using the 
-"fat jar" file _TinfourSvm-2.1-jar-with-dependencies.jar_ (making appropriate adjustments
+"fat jar" file _TinfourSvm-2.1.1-jar-with-dependencies.jar_ (making appropriate adjustments
 for the Tinfour release you are using).  This Jar file is bundled with all the dependencies
 and resources required for SVM.  You may launch it from the command window by changing
 the directory to the folder where the Jar file is located and typing the following command:
 
 ```
-java -jar TinfourSvm-2.1-jar-with-dependencies.jar -help
+java -jar TinfourSvm-2.1.1-jar-with-dependencies.jar -help
 ```
 If your installation is set up correctly, this command will result in the application printing
 a short set of help information to the command window:

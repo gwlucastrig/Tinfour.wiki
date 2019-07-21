@@ -119,7 +119,7 @@ The TinfourViewer demonstration application is the one that was used
 to produce a lot of the pictures of geophysical data on the Tinfour site.
 Depending on which version of Java you install, you may be able to
 launch the viewer from your file system browser (Windows File Explorer, etc.)
-by simply double-clicking on the jar file TinfourDemo-2.1-jar-with-dependencies.jar
+by simply double-clicking on the jar file TinfourDemo-2.1.1-jar-with-dependencies.jar
 (substituting the version number for the later release, as necessary, details below).
 The other demo's need to be launched from a command prompt.
 ## Tinfour Organization ##
@@ -155,17 +155,18 @@ downloads the external resources required by an application.
 Starting with Tinfour Release 2.1 (June, 2019), the release also includes a pre-built "fat jar"
 which bundles all the dependencies into a single jar file.  This approach is convenient
 if you just want to run one of the Tinfour demo applications and do not want to
-take the trouble of dealing with builds, dependencies, and libraries.
+take the trouble of dealing with builds, dependencies, and libraries. Naturally, when
+downloading Tinfour code or binaries, you should take the most recent version.
 
 The Tinfour "fat jar" is available at the Maven Central Repository as a file called
-TinfourDemo-2.1-jar-with-dependencies.jar (you may substitute the latest version as appropriate).
+TinfourDemo-2.1.1-jar-with-dependencies.jar (you may substitute the latest version as appropriate).
 It still requires that you have Java installed on your system before you run it,
 but depending on which version of Java you've installed, you may be able to run the main TinfourViewer
 demonstration by simply double-clicking on the file from your file system explorer.
 Alternately, you can run it from the command-line using the following command (if your system
 is unable to find the java executable, please see the information about PATH variables below):
 
-    java -jar TinfourDemo-2.1-jar-with-dependencies.jar
+    java -jar TinfourDemo-2.1.1-jar-with-dependencies.jar
 
  
 # General Options for Downloading and Running Tinfour
@@ -176,10 +177,10 @@ To download the Tinfour and supporting Jar files, browse to the web site
 and download the latest versions of Tinfour.  Download the following Jar files and store
 them on a single folder:
 
-1.  TinfourAnalysis (TinfourAnalysis-2.1.jar, or later)
-2.  TinfourCore (TinfourCore-2.1.jar, or later)
-3.  TinfourGis  (TinfourGis-2.1.jar, or later)
-4.  TinfourDemo (TinfourDemo-2.1.jar or later).
+1.  TinfourAnalysis (TinfourAnalysis-2.1.1.1.jar, or later)
+2.  TinfourCore (TinfourCore-2.1.1.1.jar, or later)
+3.  TinfourGis  (TinfourGis-2.1.1.1.jar, or later)
+4.  TinfourDemo (TinfourDemo-2.1.1.1.jar or later).
 5.  laszip  (laszip4j-0.5.jar)
 6.  Apache Commons Math3 (commons-math3-3.6.1.jar)
 
@@ -197,17 +198,17 @@ repository, which is usually located in the main user folder or directory under
 the name .m2/repository   Beneath that, you should be able to locate the following
 (again, the version numbers are subject to change).
 
-1.  org\tinfour\TinfourAnalysis\2.1\TinfourAnalysis-2.1.jar
-2.  org\tinfour\TinfourCore\2.1\TinfourCore-2.1.jar
-3.  org\tinfour\TinfourGis\2.1\TinfourGis-2.1.jar
-4.  org\tinfour\TinfourDemo\2.1\TinfourDemo-2.1.jar
+1.  org\tinfour\TinfourAnalysis\2.1.1\TinfourAnalysis-2.1.1.jar
+2.  org\tinfour\TinfourCore\2.1.1\TinfourCore-2.1.1.jar
+3.  org\tinfour\TinfourGis\2.1.1\TinfourGis-2.1.1.jar
+4.  org\tinfour\TinfourDemo\2.1.1\TinfourDemo-2.1.1.jar
 5.  org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar
 6.  com\github\mreutegg\laszip4j\0.5\laszip4j-0.5.jar
 
 Optionally, you can also download the "fat jars"
 
-7.   org\tinfour\TinfourDemo\2.1\TinfourDemo-2.1-jar-with-dependencies.jar
-8.   org\tinfour\TinfourSvm\2.1\TinfourSvm-2.1-jar-with-dependencies.jar
+7.   org\tinfour\TinfourDemo\2.1.1\TinfourDemo-2.1.1-jar-with-dependencies.jar
+8.   org\tinfour\TinfourSvm\2.1.1\TinfourSvm-2.1.1-jar-with-dependencies.jar
 
 # Running the Tinfour Viewer #
 To run the Tinfour Viewer application, you will need to have the Java Runtime Environment (JRE)
@@ -217,7 +218,7 @@ If you do, you should be able to run the Tinfour Viewer application by opening u
 window and typing
 
 ```
-     java -Xmx2000m -jar TinfourDemo-2.1.jar
+     java -Xmx2000m -jar TinfourDemo-2.1.1.jar
 ```
 
 If you do not have the the java executable in your PATH environment variable, you may be able to locate 
@@ -225,7 +226,7 @@ the executable and type in the full path.  For example, under Windows, you may b
 command (with the appropriate adjustment for Java version number)
 
 ```
-     "C:\Program Files\Java\jdk1.8.0_201\bin\java" -Xmx2000m -jar TinfourDemo-2.1.jar
+     "C:\Program Files\Java\jdk1.8.0_201\bin\java" -Xmx2000m -jar TinfourDemo-2.1.1.jar
 ```
 
 The treatment of PATH under Linux is similar (though the exact location of Java will 
@@ -237,7 +238,7 @@ contain the compiled class files needed by the application.  The classpath is of
 using the command-line option -classpath.  The example above used a slightly different approach.
 When the TinfourDemo jar is packaged, the Tinfour build specification (the "pom.xml" file) for that
 module includes instructions telling the Java executable how to run the TinfourViewer.  If you were
-to inspect the content of the TinfourDemo-2.1.jar file, you would find a MANIFEST.MF file which
+to inspect the content of the TinfourDemo-2.1.1.jar file, you would find a MANIFEST.MF file which
 includes text specifying the main class for the Viewer (org.tinfour.demo.viewer.TinfourViewerMain)
 and a classpath setting specifying the names of the five other Jar files that were indicated
 in the discussion above.  The -jar command line option tells the java executable to
@@ -249,7 +250,7 @@ With the classpath option, you specify the entire list of Jars needed to run the
 TinfourViewerMain class.  Under Windows, the command would look something like the following
 
 ```
-    java -Xmx2000m -classpath TinfourDemo-2.1.jar;TinfourGis-2.1.jar;TinfourAnalysis-2.1.jar;TinfourCore-2.1.jar;laszip4j-0.5.jar;commons-math3-3.6.1.jar org.tinfour.demo.viewer.TinfourViewerMain
+    java -Xmx2000m -classpath TinfourDemo-2.1.1.jar;TinfourGis-2.1.1.jar;TinfourAnalysis-2.1.1.jar;TinfourCore-2.1.1.jar;laszip4j-0.5.jar;commons-math3-3.6.1.jar org.tinfour.demo.viewer.TinfourViewerMain
 ```
 
 Basically, the classpath features a list of the Jar files all concatenated together with semicolons. Under
