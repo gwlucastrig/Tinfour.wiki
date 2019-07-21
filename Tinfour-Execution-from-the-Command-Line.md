@@ -177,10 +177,10 @@ To download the Tinfour and supporting Jar files, browse to the web site
 and download the latest versions of Tinfour.  Download the following Jar files and store
 them on a single folder:
 
-1.  TinfourAnalysis (TinfourAnalysis-2.1.1.1.jar, or later)
-2.  TinfourCore (TinfourCore-2.1.1.1.jar, or later)
-3.  TinfourGis  (TinfourGis-2.1.1.1.jar, or later)
-4.  TinfourDemo (TinfourDemo-2.1.1.1.jar or later).
+1.  TinfourAnalysis (TinfourAnalysis-2.1.1.jar, or later)
+2.  TinfourCore (TinfourCore-2.1.1.jar, or later)
+3.  TinfourGis  (TinfourGis-2.1.1.jar, or later)
+4.  TinfourDemo (TinfourDemo-2.1.1.jar or later).
 5.  laszip  (laszip4j-0.5.jar)
 6.  Apache Commons Math3 (commons-math3-3.6.1.jar)
 
