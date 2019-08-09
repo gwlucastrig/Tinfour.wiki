@@ -12,7 +12,10 @@ And, naturally, if you are interested in undertaking any software
 development related to the Tinfour project, your participation
 is welcome.
 
-
+### Adding contouring classes
+The current focus for Release 2.1.2 involves adding contouring classes to the API.  If you would
+like to find out more about our progress so far, please see  [Tinfour Issue 46](https://github.com/gwlucastrig/Tinfour/issues/46).  We are actively seeking help on some aspects
+of this implementation effort.
 
 ### Adding and removing vertices to and from a constrained triangulation ###
 The current implementation does not allow an application to modify the
