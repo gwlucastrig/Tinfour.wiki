@@ -403,7 +403,7 @@ Again, these settings work because the Arbuckle data gives depth as negative num
 Some data sets give depth values as positive numbers.  For example, the Lake Victoria Shapefile
 discussed in [Using-the-Delaunay-to-Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1)
 records depth values as a positive number in meters stored in a data field named "Z".
-Fortunately, the SVM provides a syntax for scaling and adjusting the input values from a file.
+Because of that, the SVM provides a syntax for scaling and adjusting the input values from a file.
 For the Lake Victoria Shapefile, the following settings would apply:
 ```
 samples = LV_Bathymetry_Points_V7.shp | Z  | -1 0
