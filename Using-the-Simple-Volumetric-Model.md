@@ -417,6 +417,34 @@ putting them into a form suitable for SVM.
 
 Documentation for this feature is included in the properties template that was described above.
 
+## Additional Output Products
+As of release 2.1.2, two additional output products are available form the SVM: a capacity graph,
+and a contour graph. Both of these produce image files.  
+
+The following text provides an example of output settings for the Lake of the Arbuckles data.
+Note that both setting provide the ability to add custom text to the output images.
+The capacity graph setting allows you to specify an image title and the contour
+graph setting allows you to specify a title.  
+
+```
+capacityGraphFileName = SvmArbuckle.png
+capacityGraphSize     = 650x400
+capacityGraphTitle    = SVM Analysis for Lake of the Arbuckles
+
+contourGraphFileName  = SvmArbuckleContour.png
+capacityGraphSize     = 650x650
+contourGraphLegendText = Elevation in feet above mean sea level (MSL)
+```
+
+The capacity graph features a single curve relating water level to both
+percent overall capacity and volume.
+
+![SVM Capacity for Lake of the Arbuckles](images/ReservoirVolume/SVMArbuckleCapacity.png)
+
+The contour graph features a color-fill contour plot.
+
+![SVM Capacity for Lake of the Arbuckles](images/ReservoirVolume/SVMArbuckleContour.png)
+
 #  Future Work
 Future work on the Simple Volumetric Model will focus on improving the application's
 ability to integrate with a conventional GIS workflow.  SVM  already includes
