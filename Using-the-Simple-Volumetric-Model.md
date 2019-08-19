@@ -432,7 +432,7 @@ capacityGraphSize     = 650x400
 capacityGraphTitle    = SVM Analysis for Lake of the Arbuckles
 
 contourGraphFileName  = SvmArbuckleContour.png
-capacityGraphSize     = 650x650
+contourGraphSize     = 650x650
 contourGraphLegendText = Elevation in feet above mean sea level (MSL)
 ```
 
