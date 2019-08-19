@@ -439,11 +439,11 @@ contourGraphLegendText = Elevation in feet above mean sea level (MSL)
 The capacity graph features a single curve relating water level to both
 percent overall capacity and volume.
 
-![SVM Capacity for Lake of the Arbuckles](images/ReservoirVolume/SVMArbuckleCapacity.png)
+![SVM Capacity for Lake of the Arbuckles](images/ReservoirVolume/SvmArbuckleCapacity.png)
 
 The contour graph features a color-fill contour plot.
 
-![SVM Capacity for Lake of the Arbuckles](images/ReservoirVolume/SVMArbuckleContour.png)
+![SVM Capacity for Lake of the Arbuckles](images/ReservoirVolume/SvmArbuckleContour.png)
 
 #  Future Work
 Future work on the Simple Volumetric Model will focus on improving the application's
