@@ -222,7 +222,7 @@ I won't repeat it, except to show the structure of the conditional block
 One of the challenges in the design of Tinfour is that it had to be able to
 process a very large number of sample points (10 million samples is not uncommon).
 A Delaunay Triangulation containing N vertices has, on average, 3 times N edges.
-So the memory footprint of the Tinfour had to be as small as possible. 
+So the memory footprint of the Tinfour edge implementation had to be as small as possible. 
 Ideally, when an edge is associated with a constraint, it would carry a 
 reference to that constraint. Unfortunately, adding such reference to the
 class defintion would increase the size of a single edge by 16 bytes
