@@ -224,9 +224,11 @@ process a very large number of sample points (10 million samples is not uncommon
 A Delaunay Triangulation containing N vertices has, on average, 3 times N edges.
 So the memory footprint of the Tinfour edge implementation had to be as small as possible. 
 Ideally, when an edge is associated with a constraint, it would carry a 
-reference to that constraint. Unfortunately, adding such reference to the
-class defintion would increase the size of a single edge by 16 bytes
-for the standard IncrementalTin and 4 bytes for the semi-virtual implementation.
+reference to that constraint. And in cases where an edge served as the border between two
+constrained regions (such as land and water), it would need to carry two references.
+Unfortunately, in the current Tinfour architecture, adding such reference to the
+edge class definition would increase the size of a single edge by 16 bytes
+for the standard IncrementalTin and 8 bytes for the semi-virtual implementation.
 However, when the IQuadEdges were created, there was room to add an integer
 without increasing the in-memory size of the objects. So instead of carrying a reference
 to the constraints, the Tinfour IQuadEdge classes carry their integer index.
