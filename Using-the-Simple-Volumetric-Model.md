@@ -161,7 +161,12 @@ shoreline constraints are added. The figure also provides us our first look at a
 
 When processing data in SVM, it is critical that the input data use consistent horizontal and vertical
 coordinate systems.  Both the Arbuckle Shapefiles use the Oklahoma State Plan Coordinate System (South)
-which gives elevations and position data in feet. 
+which gives elevations and position data in feet.
+
+> **Note:** SVM assumes that the constraint Shapefile defines polygons bounding bodies of water. In the case
+> where the lake or reservoir includes islands, you may include the islands as "holes" in the polygons
+> following the standard Shapefile conventions. If you are using a GIS tool, this action should be one
+> of the standard operations for authoring or editing water features. SVM supports Shapefiles with multiple features.
 
 The text below shows the content of a file named "SvmArbuckle.properties" that provides specifications
 for analyzing the Arbuckle data.  We will see where these settings came from in the discussion below.
