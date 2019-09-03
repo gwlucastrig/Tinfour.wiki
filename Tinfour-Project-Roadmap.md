@@ -53,9 +53,13 @@ feature a substantial amount of redundant code.  This unfortunate state of affai
 ### Other ideas ###
 If you are interested in seeing new capabilities added to Tinfour,
 I have a couple of ideas and would like to hear about yours.
+Some of my favorite features in the Tinfour libraries were the result
+of suggestions made by users.
 
-I'd like to see an extension of Tinfour to build Voronoi Diagrams 
-and perhaps conduct rendering and analysis using that graphical structure
+I'd like to be able to set up a gallery web page that showed images from application
+that used the Tinfour libraries for practical purposes.
+
+I'd like to see Tinfour do more with Voronoi Diagrams, a graphical structure
 which is closely related to the Delaunay Triangulation.
 
 I'd also like to have the Tinfour Viewer application
