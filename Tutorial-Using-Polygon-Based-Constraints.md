@@ -301,12 +301,14 @@ constraint (or another line constraint), provided that the points of intersectio
 Vertex objects and included in both constraints.
 
 The figure below shows an image that is output by the MixedModeConstraintTest.java class.  The dashed lines
-represent linear-constraints.  The filled rectangles are, of course, region constraints supplied by the
-PolygonConstraint class. The styling for the drawing operations is based on application data that was
+represent linear constraints.  The filled rectangles are, of course, region constraints supplied by the
+PolygonConstraint class. The linear constraints are allowed to cross in and out of the polygons
+because both the lines and polygons include matching vertices at the points of intersection.
+The styling for the drawing operations is based on application data that was
 stored as part of the constraints.   MixedModeConstraintTest writes an output file called "test.png" to
 the local disk wherever it is run.  It also performs a series of tests and inspections on the structure
 of the TIN that it produces. These tests exercise a lot of the Tinfour API elements and, as such, provide
-a good example of how that may be used.
+a good example of how they may be used.
 
 ![Mixed Mode Constraint Test](images/TutorialConstraintTechniques/MixedModeConstraints.png)
 
