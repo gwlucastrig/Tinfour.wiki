@@ -308,7 +308,7 @@ the local disk wherever it is run.  It also performs a series of tests and inspe
 of the TIN that it produces. These tests exercise a lot of the Tinfour API elements and, as such, provide
 a good example of how that may be used.
 
-![Mixed Mode Constraint Test](images/TutorialConstraintTechniques/MixdeModeConstraints.png)
+![Mixed Mode Constraint Test](images/TutorialConstraintTechniques/MixedModeConstraints.png)
 
 #  Conclusion
 One of the ideas that this tutorial was intended to convey is the versatility of region-based constraints.
