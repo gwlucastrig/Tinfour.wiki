@@ -14,7 +14,7 @@ techniques for taking advantage of the region-constraints. But before we do, let
 of examples.
 
 The picture below shows two examples of bottom-depth data for Africa's Lake Victoria.  The panel on the left
-is a pure Delaunay Triangulation.  The panel on the right is a Constrained Delaunay Triangulation in which the
+is a pure Delaunay Triangulation.  The panel on the right is a [Constrained Delaunay Triangulation](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation) in which the
 bottom depth sample points were supplemented with a polygon constraint based on the shoreline of the lake.
 The constraint allows the triangulation to include information about the true domain of the lake data.
 This technique was discussed at length in an earlier Wiki article. If you'd like to learn more about it, see
@@ -57,23 +57,23 @@ Here are the first few lines of code from the application:
     tin.addConstraints(constraints, true);
 	
 The image shows an example of a Delaunay Triangulation based on a grid of vertices into which
-some geometric forms (a star, a ring) have been embedded.  The addGraph() method in the example
+some geometric forms (a star, a ring) have been embedded.  The addGrid() method in the example
 code populates a list of vertices with the points for that grid.  The other "add" methods
 add polygon-based constraints (regions) to a list of constraints.  We'll look at these
 methods below. For now, observe that the lists of vertices and constraints are used as
-the vehicle for adding vertices and constraints to the Delaunay Triangulation
+the vehicle for adding vertices and constraints to the Constrained Delaunay Triangulation
 constructed using the IncrementalTin class (the class named includes the acronymn TIN,
 which stands for "Triangulated Irregular Network").  
 
 One thing to note here is that the IncrementalTin class requires that vertices
 be added before constraints. In fact, once constraints are added to the IncrementalTin,
 it can no longer accept additional elements. This behavior is due to limitations
-in the current implementation and will be addressed in the future. For now,
+in the current Tinfour implementation and will be addressed in the future. For now,
 it is how the API has to be used.
 
 ##  A Star is Born
 Let's take a look at the first of the constraint-adding methods, addConstraintStar().
-Recall that for a five-pointed star, the points are spaced at 72 degree intervals (360/5=72).
+For a five-pointed star, the points are spaced at 72 degree intervals (360/5=72).
 The angle at each point is 36 degrees.   The first point occurs at 18 degrees
 from the X-Axis.  With that in mind, here's the code:
 
@@ -108,9 +108,10 @@ from the X-Axis.  With that in mind, here's the code:
 	}
  
 The code defines a number of static variables for angles given in radians
-based on their corresponding measure in degrees.  The vertices are
-given as alternating points and notches. The five-pointed star
-was selected as an example because it demonstrates that a contraint
+based on their corresponding measure in degrees.  These angles are used
+to compute the Cartesian coordinates of the vertices in the five-pointed star polygon.
+The vertices are given as alternating points and notches. The five-pointed star
+was selected as an example because it demonstrates that a constraint
 polygon can be non-convex, just as long as it is not self-intersecting.
 Thus, a five-pointed star is valid polygon. A figure eight is not.
 
@@ -122,10 +123,10 @@ is ready to be added to the list of constraints.
 
 Note also that a Java Color object was added to the constraint as "application data".
 In Tinfour, all constraint implementations support the use of optional application data.
-This data can be anything that the application wishes to use. It could be an instance of
+This data can be anything that the application developer wishes to use. It could be an instance of
 a complex class containing several metadata elements, or it could be something much
 simpler, such as the single color specification used in this example. For the
-ConstraintStarDemo class, the image-rendering operation uses the application data elements
+ConstraintStarDemo class, the image-rendering code uses the application data elements
 to set the color for each triangle embedded in a region constraint.  I'll have more to say
 about rendering later in this article.
  
@@ -135,20 +136,19 @@ also produces 5 circular wedge polygons that fit neatly into each notch of the s
 These constraints are created in the addConstraintWedges() method. Although I won't
 include it here, the code for creating the wedges is very similar to that which creates
 the star.  There's a good reason for that similarity.  Tinfour does not permit
-polygon constraints to overlap, but it does allow them to share common edges
-provided that the vertices that form those edges have identical coordinates.
-It is critical that application code honors this requirement if it is to be
-successful in its creation of adjacent contrained regions. Thus, in the demonstration
+polygon constraints to overlap, but it does allow them to share common edges.
+However, the API requires the vertices that form those edges have identical coordinates.
+It is critical that application code honors this requirement. If it does not, it will not be
+successful in its creation of adjacent constrained regions. Thus, in the demonstration
 application, the arithmetic for creating the Cartesian coordinates for the vertices
 that define common edges is identical.
 
-Refering to the illustration of the star figure above, note that there is a thin
+Referring to the illustration of the star figure above, note that there is a thin
 black line marking the edges of all the constraint polygons. In Tinfour, edges
-in the Delaunay Triangulation carry information about any contraints with which they
+in the Delaunay Triangulation carry information about any constraints with which they
 are associated. They also know whether an edge is the border of a constraint region
-or if it is one of the interior edges. The image-rendering code
-included in the demostration application uses that information about constraints
-to determine color. 
+or if it is one of the interior edges. When drawing edges for the TIN, the 
+demonstration application uses the edge-to-constraint information to determine color. 
 
 ##  The Ring
 You may have noticed that in the addConstraintStar() method, the code for creating
@@ -165,18 +165,18 @@ of the polygon lies to the right.  So the interior of the clockwise polygon does
 belong to a constrained region. In effect, the constraint defines a "hole"
 in that region.
 
-This fact was used to advantage in creating the pale green ring surrounding the
+This fact was used by the rendering logic to create the pale green ring surrounding the
 star.  The outer circle of the ring is given in counter-clockwise order,
 so the triangles immediately inside it are color-filled according to the Java Color
 object supplied by its application data. But the inner circle is given in
 clockwise order. Thus it serves to limit the extent of the filled area.
 
 #  Image Rendering
-The image rendering for the five-pointed star was designed to illustrate how information
-about the polygon-based regions embeded in a Constrained Delaunay Triangulation
-could be extracted using the Tinfour API. As I mentioned above, edges in a Tinfour
-triangulation can carry information about the constraints with which they are
-associated. In the example triangulation, not all the edges carry such information.
+The image rendering logic for the five-pointed star was designed to illustrate how
+the Tinfour API allows an application to extract information
+about the polygon-based regions embedded in a Constrained Delaunay Triangulation.
+As I mentioned above, edges in a Tinfour triangulation can carry information about
+constraints. In the example triangulation, not all the edges carry such information.
 There are 4464 edges that are associated with the polygon constraints (either on
 the borders or in their interiors).  But 3586 edges that have no association.
 When Tinfour builds triangles from these edges, it can extract information about
@@ -189,8 +189,8 @@ is given in the Tinfour Wiki article
 [Tutorial Using TriangleCollector Techniques](https://github.com/gwlucastrig/Tinfour/wiki/Tutorial-Using-TriangleCollector-Techniques).
 The TriangleCollector depends on an application to provide an implementation of a Java "Consumer"
 that accepts objects of Tinfour's SimpleTriangle class.  This arrangement is actually
-much easier to explain with code than describe in writing.  So here's the code for
-the Consumer in the Constraint Star Demo application:
+much easier to explain with code than to describe in writing.  So here's the code for
+the Java Consumer in the Constraint Star Demo application:
 
 	static class TriangleRenderer implements Consumer<SimpleTriangle> {
 	
@@ -237,7 +237,7 @@ appropriate color.  Those triangles that do not have constraint regions
 are not drawn.
 
 In the discussion above, I mentioned that the borders of the constraints
-are drawn in black.  Here's the loop for drawing edges:
+are drawn in black.  Here's the loop for drawing the black edges:
 
     g2d.setColor(Color.black);
     for (IQuadEdge e : tin.edges()) {
@@ -248,14 +248,20 @@ are drawn in black.  Here's the loop for drawing edges:
     }
 
 ##  Obtaining Constraint References from Edges
-Although the demonstration code presented in this tutorial does not get constraint
-directly from Tinfour edge objects, it is possible to do so.  To understand the
-rationale for the API that supports edge-to-constraint references, it is useful
-to remember that Tinfour was designed to support TIN structures containing
-a very large number of vertices with a correspondingly large number of edges.
+The demonstration code presented in this tutorial does not get constraints
+directly from Tinfour edge objects. Tinfour's IIncrementalTin classes preserve
+edge-to-constraint relationships and provide and API for obtaining them.
+Note that the edge classes themselves do not implement methods
+for getting the constraint references. The references are obtained
+using the IIncrementalTin instance. The rationale for this design
+choice is based on the need for a memory-efficient representation of edges.
+Tinfour was designed to support applications that build TIN structures with millions
+of vertices.  And such large TINs contain a correspondingly large number of edges.
 Because of that, the design of the edge classes themselves are very lean.
-Thus the internal logic for extracting constraint references is somewhat indirect
-and requires the participation of the IncrementalTin instance itself.
+They do not have room for references to constraint objects.  Instead, the edge-to-constraint
+mappings are stored in the containing IIncrementalTin class.
+Thus the internal logic for extracting constraint references is somewhat indirect.
+It requires the participation of the IncrementalTin instance itself.
 Here are some example code snippets showing how it is done:
 
 	// To get the constrained region to the left of an edge
