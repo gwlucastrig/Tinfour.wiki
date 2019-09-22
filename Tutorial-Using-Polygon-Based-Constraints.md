@@ -72,7 +72,10 @@ in the current implementation and will be addressed in the future. For now,
 it is how the API has to be used.
 
 ##  A Star is Born
-Let's take a look at the first of the constraint-adding methods, addConstraintStar().  Here's the code:
+Let's take a look at the first of the constraint-adding methods, addConstraintStar().
+Recall that for a five-pointed star, the points are spaced at 72 degree intervals (360/5=72).
+The angle at each point is 36 degrees.   The first point occurs at 18 degrees
+from the X-Axis.  With that in mind, here's the code:
 
 	// Define angles and dimensions for building the constraints.
 	// The notches in the star have a radius of 1 unit.  The points have
@@ -82,8 +85,8 @@ Let's take a look at the first of the constraint-adding methods, addConstraintSt
 	final static double A36 = Math.toRadians(36);
 	final static double A72 = Math.toRadians(72);
 
-	final static double rNotch = 1.0;
-	final static double rPoint = rNotch * (cos(A36) + sin(A36) * tan(A72));
+	final static double rNotch = 1.0;  // the inner radius
+	final static double rPoint = rNotch * (cos(A36) + sin(A36) * tan(A72));  // the point radius
  
 	private void addConstraintStar(List<IConstraint> constraints) {
 		// the polygon is given in counter-clockwise order.
