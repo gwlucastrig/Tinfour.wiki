@@ -290,3 +290,28 @@ Here are some example code snippets showing how it is done:
 	}
 
 
+#  Mixed-Mode Constraints
+We'll leave off with one last example.  In addition to region-based constraints, Tinfour also supports
+line-based constraints. Line-based constraint consist of a series of vertices that connect in an open
+line rather than a closed polygon. For terrestrial applications, they are often used to represent features
+such as roads, cliffs, or small rivers that are not well suited to representation by polygons.
+It is possible to mix both kinds of constraints together in a TIN.  Where appropriate, line constraints
+can be contained inside polygon constraints.  In fact, a line constraint is allowed to intersect a polygon
+constraint (or another line constraint), provided that the points of intersection are given as valid
+Vertex objects and included in both constraints.
+
+The figure below shows an image that is output by the MixedModeConstraintTest.java class.  The dashed lines
+represent linear-constraints.  The filled rectangles are, of course, region constraints supplied by the
+PolygonConstraint class. The styling for the drawing operations is based on application data that was
+stored as part of the constraints.   MixedModeConstraintTest writes an output file called "test.png" to
+the local disk wherever it is run.  It also performs a series of tests and inspections on the structure
+of the TIN that it produces. These tests exercise a lot of the Tinfour API elements and, as such, provide
+a good example of how that may be used.
+
+![Mixed Mode Constraint Test](images/TutorialConstraintTechniques/MixdeModeConstraints.png)
+
+#  Conclusion
+One of the ideas that this tutorial was intended to convey is the versatility of region-based constraints.
+They can be used to support a wide variety of applications including both geographic and physical modeling
+as well as more abstract ideas. I hope that this tutorial, and the example code included in the
+Tinfour software distribution, will provide you with a good start for mastering these API elements. 
