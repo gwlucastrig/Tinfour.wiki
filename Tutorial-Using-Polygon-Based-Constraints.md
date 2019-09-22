@@ -1,5 +1,13 @@
 **Under Construction -- Additions and Corrections Coming Soon**
 
+> **Note:** This article makes frequent references to the *Delaunay Triangulation*
+> and the *Constrained Delaunay Triangulation*. Readers who would like to get more
+> background on these topics, may do so by searching the web or by looking at
+> the two introductory articles at the wiki pages: 
+> [About Delaunay Triangulations](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations)
+> and [What is the Constrained Delaunay Triangulation and why would you care?](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation)
+
+
 #  Introduction
 Sometimes when building a Delaunay Triangulation for a surface, it is useful to partition
 the data into distinct regions. For example, a terrestrial elevation surface could be divided
@@ -226,6 +234,8 @@ the Java Consumer in the Constraint Star Demo application:
  In the main body of the image-rendering logic, the triangle renderer is 
  constructed and passed to the TriangleCollector as shown below:
  
+	Graphics2D g2d;       // drawing surface, populated by the application.
+	AffineTransform af;   // maps Cartesian coordinates to pixels.
 	TriangleRenderer triangleRenderer = new TriangleRenderer(g2d, af);
 	TriangleCollector.visitSimpleTriangles(tin, triangleRenderer);
 	
