@@ -23,7 +23,7 @@ This technique was discussed at length in an earlier Wiki article. If you'd like
 ![Constrained Delaunay treatment of bathymetry](images/TutorialConstraintTechniques/LakeVictoriaMeshPair.jpg)
 
 Here's another example of geographic data. In this case, the triangulation is entirely derived from
-region constraints derived from the Natural Earth Data geopolitical map data.
+region constraints derived from the [Natural Earth Data](https://www.naturalearthdata.com/) geopolitical map data.
 
 ![Constrained Delaunay treatment of Natural Earth Data](images/TutorialConstraintTechniques/ConstrainedShapefileMedFrame.jpg)
  
