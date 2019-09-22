@@ -80,13 +80,12 @@ from the X-Axis.  With that in mind, here's the code:
 	// Define angles and dimensions for building the constraints.
 	// The notches in the star have a radius of 1 unit.  The points have
 	// a computed radius of approximately 2.62 units.
-	final static double A6 = Math.toRadians(6);
 	final static double A18 = Math.toRadians(18);
 	final static double A36 = Math.toRadians(36);
 	final static double A72 = Math.toRadians(72);
 
 	final static double rNotch = 1.0;  // the inner radius
-	final static double rPoint = rNotch * (cos(A36) + sin(A36) * tan(A72));  // the point radius
+	final static double rPoint = rNotch * (cos(A36) + sin(A36) * tan(A72));  // point radius
  
 	private void addConstraintStar(List<IConstraint> constraints) {
 		// the polygon is given in counter-clockwise order.
