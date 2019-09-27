@@ -80,7 +80,7 @@ With those characteristics in mind, we will see that circumcircles play a key ro
 the definition of the Delaunay criterion. Specifically, a triangulation is 
 "Delaunay optimal" if and only if the following conditions are met:
 
-  1.  All triangules formed by the mesh are non-degenerate. That is, no set of three collinear
+  1.  All triangles formed by the mesh are non-degenerate. That is, no set of three collinear
       points is linked together into a single triangle. Such a triangle would have
       a zero area and a resulting circumcirle of infinite radius.
   2.  All triangles in the mesh produce a circumcircle which does not contain
