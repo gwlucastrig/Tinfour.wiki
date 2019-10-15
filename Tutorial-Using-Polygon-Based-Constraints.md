@@ -1,4 +1,3 @@
-**Under Construction -- Additions and Corrections Coming Soon**
 
 > **Note:** This article makes frequent references to the *Delaunay Triangulation*
 > and the *Constrained Delaunay Triangulation*. Readers who would like to get more
