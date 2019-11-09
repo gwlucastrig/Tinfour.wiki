@@ -1,4 +1,3 @@
-**Under Construction -- Additions and Corrections Coming Soon**
 
 > **Note:** This article makes frequent references to the *Delaunay Triangulation*
 > and the *Constrained Delaunay Triangulation*. Readers who would like to get more
@@ -160,7 +159,7 @@ demonstration application uses the edge-to-constraint information to determine c
 
 ##  The Ring
 You may have noticed that in the addConstraintStar() method, the code for creating
-the five-pointed star produced vertices in a counter-clockwise order. This ordering
+the five-pointed star produced vertices in a counterclockwise order. This ordering
 reflects a very important point about region constraints. Tinfour assumes that the
 region defined by a polygon-based constraint lies immediately the the _left_ of
 the edges on its border.  So, when we visualize the construction of a polygon
@@ -174,7 +173,7 @@ belong to a constrained region. In effect, the constraint defines a "hole"
 in that region.
 
 This fact was used by the rendering logic to create the pale green ring surrounding the
-star.  The outer circle of the ring is given in counter-clockwise order,
+star.  The outer circle of the ring is given in counterclockwise order,
 so the triangles immediately inside it are color-filled according to the Java Color
 object supplied by its application data. But the inner circle is given in
 clockwise order. Thus it serves to limit the extent of the filled area.
@@ -215,7 +214,7 @@ the Java Consumer in the Constraint Star Demo application:
 			IConstraint constraint = t.getContainingRegion();
 			if (constraint != null && constraint.definesConstrainedRegion()) {
 				Object obj = constraint.getApplicationData();
-				// The application data should always be a color object.
+				// The application data will always be a color object.
 				// But this code checks the type anyway.
 				if (obj instanceof Color) {
 					g2d.setColor((Color) obj);
