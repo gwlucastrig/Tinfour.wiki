@@ -95,7 +95,7 @@ from the X-Axis.  With that in mind, here's the code:
 	final static double rPoint = rNotch * (cos(A36) + sin(A36) * tan(A72));  // point radius
  
 	private void addConstraintStar(List<IConstraint> constraints) {
-		// the polygon is given in counter-clockwise order.
+		// the polygon is given in counterclockwise order.
 		PolygonConstraint p = new PolygonConstraint();
 		p.setApplicationData(new Color(128, 255, 128));  // pale green
 		for (int i = 0; i < 5; i++) {
@@ -163,7 +163,7 @@ the five-pointed star produced vertices in a counterclockwise order. This orderi
 reflects a very important point about region constraints. Tinfour assumes that the
 region defined by a polygon-based constraint lies immediately the the _left_ of
 the edges on its border.  So, when we visualize the construction of a polygon
-taken in counter-clockwise order, it becomes apparent that the area to the left
+taken in counterclockwise order, it becomes apparent that the area to the left
 of each edge lies in the interior of the polygon.
 
 So what happens when a polygon is constructed in _clockwise_ order? The
