@@ -1,4 +1,3 @@
-**Under Construction:  Corrections and Additions Coming Soon**
 
 #  Introduction
 The previous article in this series introduced the Simple Volumetric Model (SVM),
