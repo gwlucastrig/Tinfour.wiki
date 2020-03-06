@@ -38,7 +38,7 @@ Before we go on, there are a couple of details about the
 source data that need clarification. First, the complete sample set that was
 used to create the figure does extend beyond the bounds of the visible image. Natural
 neighbors is strictly an interpolation technique, and only yields results for
-points that are properly "bracketed" by other sample points. It does not
+points that are properly surrounded by other sample points. It does not
 support extrapolation. If we were to zoom out on the map shown above,
 eventually we would encounter a convex outer boundary of the data set.
 
