@@ -291,7 +291,7 @@ Here are some example code snippets showing how it is done:
 
 #  Mixed-Mode Constraints
 We'll leave off with one last example.  In addition to region-based constraints, Tinfour also supports
-line-based constraints. Line-based constraint consist of a series of vertices that connect in an open
+line-based constraints. Line-based constraints consist of a series of vertices that connect in an open
 line rather than a closed polygon. For terrestrial applications, they are often used to represent features
 such as roads, cliffs, or small rivers that are not well suited to representation by polygons.
 It is possible to mix both kinds of constraints together in a TIN.  Where appropriate, line constraints
