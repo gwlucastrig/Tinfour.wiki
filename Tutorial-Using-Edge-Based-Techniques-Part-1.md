@@ -222,7 +222,7 @@ Let's see how that method could be written.
 
 First, we'll start with a fragment that produces a wrong result:
 
-	ArrayList<Vertex> vertexList = new ArrayList<>();
+    ArrayList<Vertex> vertexList = new ArrayList<>();
     for(IQuadEdge edge: tin.edges()){
       vertexList.add(edge.getA());
       vertexList.add(edge.getB());
@@ -314,7 +314,7 @@ them into a single synthetic vertex represented using a Tinfour class known as
 the VertexMergerGroup. The VertexMergerGroup is a container class that stores the
 input vertices that triggered its creation.  The coincident
 vertices from the input set would not be stored directly in the TIN, but would
-be encapsulated in the VertexMergerGroup which _would_ referenced by the appropriate
+be encapsulated in the VertexMergerGroup which _would_ be referenced by the appropriate
 edge objects. So if your data included redundant or conflicting input vertices, 
 you would find that the output vertex list from the loop above includes some
 merged group implementations but not your original vertices (at least not directly).
