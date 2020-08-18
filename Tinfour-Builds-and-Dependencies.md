@@ -83,7 +83,8 @@ Their compiled Jar files may be obtained via the Maven Central Repository.
 </table>
 
 As indicated above, the Tinfour package has two external dependencies. The first dependency is the 
-[laszip4j](https://github.com/mreutegg/laszip4j) package. Laszip4j allows the test and demonstration applications
+[laszip4j](https://github.com/mreutegg/laszip4j) package. Laszip4j (LAS Zip for Java)
+allows the test and demonstration applications
 to read Lidar products in the highly specialized LAZ data compression
 format ("LAS" is the standard format for terrestrial Lidar data, the "Zip" is a
 call out to traditional compression methods).  This dependency is not part of the core functions, but
