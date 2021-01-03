@@ -403,12 +403,12 @@ Computer Journal 24(2),* p. 162-166.
 Möbius, A. F. (1827). *Der barycentrische Calcul*.
 Johann Ambrosius Barth, Leipzig.
 
-Sibson, R. (1980). A vector identity for the Dirichlet tessellation.&nbsp;*Mathematical
-Proceedings of the Cambridge Philosophical Society*,&nbsp;87(1), 151-155.
+Sibson, R. (1980). A vector identity for the Dirichlet tessellation. _Mathematical
+Proceedings of the Cambridge Philosophical Society_, 87(1), 151-155.
 doi:10.1017/S0305004100056589.
 
 Sibson, R. (1981), A Brief Description of Natural Neighbor
-Interpolation. In *Interpolating multivariate data*, John Wiley &amp;
+Interpolation. In _Interpolating multivariate data_, John Wiley &amp;
 Sons, New York, 1981, pp. 21-36.
 
 Watson, David F. (1981). Computing the n-dimensional
