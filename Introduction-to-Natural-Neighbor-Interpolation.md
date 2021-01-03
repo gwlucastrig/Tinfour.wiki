@@ -209,7 +209,7 @@ performing an interpolation for the query point used in this example. The
 fractional weights for each sample are taken in clockwise order starting at the
 14-degree temperature value. As you can see, the weights in the lambda column
 correspond to the areas in the contributed fragments from each sample. If you
-add up the lambda weighting factors, you will find they total up 1. The sum of
+add up the lambda weighting factors, you will find they total up to 1. The sum of
 the products gives us the interpolated temperature of 12.720 degrees, which is
 the natural-neighbor interpolant at the query points shown in the figure.
 
