@@ -1,5 +1,3 @@
-**Under Construction -- Updates and Corrections Coming Soon**
-
 # Introduction
 
 The Tinfour software package includes a number of built-in utilities for processing 
