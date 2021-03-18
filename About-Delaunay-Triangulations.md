@@ -70,7 +70,7 @@ From the figure, a few characteristics of the circumcircle are immediately appar
   1. As its name implies, the circumcircle entirely encloses its associated triangle
   2. Skinny triangles produce larger circumcircles than robust triangles
      of a similar size.
-  3. In skinny triangles the portion of the area of the circle not 
+  3. In skinny triangles, the portion of the area of the circle not 
      covered by the triangle is proportionally larger than it is for robust triangles.
   4. The center of a circumcircle does not necessarily lie in the interior
      of the associated triangle. So the region encompassed by a large circumcircle
