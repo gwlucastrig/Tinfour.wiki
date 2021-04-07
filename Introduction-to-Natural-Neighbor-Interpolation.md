@@ -1,3 +1,7 @@
+> **Note:** This content is moving to a new location.
+> Please visit the updated version at [Introduction to Natural Neighbor Interpolation](gwlucastrig.github.io/TinfourDocs/NaturalNeighborIntro/index.html)
+> Also, if you maintain links to this page, we request that you update them with the new URL.
+
 #  Introduction
 Natural-neighbor interpolation is a fast, robust, and reliable
 technique for reconstructing a surface from irregularly distributed sample
