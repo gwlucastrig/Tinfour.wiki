@@ -12,7 +12,8 @@ Referring to the figure to the right, note that a contouring operation can produ
 polygons constructed from those lines.  The Tinfour implementation refers to these polygons as contour regions.
 Both contours and regions are produced by the constructor for the ContourBuilderForTin class. Region production is optional.
 
-<p>The steps for creating a set of contour objects are as follows:</p>
+&nbsp;<br>
+The steps for creating a set of contour objects are as follows:
 
 1. Identify a set of sample points giving measurements of a surface taken at arbitrary positions. Such collections of sample points are often referred to as "unstructured data" or "scattered data sets".
 2. Create a Tinfour incremental TIN (Delaunay triangulation) instance. Populate the TIN using the sample points from step 1 as vertices.
