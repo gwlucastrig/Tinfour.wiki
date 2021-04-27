@@ -87,3 +87,9 @@ The following code example shows how the steps described above could be embodied
     // For this example, we output the image to an example file.
     File outputFile = new File("ExampleOutput.png");
     ImageIO.write(bImage, "PNG", outputFile);
+
+## Styling and Color ##
+Text to follow
+
+## Filtering and Data Simplification ##
+Text to follow
