@@ -10,6 +10,9 @@ and elements used in Tinfour can be found at [The Tinfour Documentation Page](ht
 
 Curious about the Tinfour project status and where we're headed? See our [Project Status and Roadmap](./Tinfour-Project-Roadmap)
  
-Want to learn more about the graphical structure that is the heart of the Tinfour project?  Read our wiki page [About the Delaunay Triangulation](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations). You might also be wondering about the Constrained Delaunay Triangulation (CDT). To see what that's all about, read our article [What is the Constrained Delaunay Triangulation and why would you care?](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation).
+Want to learn more about the graphical structure that is the heart of the Tinfour project?  Read our wiki page
+[An Introduction to the Delaunay Triangulation](https://gwlucastrig.github.io/TinfourDocs/DelaunayIntro/index.html).
+You might also be wondering about the Constrained Delaunay Triangulation (CDT). You can find out what it's about by reading our article
+[What is the Constrained Delaunay Triangulation and why would you care?](https://gwlucastrig.github.io/TinfourDocs/DelaunayIntroCDT/index.html).
 
 
