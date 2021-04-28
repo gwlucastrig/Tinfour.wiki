@@ -152,7 +152,8 @@ have a right index of -1.  Boundary contours are oriented so that the undefined 
 data set lies to their right.  
 
 The figure below illustrates the results of a simple contour and region data set derived from a triangulation
-consisting of three vertices.
+consisting of three vertices. Contour z values were specified using an array of length 2 giving the values
+10 and 20.
 
 <img width="650" height="650" src="images/TinfourContouring/ContourIndexing.png">
 
