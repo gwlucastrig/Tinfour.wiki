@@ -8,8 +8,8 @@ and possible loss of accuracy that result from algorithms that involve interpola
 into a grid before contouring.
 
 <img align="right" width="500" height="638" src="images/TinfourContouring/SvmArbuckleContour.png">
-Referring to the figure to the right, note that a contouring operation can produce both contour lines and
-polygons constructed from those lines.  The Tinfour implementation refers to these polygons as contour regions.
+The figure to the right shows that a contouring operation can produce both contour lines and
+polygons constructed from those lines.  The Tinfour implementation refers to these polygons as "contour regions".
 Both contours and regions are produced by the constructor for the ContourBuilderForTin class.
 
 &nbsp;<br>
