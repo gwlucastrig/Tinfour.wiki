@@ -89,7 +89,7 @@ The following code example shows how the steps described above could be embodied
     ImageIO.write(bImage, "PNG", outputFile);
 
 ## Assumptions about Input Data ##
-The current implementation of the Tifour contour builder is based on the assumption that the input vertices
+The current implementation of the Tinfour contour builder is based on the assumption that the input vertices
 describe a surface that is a continuous, finite, and real-valued. At this time, infinite and null (Java's Float.NaN)
 data values are not supported. Also, there is currently no support for discrete (non-continuous) data types.
 Implementation of these features will be considered for future implementation is there is sufficient interest
@@ -127,9 +127,34 @@ given in the standard Shapefile format. A Shapefile implementation is being cons
 ## Styling and Color ##
 The example images shown above use color to illustrate trends in the contoured surface. When the builder
 creates contours and contour regions, it assigns them integer index values based on its input array
-of contour values (z values).
+of contour values (z values). For the images above, these index values were tied to entries in a color
+palette. The result was that regions of deep water were assigned dark blue entries from the palette,
+regions with shallow water were assigned yellow colors, and those in between were assigned colors using
+a gradual scale.
 
-Text to follow
+The contour and region index values supplied by the contour builder allow application code to identify
+the associated values for the contouring objects and apply styling elements such as color, line weight,
+textures, etc.
+
+To see how the contour builder assigns index values to regions and contours, consider the case where
+a surface is divided by a single contour with a z value of 10  given in some unit of measure
+(feet, meters, degrees K, Pascals, Watts, chemical concentrations, etc.). Tinfour orients contours so
+that the higher valued region is always given to the left of the contour and the lower valued region
+is always to its right. So for a contour with a z value of 10, contour index of zero, the region to
+its right (minimum values in the input set) would receive a region index of zero. The region to its left
+(maximum values in the input set) would receive a region index of 1.  This scheme extends to cases where
+multiple input contour values are specified by the application (i.e. 10, 20, etc.). 
+
+Contours actually have two index values, a left index and a right index.  In most cases, the right index
+corresponds to the index of the contour array that was specified by the application. But there is
+one important exception. Boundary contours, those that lie along the outside of a contour data set,
+have a right index of -1.  Boundary contours are oriented so that the undefined area outside the
+data set lies to their right.  
+
+The figure below illustrates the results of a simple contour and region data set derived from a triangulation
+consisting of three vertices.
+
+<img width="650" height="650" src="images/TinfourContouring/ContourIntervals.png">
 
 ## Filtering and Data Simplification ##
 Text to follow
