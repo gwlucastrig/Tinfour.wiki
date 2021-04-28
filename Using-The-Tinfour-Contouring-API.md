@@ -31,7 +31,7 @@ The following code example shows how the steps described above could be embodied
     // Find the limits of the data and use it to pick contour values.
     // There are many different ways to make this selection.
     // This example assumes a fixed contour spacing of 10 units
-    // and uses a convience method from the ContourUtilities class
+    // and uses a convenience method from the ContourUtilities class
     // to pick evenly spaced intervals.
     double zMin = getMinValue(vertices);
     double zMax = getMaxValue(vertices);
@@ -91,7 +91,8 @@ The following code example shows how the steps described above could be embodied
 
 ## Assumptions about Input Data ##
 The current implementation of the Tinfour contour builder is based on the assumption that the input vertices
-describe a surface that is a continuous, finite, and real-valued. At this time, infinite and null (Java's Float.NaN)
+describe a real-valued surface that can be treated as continuous and finite across its entire domain.
+At this time, infinite and null (Java's Float.NaN)
 data values are not supported. Also, there is currently no support for discrete (non-continuous) data types.
 Implementation of these features will be considered for future implementation is there is sufficient interest
 from the user community.
