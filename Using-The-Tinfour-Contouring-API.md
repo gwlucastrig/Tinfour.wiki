@@ -88,6 +88,13 @@ The following code example shows how the steps described above could be embodied
     File outputFile = new File("ExampleOutput.png");
     ImageIO.write(bImage, "PNG", outputFile);
 
+## Assumptions about Input Data ##
+The current implementation of the Tifour contour builder is based on the assumption that the input vertices
+describe a surface that is a continuous, finite, and real-valued. At this time, infinite and null (Java's Float.NaN)
+data values are not supported. Also, there is currently no support for discrete (non-continuous) data types.
+Implementation of these features will be considered for future implementation is there is sufficient interest
+from the user community.
+
 ## Nested Regions and Enclosures ##
 Contours that represent features such as mountains or lake bottoms often form sets of concentric polygons.
 An example of such "nested" polygons is shown in the image of Lake Victoria shown below.  The image was produced 
@@ -118,6 +125,10 @@ given in the standard Shapefile format. A Shapefile implementation is being cons
 
 
 ## Styling and Color ##
+The example images shown above use color to illustrate trends in the contoured surface. When the builder
+creates contours and contour regions, it assigns them integer index values based on its input array
+of contour values (z values).
+
 Text to follow
 
 ## Filtering and Data Simplification ##
