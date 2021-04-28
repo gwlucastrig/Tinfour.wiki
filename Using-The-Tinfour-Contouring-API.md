@@ -99,7 +99,7 @@ The Tinfour contouring API treats nested polygons as contour regions. When rende
 contour regions as color-filled polygons, applications need some means to ensure that the larger enclosing
 polygons do not "overpaint" the smaller interior polygons. If larger polygons were rendered on top of their
 nested interior polygons, the smaller polygons would be obscured. Tinfour implements two mechanisms to
-avoid overpainting. First, contour regions are sorted and draw in order of largest area to smallest.
+avoid overpainting. First, contour regions are sorted and drawn in order of largest area to smallest.
 So, lacking any other mechanisms for preventing overpainting, the smaller polygons would be draw
 after the larger ones and would always remain visible. But the Tinfour API also includes logic for
 detecting nesting structures. Each contour region instance includes a list of any smaller contour regions that
