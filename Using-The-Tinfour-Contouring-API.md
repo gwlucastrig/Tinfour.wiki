@@ -157,6 +157,10 @@ consisting of three vertices. Contour z values were specified using an array of 
 
 <img width="650" height="650" src="images/TinfourContouring/ContourIndexing.png">
 
+At this time, regions with a region index of -1 are not constructed.  In the future, if support for no-data and infinite value
+areas is implemented, such undefined areas will be assigned region indices of -1. Application developers should
+plan accordingly.
+
 ## Filtering and Data Simplification ##
 Text to follow
 
