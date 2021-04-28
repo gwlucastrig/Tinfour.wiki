@@ -106,6 +106,7 @@ detecting nesting structures. Each contour region instance includes a list of an
 are contained within them. The ContourRegion class provides a method called getChildRegions() that
 returns a list of those ContourRegions immediately inside the region.
 
+&nbsp;<br>
 For rendering purposes, the ContourRegion's getPath2D() method automatically constructs Path2D objects
 that include "holes" where any enclosed regions would be positions. Thus, Java "fill" operations
 would not overpaint the interior features. This feature is useful when filling areas with either
