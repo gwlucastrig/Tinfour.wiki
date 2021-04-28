@@ -88,8 +88,40 @@ The following code example shows how the steps described above could be embodied
     File outputFile = new File("ExampleOutput.png");
     ImageIO.write(bImage, "PNG", outputFile);
 
+## Nested Regions and Enclosures ##
+Contours that represent features such as mountains or lake bottoms often form sets of concentric polygons.
+An example of such "nested" polygons is shown in the image of Lake Victoria shown below.  The image was produced 
+from a collection of approximately 4 million depth soundings collected from various sources by a team from
+Salisbury University (Hamilton, 2016).
+
+<img align="left" width="500" height="550" src="images/TinfourContouring/LakeVictoriaContour.png">
+The Tinfour contouring API treats nested polygons as contour regions. When rendering images that draw
+contour regions as color-filled polygons, applications need some means to ensure that the larger enclosing
+polygons do not "overpaint" the smaller interior polygons. If larger polygons were rendered on top of their
+nested interior polygons, the smaller polygons would be obscured. Tinfour implements two mechanisms to
+avoid overpainting. First, contour regions are sorted and draw in order of largest area to smallest.
+So, lacking any other mechanisms for preventing overpainting, the smaller polygons would be draw
+after the larger ones and would always remain visible. But the Tinfour API also includes logic for
+detecting nesting structures. Each contour region instance includes a list of any smaller contour regions that
+are contained within them. The ContourRegion class provides a method called getChildRegions() that
+returns a list of those ContourRegions immediately inside the region.
+
+&nbsp;<br>
+For rendering purposes, the ContourRegion's getPath2D() method automatically constructs Path2D objects
+that include "holes" where any enclosed regions would be positions. Thus, Java "fill" operations
+would not overpaint the interior features. This feature is useful when filling areas with either
+a texture or with a semi-transparent color specification.  The getPath2D() method uses Java's WIND_EVEN_ODD
+rule for performing rendering operations.
+
+The nesting logic would also support the creation of Geographic Information System (GIS) products
+given in the standard Shapefile format. A Shapefile implementation is being considered for future work.
+
+
 ## Styling and Color ##
 Text to follow
 
 ## Filtering and Data Simplification ##
 Text to follow
+
+## References ##
+Citations to follow
