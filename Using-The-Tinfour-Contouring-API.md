@@ -154,7 +154,7 @@ data set lies to their right.
 The figure below illustrates the results of a simple contour and region data set derived from a triangulation
 consisting of three vertices.
 
-<img width="650" height="650" src="images/TinfourContouring/ContourIntervals.png">
+<img width="650" height="650" src="images/TinfourContouring/ContourIndexing.png">
 
 ## Filtering and Data Simplification ##
 Text to follow
