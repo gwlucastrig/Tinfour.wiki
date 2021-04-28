@@ -65,8 +65,9 @@ The following code example shows how the steps described above could be embodied
     // Internally, it will create graphics resources for our use.
     // Again, we note that the rendering surface aid is used here as a convenience,
     // but application code is free to use whatever approach best meets its requirements.  
-    RenderingSurfaceAid rsAid = new RenderingSurfaceAid(
-      imageWidth, imageHeight, imagePadding, x0, y0, x1, y1);
+    RenderingSurfaceAid rsAid =
+         new RenderingSurfaceAid(
+             imageWidth, imageHeight, imagePadding, x0, y0, x1, y1);
     rsAid.fillBackground(Color.white);
     BufferedImage bImage = rsAid.getBufferedImage();
     Graphics2D g2d = rsAid.getGraphics2D();
