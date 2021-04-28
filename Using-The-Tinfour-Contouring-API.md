@@ -161,8 +161,29 @@ At this time, regions with a region index of -1 are not constructed.  In the fut
 areas is implemented, such undefined areas will be assigned region indices of -1. Application developers should
 plan accordingly.
 
-## Filtering and Data Simplification ##
-Text to follow
+## Filtering and Contour Smoothing ##
+Real-world data is often noisey. When developing contours from noisey sources,
+we can sometimes improve the aesthetics of a presentation by applying a smoothing filter
+to the data. Conventional smoothing filters (also known as low-pass filters)
+require data to be organized in regular grid structures. But, in keeping with the
+goal of contouring directly from a Delaunay triangulation, Tinfour implements a
+smoothing filter that operates over an instance of its incremental TIN classes.
+
+As shown in the code snippet below, the smoothing filter takes two arguments. The first argument,
+is just the input TIN object. The second is an integer value indicating the degree of smoothing.
+Once established, the filter is passed into the constructure for the contour builder.
+
+    SmoothingFilter filter = new SmoothingFilter(tin, 5);
+    ContourBuilderForTin builder = new ContourBuilderForTin(tin, filter, zContour, true);
+
+The effects of different degrees of filtering are shown in the image below. The source data
+for this image is taken from a Lidar elevation survey of Bear Mountain in Salisbury, CT (USA).
+The surface for the survey area is rough, rocky, and uneven. This characteristic results in
+a many small-scale artifacts in the source data. Reducing those artifacts results in simpler contours.
+
+
+<img width="820" height="914" src="images/TinfourContouring/ContourSmoothing.png">
+
 
 ## References ##
 Citations to follow
