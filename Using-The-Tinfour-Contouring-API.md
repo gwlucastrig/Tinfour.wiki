@@ -194,7 +194,7 @@ smoothing logic described above. The shorelines represent a completely different
 data collection than the depth soundings that were used to produce the contours.
 
 In fact, the shoreline features are not based on contouring at all. They are taken from hand-digitized
-shorelines obtained from aerial photographs and terrestrial survey data. The application that produced the lake images
+polygons obtained from aerial photographs and terrestrial survey data. The application that produced the lake images
 used the shoreline polygons to draw color-filled areas showing the overall extent of the lakes.
 It then overpainted those polygons with the contour regions produced by the Tinfour API.
 The regions did not actually start at the shoreline (zero depth), but rather a few meters down.
