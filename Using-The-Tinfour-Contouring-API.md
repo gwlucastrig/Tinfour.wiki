@@ -185,7 +185,7 @@ the appearance of many small-scale artifacts in the source data. Reducing those 
 
 <img width="820" height="914" src="images/TinfourContouring/ContourSmoothing.png">
 
-## An Admission of Artistic Fakery ##
+## A Confession of Artistic Fakery ##
 I invite you now to consider a bit of artistic sleight-of-hand. Taking a second look at the
 depictions of the water-depth contours for Lake Victoria and for the Lake of the Arbuckles,
 you will notice that the complexity of the shoreline features is much more pronounced
@@ -201,7 +201,7 @@ The regions did not actually start at the shoreline (zero depth), but rather a f
 So, the images presented are not, strictly speaking, contour images at all. Rather, they are
 a kind of artistic hybrid of two different techniques.
 
-What I hope this anecdote illustrates is that using a custom Java application offers
+What I hope this explanation illustrates is that using a custom Java application offers
 a developer a lot of flexibility in terms of the way information is provided to the user.
 The Tinfour contour elements are not the end product in themselves, but rather part of
 a larger presentation. If you have a need for contour-based imagery in your work,
