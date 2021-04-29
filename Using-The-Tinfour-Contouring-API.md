@@ -181,11 +181,33 @@ Once established, the filter is passed into the constructure for the contour bui
 The effects of different degrees of filtering are shown in the image below. The source data
 for this image is taken from a Lidar elevation survey of Bear Mountain in Salisbury, CT (USA).
 The surface for the survey area is rough, rocky, and uneven. This characteristic results in
-a many small-scale artifacts in the source data. Reducing those artifacts results in simpler contours.
-
+the appearance of many small-scale artifacts in the source data. Reducing those artifacts results in simpler contours.
 
 <img width="820" height="914" src="images/TinfourContouring/ContourSmoothing.png">
 
+## An Admission of Artistic Fakery ##
+I invite you now to consider a bit of artistic sleight-of-hand. Taking a second look at the
+depictions of the water-depth contours for Lake Victoria and for the Lake of the Arbuckles,
+you will notice that the complexity of the shoreline features is much more pronounced
+that that of the depth contours. That difference is not just due to the application of the contour
+smoothing logic described above. The shorelines represent a completely different kind of
+data collection than the depth soundings that were used to produce the contours.
 
-## References ##
+In fact, the shoreline features are not based on contouring at all. They are taken from hand-digitized
+shorelines obtained from aerial photographs and terrestrial survey data. The application that produced the lake images
+used the shoreline polygons to draw color-filled areas showing the overall extent of the lakes.
+It then overpainted those polygons with the contour regions produced by the Tinfour API.
+The regions did not actually start at the shoreline (zero depth), but rather a few meters down.
+So, the images presented are not, strictly speaking, contour images at all. Rather, they are
+a kind of artistic hybrid of two different techniques.
+
+What I hope this anecdote illustrates is that using a custom Java application offers
+a developer a lot of flexibility in terms of the way information is provided to the user.
+The Tinfour contour elements are not the end product in themselves, but rather part of
+a larger presentation. If you have a need for contour-based imagery in your work,
+I hope that the Tinfour API offers a suitable solution.
+
+
+
+# References #
 Citations to follow
