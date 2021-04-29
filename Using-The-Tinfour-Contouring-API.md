@@ -205,7 +205,7 @@ What I hope this anecdote illustrates is that using a custom Java application of
 a developer a lot of flexibility in terms of the way information is provided to the user.
 The Tinfour contour elements are not the end product in themselves, but rather part of
 a larger presentation. If you have a need for contour-based imagery in your work,
-I hope that the Tinfour API offers a suitable solution.
+I hope you will find that the Tinfour API offers a suitable solution.
 
 
 
