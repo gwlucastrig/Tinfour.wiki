@@ -198,7 +198,7 @@ polygons obtained from aerial photographs and terrestrial survey data. The appli
 used the shoreline polygons to draw color-filled areas showing the overall extent of the lakes.
 It then overpainted those polygons with the contour regions produced by the Tinfour API.
 The regions did not actually start at the shoreline (zero depth), but rather a few meters down.
-So, the images presented are not, strictly speaking, contour images at all. Rather, they are
+So, the images presented are not, strictly speaking, contour images. Rather, they are
 a kind of artistic hybrid of two different techniques.
 
 What I hope this explanation illustrates is that using a custom Java application offers
