@@ -179,7 +179,7 @@ Once established, the filter is passed into the constructure for the contour bui
     ContourBuilderForTin builder = new ContourBuilderForTin(tin, filter, zContour, true);
 
 The effects of different degrees of filtering are shown in the image below. The source data
-for this image is taken from a Lidar elevation survey of Bear Mountain in Salisbury, CT (USA).
+for this image is taken from a Lidar elevation survey of Bear Mountain in Salisbury, Connecticut (USA).
 The surface for the survey area is rough, rocky, and uneven. This characteristic results in
 the appearance of many small-scale artifacts in the source data. Reducing those artifacts results in simpler contours.
 
