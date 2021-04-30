@@ -185,7 +185,7 @@ the appearance of many small-scale artifacts in the source data. Reducing those 
 
 <img width="820" height="914" src="images/TinfourContouring/ContourSmoothing.png">
 
-## A Confession of Artistic Fakery ##
+## The Art of Hiding the Artifice ##
 I invite you now to consider a bit of artistic sleight-of-hand. Taking a second look at the
 depictions of the water-depth contours for Lake Victoria and for the Lake of the Arbuckles,
 you will notice that the complexity of the shoreline features is much more pronounced
