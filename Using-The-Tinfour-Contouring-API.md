@@ -201,7 +201,7 @@ The regions did not actually start at the shoreline (zero depth), but rather a f
 So, the images presented are not, strictly speaking, contour images. Rather, they are
 a kind of artistic hybrid of two different techniques.
 
-What I hope this explanation illustrates is that using a custom Java application offers
+What I hope this example illustrates is that using a custom Java application offers
 a developer a lot of flexibility in terms of the way information is provided to the user.
 The Tinfour contour elements are not the end product in themselves, but rather part of
 a larger presentation. If you have a need for contour-based imagery in your work,
