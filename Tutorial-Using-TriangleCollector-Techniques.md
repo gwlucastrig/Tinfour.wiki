@@ -29,7 +29,7 @@ the vertex and the edge.
 While this design approach leads to an efficient software implementation, the
 result isn't especially convenient for an application that needs to process the
 triangular elements that comprise the TIN. For example, in the 
-[Lake Volume Example](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1),
+[Lake Volume Example](https://gwlucastrig.github.io/TinfourDocs/HydrographyLakeVolume1/index.html),
 a series of triangular sections were used to compute the volume and surface area of
 a Lake Victoria (in Africa) based on bathymetry (depth-sounding) data. Since these triangular structures
 didn't explicitly exist in the Tinfour structure, they had to be computed "on the fly".
@@ -128,7 +128,7 @@ to encapsulate complexity and present a developer with a simple Application Prog
 is just what I was referring to when I used that term.
 
 You can find further, more ambitious use of the TriangleCollector in some of the other code
-examples in the Tinfour project.  Again, the [Lake Volume Example](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1) demonstrates a real-world application of the collector.
+examples in the Tinfour project.  Again, the [Lake Volume Example](https://gwlucastrig.github.io/TinfourDocs/HydrographyLakeVolume1/index.html) demonstrates a real-world application of the collector.
 Beyond that, the collector is useful for graphics and rendering applications, surface analysis,
 and a host of other spatial analysis applications. 
 
