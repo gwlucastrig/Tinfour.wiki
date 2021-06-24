@@ -210,4 +210,6 @@ I hope you will find that the Tinfour API offers a suitable solution.
 
 
 # References #
-Citations to follow
+Hamilton, Stuart; Kayanda, Robert; Ongore, Collins; Krach, Noah (2016). Bathymetry Points, Lake Victoria, vector points, 1900 - 2017, V7, Web site accessed April 2021 from https://doi.org/10.7910/DVN/75JI3A Harvard Dataverse, V10
+
+Additional citations to follow
