@@ -43,10 +43,10 @@ object is found in the tin. We will review each of them in turn.
 
 ## The Edge Iterator ##
 Many developers assume that Tinfour uses the triangle as its the fundamental data structure
-for building a Delaunay triangulation. This is not an unreasonable assumption since,
-after all, the Delaunay is based on triangles.  But it turns out that edge structures have
-advantages in terms of memory and computational processing. And the fundamental data structure
-used in a Tinfour triangulation is, in fact, the edge.
+for building a Delaunay triangulation. This is not an unreasonable assumption.
+After all, the mathematical definition for a Delaunay is based on triangles.  But for software purposes,
+it turns out that edge-based data structures are simpler that triangles and have advantages in terms of memory and computational processing.
+So the fundamental data structure used in a Tinfour triangulation is the edge.
 
 Edge techniques are so useful when dealing with Tinfour triangulations that there
 is a whole wiki article devoted to them at  [Tutorial Using Edge Based Techniques, Part I](https://github.com/gwlucastrig/Tinfour/wiki/Tutorial-Using-Edge-Based-Techniques-Part-1).
@@ -94,6 +94,17 @@ together, it sometimes stores them in synthetic vertices called the "VertexMerge
 When that happens, the grouped objects will be presented by the iterator rather
 than the source vertices. If you want, the VertexMergerGroup does provide an
 API that lets you obtain the original inputs.
+
+		for(Vertex vertex: tin.vertices()){
+		   if(vertex instanceof VertexMergerGroup){
+			VertexMergerGroup g = (VertexMergerGroup)vertex;
+			for(Vertex v: g.getVertices()){
+			  outputList.add(v);
+			}
+		   }else{
+		        outputList.add(vertex);
+		   }
+		}
 
 ## The Triangle Iterator ##
 The Tinfour treatment of a Delaunay triangulation does not actually include
