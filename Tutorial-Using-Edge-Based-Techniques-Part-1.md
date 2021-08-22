@@ -14,7 +14,7 @@ it processes.
 
 And, finally, if you would like more information about any of the ideas or software elements
 described in this tutorial, you may find more detail in the document [Data Elements and Algorithms for the Tinfour Libary](http://gwlucastrig.github.io/Tinfour/doc/TinfourAlgorithmsAndDataElements.pdf "Data Elements and Algorithms").
-Also, the Tinfour API documentation is available at [Tinfour API](http://gwlucastrig.github.io/Tinfour/doc/javadoc/ "Javadoc for Tinfour API").
+Also, the Tinfour API documentation is available at [Tinfour API](https://gwlucastrig.github.io/TinfourDocs/javadoc/TinfourCore-2.1.6-javadoc/index.html "Javadoc for Tinfour API").
 
 # Concepts
 ## Vertices and Edges
