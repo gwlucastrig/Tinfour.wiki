@@ -9,7 +9,7 @@ The Tinfour iterators are easy to use and efficient to operate. In this article 
 at each type of iterator and offer some hints on using them effectively. To begin,
 let's take a look at the code snippet below. Recall that the abbreviation TIN,
 for Triangulated Irregular Network, is often used to refer to Delaunay triangulations.
-The Tinfour IncrementalTin class int this example produces TINs from a set of unstructured input vertices
+The Tinfour IncrementalTin class in this example produces TINs from a set of unstructured input vertices
 supplied by an application.
 
 		import java.util.List;
