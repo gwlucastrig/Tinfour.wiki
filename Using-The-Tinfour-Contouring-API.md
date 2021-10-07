@@ -100,7 +100,7 @@ from the user community.
 ## Nested Regions and Enclosures ##
 Contours that represent features such as mountains or lake bottoms often form sets of concentric polygons.
 An example of such "nested" polygons is shown in the image of Lake Victoria shown below.  The image was produced 
-from a collection of approximately 4 million depth soundings collected from various sources by a team from
+from a collection of approximately 4 million depth soundings compiled from various sources by a team from
 Salisbury University (Hamilton, 2016).
 
 <img align="left" width="500" height="550" src="images/TinfourContouring/LakeVictoriaContour.png">
