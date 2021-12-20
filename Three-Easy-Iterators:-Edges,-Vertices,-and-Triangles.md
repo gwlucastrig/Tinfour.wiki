@@ -45,7 +45,7 @@ object is found in the tin. We will review each of them in turn.
 Many developers assume that Tinfour uses the triangle as its the fundamental data structure
 for building a Delaunay triangulation. This is not an unreasonable assumption.
 After all, the mathematical definition for a Delaunay is based on triangles.  But for software purposes,
-it turns out that edge-based data structures are simpler that triangles and have advantages in terms of memory and computational processing.
+it turns out that edge-based data structures are simpler than triangles and have advantages in terms of memory and computational processing.
 So the fundamental data structure used in a Tinfour triangulation is the edge.
 
 Edge techniques are so useful when dealing with Tinfour triangulations that there
