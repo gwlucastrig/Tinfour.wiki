@@ -37,7 +37,7 @@ Edges are constructed based on a set of formally defined rules
 (most notably, the Delaunay criterion) and software considerations.
 The triangulation created by Tinfour is a consequence of the geometry
 of the input points (the Cartesian X and Y coordinates of the vertices).
-But, once established, the edges should not be modified or the application
+But, once established, the edges should not be modified by the application
 code.
 
  
