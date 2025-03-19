@@ -2,9 +2,9 @@
 > **Note:** This article makes frequent references to the *Delaunay Triangulation*
 > and the *Constrained Delaunay Triangulation*. Readers who would like to get more
 > background on these topics, may do so by searching the web or by looking at
-> the two introductory articles at the wiki pages: 
-> [About Delaunay Triangulations](https://github.com/gwlucastrig/Tinfour/wiki/About-Delaunay-Triangulations)
-> and [What is the Constrained Delaunay Triangulation and why would you care?](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation)
+> our two introductory articles at the following pages: 
+>[An Introduction to the Delaunay Triangulation](https://gwlucastrig.github.io/TinfourDocs/DelaunayIntro/index.html)
+> and [What is the Constrained Delaunay Triangulation and why would you care?](https://gwlucastrig.github.io/TinfourDocs/DelaunayIntroCDT/index.html).
 
 
 #  Introduction
