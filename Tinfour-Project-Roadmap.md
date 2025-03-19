@@ -13,16 +13,26 @@ development related to the Tinfour project, your participation
 is welcome.
 
 ### Adding and removing vertices to and from a constrained triangulation ###
-The current implementation now allows vertices to be added to the TIN
-TIN after constraints are added.  We have not yet implemented the ability
+The incremental TIN classes always supported the ability to add or remove
+vertices from an ordinary Delaunay triangulation.  But they
+did not permit vertices to be added or removed from the mesh after constraints
+were installed. The current implementation now allows vertices to be added to the triangular mesh
+even after constraints are added.  We have not yet implemented the ability
 to remove vertices and may defer this feature for now.
 
 The ability to add vertices to a constrained triangulation is needed
-to support Delaunay refinement. Removing vertices would be useful
-for cross-validation tests to evaluate how  constraints affect the accuracy
-of surface modeling.  For now, the Natural Neighbor Interpolator (NNI)
-implements special logic that supports cross-validation without
-vertex removal.
+to support Delaunay refinement (see below).
+
+Removing vertices would be useful for cross-validation tests.
+Cross validation is a technique for evaluating
+how well an interpolation routine matches the "true" values for a surface.
+For each vertex in the collection, the vertex is removed from the triangulation,
+an interpolated value is computed, the difference in value is noted,
+and the vertex is restored. During development, the Tinfour project used
+cross-validation tests extensively to verify our interpolation implementations.
+But, without the ability to remove vertices from a constrained Delaunay,
+cross-validation tests require special logic that is only available in
+one of our interpolator classes (the Natural Neighbor Interpolator).
 
 ### Delaunay refinement ###
 Delaunay triangulations attempt to produce a robust set of triangles, but
