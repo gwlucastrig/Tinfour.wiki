@@ -21,11 +21,11 @@ techniques for taking advantage of the region-constraints. But before we do, let
 of examples.
 
 The picture below shows two examples of bottom-depth data for Africa's Lake Victoria.  The panel on the left
-is a pure Delaunay Triangulation.  The panel on the right is a [Constrained Delaunay Triangulation](https://github.com/gwlucastrig/Tinfour/wiki/About-the-Constrained-Delaunay-Triangulation) in which the
+is a pure Delaunay Triangulation.  The panel on the right is a [Constrained Delaunay Triangulation](https://gwlucastrig.github.io/TinfourDocs/DelaunayIntroCDT/index.html) in which the
 bottom depth sample points were supplemented with a polygon constraint based on the shoreline of the lake.
 The constraint allows the triangulation to include information about the true domain of the lake data.
 This technique was discussed at length in an earlier Wiki article. If you'd like to learn more about it, see
-[Using the Delaunay to Compute Lake Volume](https://github.com/gwlucastrig/Tinfour/wiki/Using-the-Delaunay-to-Compute-Lake-Volume-Part-1).  
+[Using the Delaunay to Compute Lake Volume](https://gwlucastrig.github.io/TinfourDocs/HydrographyLakeVolume1/index.html).  
 
 ![Constrained Delaunay treatment of bathymetry](images/TutorialConstraintTechniques/LakeVictoriaMeshPair.jpg)
 
