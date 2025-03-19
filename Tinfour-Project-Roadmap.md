@@ -12,26 +12,17 @@ And, naturally, if you are interested in undertaking any software
 development related to the Tinfour project, your participation
 is welcome.
 
-### Adding contouring classes
-The current focus for Release 2.1.2 involves adding contouring classes to the API.  If you would
-like to find out more about our progress so far, please see  [Tinfour Issue 46](https://github.com/gwlucastrig/Tinfour/issues/46).  We are actively seeking help on some aspects
-of this implementation effort.
-
 ### Adding and removing vertices to and from a constrained triangulation ###
-The current implementation does not allow an application to modify the
-TIN after constraints are added.  The motivation for this design choice
-was mainly performance.  If an incremental TIN is permitted to add vertices after 
-constraints are added, then each edge in the neighborhood of the insertion
-vertex must be tested to see if it is constrained. So the overhead required 
-to permit vertices to be added and removed after constraints are inserted would slow down the
-construction of the TIN in the phase of operations before constraints are added. 
-But because that function is useful, our hope is that a careful implementation
-should be able to keep that overhead to a minimum.
+The current implementation now allows vertices to be added to the TIN
+TIN after constraints are added.  We have not yet implemented the ability
+to remove vertices and may defer this feature for now.
 
-The ability to add and remove vertices to a constrained triangulation will
-permit the implementation of cross-validation tests to evaluate how 
-constraints affect the accuracy of surface modeling.  It should also permit the
-implementation of Delaunay Refinement for Constrained Delaunay Triangulations.
+The ability to add vertices to a constrained triangulation is needed
+to support Delaunay refinement. Removing vertices would be useful
+for cross-validation tests to evaluate how  constraints affect the accuracy
+of surface modeling.  For now, the Natural Neighbor Interpolator (NNI)
+implements special logic that supports cross-validation without
+vertex removal.
 
 ### Delaunay refinement ###
 Delaunay triangulations attempt to produce a robust set of triangles, but
