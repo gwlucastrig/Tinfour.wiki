@@ -131,7 +131,7 @@ of simple triangles in a Java collection object such as an ArrayList or HashMap.
 One of the overall goals of the Tinfour project was to create an API that was
 straightforward and intuitive to use. The three easy iterators are
 a particularly successful example of of that goal.  I hope you find that
-using them streamlines your coding and expedites you application's processing.
+using them streamlines your coding and expedites your application's processing.
   
 
  
