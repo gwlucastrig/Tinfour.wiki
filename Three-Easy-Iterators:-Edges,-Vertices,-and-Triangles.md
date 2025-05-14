@@ -39,7 +39,7 @@ supplied by an application.
 		}
 
 As you can see, the example code uses the iterators to count how many of each type of
-object is found in the tin. We will review each of them in turn.
+object is found in the TIN. We will review each of them in turn.
 
 ## The Edge Iterator ##
 Many developers assume that Tinfour uses the triangle as its the fundamental data structure
