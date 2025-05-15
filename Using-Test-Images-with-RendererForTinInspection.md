@@ -53,23 +53,25 @@ represented by edges 0, 23, and 20, in that order.
 ## Using the RendererForInspection class to create an image
 The following code snippet was used to create the image for the example above.
 
-		// Construct a Triangulated Irregular Network (TIN),
-		// Add vertices with arguments (x, y, z, index)
-		IncrementalTin tin = new IncrementalTin(1.0);
-		tin.add(new Vertex(0.0, 0.0, 10.0, 0));
-		tin.add(new Vertex(1.0, 0.0, 15.0, 1));
-		tin.add(new Vertex(1.0, 1.0, 20.0, 2));
-		tin.add(new Vertex(0.0, 1.0, 15.0, 3));
-		tin.add(new Vertex(0.5, 0.5, 13.0, 4));
-		
-		// Construct the renderer and set options for display
-		RendererForTinInspection renderer = new RendererForTinInspection(tin);
-		renderer.setEdgeLabelEnabled(true);
-		renderer.setEdgeLabelDualSideConfiguration(true);
-		renderer.setVertexLabelEnabledToShowIndex(true);
-		
-		// Make a 500-by-500 pixel image with 100 pixels of padding
-		BufferedImage image = renderer.renderImage(500, 500, 100);
-		ImageIO.write(image, "PNG", new File("Example1.png");
+    // Construct a Triangulated Irregular Network (TIN),
+    // Add vertices with arguments (x, y, z, index)
+    IncrementalTin tin = new IncrementalTin(1.0);
+    tin.add(new Vertex(0.0, 0.0, 10.0, 0));
+    tin.add(new Vertex(1.0, 0.0, 15.0, 1));
+    tin.add(new Vertex(1.0, 1.0, 20.0, 2));
+    tin.add(new Vertex(0.0, 1.0, 15.0, 3));
+    tin.add(new Vertex(0.5, 0.5, 13.0, 4));
+
+    // Construct the renderer and set options for display
+    RendererForTinInspection renderer = new RendererForTinInspection(tin);
+    renderer.setEdgeLabelEnabled(true);
+    renderer.setEdgeLabelDualSideConfiguration(true);
+    renderer.setVertexLabelEnabledToShowIndex(true);
+
+    // Make a 500-by-500 pixel image with 100 pixels of padding
+    BufferedImage image = renderer.renderImage(500, 500, 100);
+    ImageIO.write(image, "PNG", new File("Example1.png");
+
+
 
 
