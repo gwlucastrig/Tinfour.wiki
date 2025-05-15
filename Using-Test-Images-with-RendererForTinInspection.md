@@ -197,4 +197,9 @@ in the triangle of interest.
     304        241 <-- (       69,       53) -->       337
     337        304 <-- (       53,       58) -->       241
 
+# Conclusion
+The RendererForTinInspection class produces images that can be used with other Tinfour
+diagnostic features for development, inspection, and debugging of Tinfour applications.
+Assigning unique index values to input vertices provides even more accessibility
+in examining Tinfour results. 
 
