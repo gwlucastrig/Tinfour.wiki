@@ -84,9 +84,9 @@ the alternate rendering method shown in the example below.
     // but get an object that contains additional data related
     // to the rendering surface.
     RenderingSurfaceAid rsa = renderer.render(500, 500, 100);
-    BufferedImage image = rsa.getBufferedImage();
-    Graphics2D g2d = rsa.getGraphics2D();
-    AffineTransform af = rsa.getCartesianToPixelTransform();
+    BufferedImage image     = rsa.getBufferedImage();
+    Graphics2D g2d          = rsa.getGraphics2D();
+    AffineTransform af      = rsa.getCartesianToPixelTransform();
 
     // Use the affine transform to map a Cartesian coordinates
     // to pixel coordinates, and draw a small X
@@ -141,7 +141,7 @@ renderImage() method to produce a BufferedImage instance.
     // Add the path2d as an underlay with a pale orange color.
     // The arguments for addUnderlay are (Shape, Color, stroke, fill_option)
     // Recall that Path2D is an implementation of Java's Shape interface.
-    Color triangleColor = new Color(255, 240, 196); // a pale orange
+    Color triangleColor        = new Color(255, 240, 196); // a pale orange
     BasicStroke triangleStroke = new BasicStroke(1.0f);
     renderer.addUnderlay(path2d, triangleColor, triangleStroke, true);
    
@@ -160,7 +160,7 @@ labels, you need to call
     renderer.setEdgeLabelDualSideConfiguration(true);
 
 When drawing an image for a TIN that includes more than a small number of vertices, the resulting Delaunay
-triangulation will include so many edges that the labels will clutter the image to the point that it becomes
+triangulation will include so many edges that the labels can clutter the image to the point that it becomes
 unreadable. In such cases, suppressing the odd-numbered edges will reduce the clutter.  Knowing that the
 triangules are always oriented counter clockwise and that the odd-numbered edges are always valued one
 greater than their partnered even-numbered edge, allows us to deduce the values for the missing labels.
