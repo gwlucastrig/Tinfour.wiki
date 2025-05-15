@@ -180,7 +180,8 @@ processing
 In the image, note that vertices 58, 69, and 53 form a somewhat larger triangle in the lower part of the
 enclosed section of the letter (the "hole" section of the letter). The triangle is composed of edges
 241, 304, and 337.  Although the odd numbered edges are not labeled (again, to reduce clutter), we can
-deduce their values fairly.
+deduce their values by remembering that triangles are oriented counterclockwise and that edge index
+labels are always drawn to the left of the direction of traversal.
 
 We can obtain text for the edges using the following code:
 
