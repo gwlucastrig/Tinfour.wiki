@@ -32,14 +32,43 @@ created by the IncrementalTin class.
 
 **Edges**
 * Edges are created and managed by the Tinfour Incremental TIN classes.
-* Each edge has two sides.  Each side is numbered with a unique value.
+* Each edge has two sides.  One for each direction of traversal.
+* Each side is numbered with a unique value (the "edge index").
 * Each side of the edge is a unique object.  
-* Each side has a forward and reverse link. Taken together, these links form a triangle.t.
+* Each side has a forward and reverse link. Taken together, these links form a triangle.
 
 **Triangles**
 * Triangles are established by setting the link values for edges.
 * A forward traversal of a triangle’s edges is always assigned in counterclockwise (anticlockwise) order.
 
+In the picture, edge-index labels are placed on the **left** side of a edge. So for the edge connecting
+vertex 0 to vertex 1, the index label "0" is placed to the left of the edge based on its direction
+of traversal. When the edge is traversed in the opposite direction, from vertex 1 to 0, the label "1"
+is placed on the left side of the edge.
 
+In Tinfour, triangles are always traversed in counterclockwise order. So the triangle at the bottom
+of the image is defined by vertices 0, 1, and 4, in that order. Internally to the code, the triangle is
+represented by edges 0, 23, and 20, in that order.
+
+## Using the RendererForInspection class to create an image
+The following code snippet was used to create the image for the example above.
+		// Construct a Triangulated Irregular Network (TIN),
+		// Add vertices with arguments (x, y, z, index)
+		IncrementalTin tin = new IncrementalTin(1.0);
+		tin.add(new Vertex(0.0, 0.0, 10.0, 0));
+		tin.add(new Vertex(1.0, 0.0, 15.0, 1));
+		tin.add(new Vertex(1.0, 1.0, 20.0, 2));
+		tin.add(new Vertex(0.0, 1.0, 15.0, 3));
+		tin.add(new Vertex(0.5, 0.5, 13.0, 4));
+		
+		// Construct the renderer and set options for display
+		RendererForTinInspection renderer = new RendererForTinInspection(tin);
+		renderer.setEdgeLabelEnabled(true);
+		renderer.setEdgeLabelDualSideConfiguration(true);
+		renderer.setVertexLabelEnabledToShowIndex(true);
+		
+		// Make a 500-by-500 pixel image with 100 pixels of padding
+		BufferedImage image = renderer.renderImage(500, 500, 100);
+		ImageIO.write(image, "PNG", new File("Example1.png");
 
 
