@@ -113,6 +113,65 @@ provides access to the appropriate transform as shown in the code snippet below:
 
     AffineTransform pixelToCartesian = rsa.getPixelToCartesianTransform();
 
+## Overlays and underlays
+While the example above used the AffineTransform to convert Cartesian coordinates to
+pixels for rendering, the _overlays_ and _underlays_ methods allow you to let the
+RendererForTinInspection class do the conversions for you.  In a rendering operation, an underlay is an object
+that is drawn to the image before the TIN elements. So an underlay is covered by the TIN features.
+An overlay is an object that is rendered after the TIN elements. So an overlay covers the TIN features.
 
+The example code below adds a pale orange triangle to the image as an underlay. Because
+the code does not do any rendering on its own, it does not require the graphics-related
+objects and metadata provided by the RenderingSurfaceAir. So the example uses the simpler
+renderImage() method to produce a BufferedImage instance.
 
+    // Construct the renderer and allow it to use the default options for drawing.
+    RendererForTinInspection renderer = new RendererForTinInspection(tin);
+ 
+    // Add a triangle feature to the "underlays" for the renderer
+    // using the Java standard Path2D class.
+    // The feature is specified using Cartesian coordinates.
+    // The renderer will handle converting these to pixel coordinates.
+    Path2D path2d = new Path2D.Double();
+    path2d.moveTo(0.0, 0.0); // Vertex 0
+    path2d.lineTo(0.5, 0.5); // Vertex 4
+    path2d.lineTo(0.0, 1.0); // Vertex 3;
+    path2d.closePath();
+
+    // Add the path2d as an underlay with a pale orange color.
+    // The arguments for addUnderlay are (Shape, Color, stroke, fill_option)
+    // Recall that Path2D is an implementation of Java's Shape interface.
+    Color triangleColor = new Color(255, 240, 196); // a pale orange
+    BasicStroke triangleStroke = new BasicStroke(1.0f);
+    renderer.addUnderlay(path2d, triangleColor, triangleStroke, true);
+   
+    // Draw the image
+    BufferedImage image = renderer.renderImage(500, 500, 100);
+
+The results are shown below.  As noted, the TIN elements are drawn on
+top of the underlay feature.
+
+[[images/RendererForTinInspection/Example3.png]]
+
+One other thing that you may notice in the example image above is that only the even-numbered
+sides of the edges are labeled. That is the default value for the renderer.  To enable odd-numbered
+labels, you need to call
+
+    renderer.setEdgeLabelDualSideConfiguration(true);
+
+When drawing an image for a TIN that includes more than a small number of vertices, the resulting Delaunay
+triangulation will include so many edges that the labels will clutter the image to the point that it becomes
+unreadable. In such cases, suppressing the odd-numbered edges will reduce the clutter.  Knowing that the
+triangules are always oriented counter clockwise and that the odd-numbered edges are always valued one
+greater than their partnered even-numbered edge, allows us to deduce the values for the missing labels.
+
+# Wrapping it up
+Finally, we will conclude with an image from Tinfour's AlphaShapeDemoImage class.  The demonstration
+class uses the RendererForTinInspection class to produce its images.  In this example, we show the
+layout for an TIN created from a letter A.  In the demostration application, this TIN serves as the input
+into Tinfour's AlphaShape class.  Although the results of the AlphaShape processing are not shown in this
+example image, interested readers may view the results by running the AlphaShapeDemoImage application.
+processing
+
+[[images/RendererForTinInspection/Example4.png]]
 
