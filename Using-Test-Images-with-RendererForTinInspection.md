@@ -52,6 +52,7 @@ represented by edges 0, 23, and 20, in that order.
 
 ## Using the RendererForInspection class to create an image
 The following code snippet was used to create the image for the example above.
+
 		// Construct a Triangulated Irregular Network (TIN),
 		// Add vertices with arguments (x, y, z, index)
 		IncrementalTin tin = new IncrementalTin(1.0);
