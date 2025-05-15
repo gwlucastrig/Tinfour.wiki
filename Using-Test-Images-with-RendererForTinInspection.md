@@ -50,7 +50,7 @@ In Tinfour, triangles are always traversed in counterclockwise order. So the tri
 of the image is defined by vertices 0, 1, and 4, in that order. Internally to the code, the triangle is
 represented by edges 0, 23, and 20, in that order.
 
-## Using the RendererForInspection class to create an image
+# Using the RendererForInspection class to create an image
 The following code snippet was used to create the image for the example above.
 
     // Construct a Triangulated Irregular Network (TIN),
@@ -71,6 +71,47 @@ The following code snippet was used to create the image for the example above.
     // Make a 500-by-500 pixel image with 100 pixels of padding
     BufferedImage image = renderer.renderImage(500, 500, 100);
     ImageIO.write(image, "PNG", new File("Example1.png");
+
+## The coordinate system for the image
+The code for Example 1 creates a Delaunay triangulation with a coordinate domain in the range 0 to 1
+along both the X and Y axes. To create the image, the RendererForTinInspection class constructs
+a coordinate transformation that converts Cartesian coordinates to pixel coordinates.
+In some cases, we might want to add our own mark up elements to an image.  To do so, an application
+needs access to the coordinate transform and other metadata.  That metadata is available using
+the alternate rendering method shown in the example below.
+
+    // Make a 500-by-500 pixel image with 100 pixels of padding
+    // but get an object that contains additional data related
+    // to the rendering surface.
+    RenderingSurfaceAid rsa = renderer.render(500, 500, 100);
+    BufferedImage image = rsa.getBufferedImage();
+    Graphics2D g2d = rsa.getGraphics2D();
+    AffineTransform af = rsa.getCartesianToPixelTransform();
+
+    // Use the affine transform to map a Cartesian coordinates
+    // to pixel coordinates, and draw a small X
+    // inside the triangle with vertices 0,4,3
+    Point2D cartesian = new Point2D.Double(0.25, 0.5);
+    Point2D pixel = new Point2D.Double();
+    af.transform(cartesian, pixel);
+    int iX = (int) pixel.getX();
+    int iY = (int) pixel.getY();
+
+    g2d.setColor(Color.red);
+    g2d.setStroke(new BasicStroke(3.0f));
+    g2d.drawLine(iX - 10, iY - 10, iX + 10, iY + 10);
+    g2d.drawLine(iX + 10, iY - 10, iX - 10, iY + 10);
+
+The results are shown in the image below:
+
+[[images/RendererForTinInspection/Example2.png]]
+
+Having access to the affine transform would also be useful if we were creating an interactive
+application in which we wished to allow the user move his mouse over an image and see
+the Cartesian coordinates for his mouse-pointer position.  The RenderingSurfaceAid class
+provides access to the appropriate transform as shown in the code snippet below:
+
+    AffineTransform pixelToCartesian = rsa.getPixelToCartesianTransform();
 
 
 
