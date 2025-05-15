@@ -165,8 +165,10 @@ unreadable. In such cases, suppressing the odd-numbered edges will reduce the cl
 triangules are always oriented counter clockwise and that the odd-numbered edges are always valued one
 greater than their partnered even-numbered edge, allows us to deduce the values for the missing labels.
 
-# Wrapping it up
-Finally, we will conclude with an image from Tinfour's AlphaShapeDemoImage class.  The demonstration
+# Correlating images with other diagnostic information
+Finally, we will conclude by correlating an image with text information obtained from the Tinfour API.
+
+The image below comes from from Tinfour's AlphaShapeDemoImage class. The demonstration
 class uses the RendererForTinInspection class to produce its images.  In this example, we show the
 layout for an TIN created from a letter A.  In the demostration application, this TIN serves as the input
 into Tinfour's AlphaShape class.  Although the results of the AlphaShape processing are not shown in this
@@ -174,4 +176,25 @@ example image, interested readers may view the results by running the AlphaShape
 processing
 
 [[images/RendererForTinInspection/Example4.png]]
+
+In the image, note that vertices 58, 69, and 53 form a somewhat larger triangle in the lower part of the
+enclosed section of the letter (the "hole" section of the letter). The triangle is composed of edges
+241, 304, and 337.  Although the odd numbered edges are not labeled (again, to reduce clutter), we can
+deduce their values fairly.
+
+We can obtain text for the edges using the following code:
+
+    for (IQuadEdge edge : tin.edges()) {
+      System.out.println("  " + edge.toString());           // print even numbered edges
+      System.out.println("  " + edge.getDual().toString()); // print odd numbered edges
+    }
+
+This code produces the text below.  For clarity, we've omitted all edges except those
+in the triangle of interest.
+
+    index    reverse edge   vertex A   vertex B      forward edge
+    241        337 <-- (       58,       69) -->       304
+    304        241 <-- (       69,       53) -->       337
+    337        304 <-- (       53,       58) -->       241
+
 
