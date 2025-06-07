@@ -122,7 +122,7 @@ An overlay is an object that is rendered after the TIN elements. So an overlay c
 
 The example code below adds a pale orange triangle to the image as an underlay. Because
 the code does not do any rendering on its own, it does not require the graphics-related
-objects and metadata provided by the RenderingSurfaceAir. So the example uses the simpler
+objects and metadata provided by the RenderingSurfaceAid. So the example uses the simpler
 renderImage() method to produce a BufferedImage instance.
 
     // Construct the renderer and allow it to use the default options for drawing.
