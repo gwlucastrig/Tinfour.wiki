@@ -179,8 +179,12 @@ the renderer to treat the data as if it was based on pixel coordinates:
 
     renderer.setCoordinateSystemIsPixels(true);
 
-The results are shown in the figure below.  Note that the geometry of the vertices is depicted
-differently, but the labeling for vertices is consistent between the two example.
+The results are shown in the figure below.  Coordinates for vertices were obtained using
+Java's TextLayout class to find the outline for the uppercase letter "A". Java defines glyphs
+using pixel coordinates, so the default behavior for the renderer class was to draw the vertices
+upside down.  When the system is specfied as pixels, the letter is shown with its standard orientation.
+Note that the geometry of the vertices is depicted differently, but the labeling for
+vertices is consistent between the two example.
  
 [[images/RendererForTinInspection/Example5.png]]
 
