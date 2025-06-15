@@ -180,7 +180,7 @@ the renderer to treat the data as if it was based on pixel coordinates:
     renderer.setCoordinateSystemIsPixels(true);
 
 The results are shown in the figure below.  Note that the geometry of the vertices is depicted
-differently, but the labeling for vertices is consisten between the two example.
+differently, but the labeling for vertices is consistent between the two example.
  
 [[images/RendererForTinInspection/Example5.png]]
 
