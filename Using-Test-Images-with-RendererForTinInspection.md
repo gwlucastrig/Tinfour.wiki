@@ -181,7 +181,7 @@ the renderer to treat the data as if it was based on pixel coordinates:
 
 The results are shown in the figure below.  Coordinates for vertices were obtained using
 Java's TextLayout class to find the outline for the uppercase letter "A". Java defines glyphs
-using pixel coordinates, so the default behavior for the renderer class was to draw the vertices
+using pixel coordinates, so the default behavior for the renderer class was to draw the overall letterform
 upside down.  When the system is specfied as pixels, the letter is shown with its standard orientation.
 Note that both pictures are based on the same set of vertices with the same (x, y) coordinates, but
 the geometry of the vertices is _interpreted_ differently.  The positions of the vertices
