@@ -170,11 +170,11 @@ Some data sources use pixel coordinates rather than following the conventions of
 Pixel coordinate define the upper-left corner of an image as the origin with
 y cooordinates increasing downward (rather than upward, as in Cartesian systems). 
 For example, the font-based glyphs used in Java define letterforms based on pixel coordinates.
-So the upper vertices in the glyph have small y coordiantes and the lower vertices have higher
-y coordinates. Abd, because the default behavior of RendererForTinInspection
+So the upper vertices in the glyph have small y coordinates and the lower vertices have larger magnitude
+y coordinates. But, because the default behavior of RendererForTinInspection
 is to assune that the source data is in the form of Cartesian coordinates, pixel-based glyphs
-will be rendered upside down. To accomdate data based on vertices based on on the pixel convention,
-ithe RenderForTinInspection class implements a method that allows an application to instruct
+will be rendered upside down. To accomodate data based on vertices based on on the pixel convention,
+the RenderForTinInspection class implements a method that allows an application to instruct
 the renderer to treat the data as if it was based on pixel coordinates:
 
     renderer.setCoordinateSystemIsPixels(true);
