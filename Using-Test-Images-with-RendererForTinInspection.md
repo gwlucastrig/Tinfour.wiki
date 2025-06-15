@@ -173,7 +173,7 @@ For example, the font-based glyphs used in Java define letterforms based on pixe
 So the upper vertices in the glyph have small y coordinates and the lower vertices have larger magnitude
 y coordinates. But, because the default behavior of RendererForTinInspection
 is to assune that the source data is in the form of Cartesian coordinates, pixel-based glyphs
-will be rendered upside down. To accomodate data based on vertices based on on the pixel convention,
+will be rendered upside down. To accommodate data based on vertices based on on the pixel convention,
 the RenderForTinInspection class implements a method that allows an application to instruct
 the renderer to treat the data as if it was based on pixel coordinates:
 
