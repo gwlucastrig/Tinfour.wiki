@@ -165,7 +165,7 @@ unreadable. In such cases, suppressing the odd-numbered edges will reduce the cl
 triangules are always oriented counter clockwise and that the odd-numbered edges are always valued one
 greater than their partnered even-numbered edge, allows us to deduce the values for the missing labels.
 
-##Pixel coordinates and upside down images
+## Pixel coordinates and upside down images
 Some data sources use pixel coordinates rather than following the conventions of Cartesian systems.
 Pixel coordinate define the upper-left corner of an image as the origin with
 y cooordinates increasing downward (rather than upward, as in Cartesian systems). 
