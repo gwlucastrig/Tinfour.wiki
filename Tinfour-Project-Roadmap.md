@@ -21,7 +21,7 @@ quality of the mesh by inserting artificial vertices (Steiner points) into
 the TIN. A good discussion of the issues is given by Jonathan Shewchuk's notes on
 [Delaunay refinement](https://people.eecs.berkeley.edu/~jrs/papers/2dj.pdf).
 
-Release 1.9 introduced an implementation of Ruppert's algorithm for Delaunay refinement
+Release 2.1.9 introduces an implementation of Ruppert's algorithm for Delaunay refinement
 that was contributed by developer Michael Carleton. The current code is stable and
 produces good results. For future work, we will be exploring
 ways to improve performance of the Ruppert refiner when processing data sets
