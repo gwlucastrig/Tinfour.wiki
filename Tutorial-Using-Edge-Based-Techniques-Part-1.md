@@ -170,12 +170,18 @@ can be viewed as spokes.
 
 [[images/TutorialEdgeBasedTechniques/TinWithLoop.png]]
 
-Referring to the figure above, the pinwheel iterator would produce edges as follows:
+Referring to the figure above, we refer as edge 0 from Boston to Prague as the "production edge"
+or the "starting edge".  The first edge that the pinwheel iterator produces is the edge immediately
+counterclockwise to the production edge.  The last edge that the iterator produces
+is the production edge. Thus, the pinwheel iterates through edges as follows:
 
-1. Edge 0 from Boston to Prague
-2. Edge 5 from Boston to Vancouver
-3. Edge 6 from Boston to Columbus
-4. Edge 15 from Boston to Rio de Janeiro
+1. Edge 5 from Boston to Vancouver
+2. Edge 6 from Boston to Columbus
+3. Edge 15 from Boston to Rio de Janeiro
+4. Edge 0 from Boston to Prague (finishes with the production edge)
+
+**Note:** In Tinfour release 2.1.9, this ordering sequence changed from that of
+earlier versions. It should remain in its present form in all future releases.
 
 ### Finding local maximum values using the pinwheel iterator
 Now let's return to our example of an application that searches for local maximum
