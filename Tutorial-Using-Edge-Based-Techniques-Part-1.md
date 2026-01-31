@@ -96,7 +96,7 @@ for this discussion are given in the table below.
 | pinwheel() | Iterable<IQuadEdge> |  Produces all edges connecting to Vertex A     |
  
 
-## Iterators
+# Iterators
 In the Java programming language, an Iterator is an interface that permits
 a software module to loop through the content of a collection of data objects.
 Tinfour implements two main edge-related iterators:
@@ -106,7 +106,7 @@ Tinfour implements two main edge-related iterators:
 2. The "pinwheel" iterator permits software to loop through all edges that
    connect to a specific vertex.
 
-### The Edge Iterator
+## The Edge Iterator
 Let's look at an example code snippet showing the use of the edge iterator. We start
 with a list of vertices that are pre-populated by the application code, use the
 IncrementalTin class to build a TIN object, and then loop through the edges
@@ -140,7 +140,7 @@ The examples above use the IQuadEdge that was introduced above. Each side of the
 consists of an object that implements IQuadEdge. These implementations are symmetrical and transitive.
 So, if you get the dual of an edge, then the dual of the dual is the original edge.
 
-### The Pinwheel Iterator
+## The Pinwheel Iterator
 Sometimes, an application needs to be able to compare one vertex to all the other vertices
 that connect to it. For example, if an application were using Tinfour to process
 temperature data from a set of weather stations, the user might want to know which
