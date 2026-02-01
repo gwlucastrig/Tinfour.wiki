@@ -173,16 +173,19 @@ sample spacing, we choose to exclude the edges of those triangles from considera
 The Tinfour API provides a method called _getPerimeter()_ that returns an ordered list of perimeter
 edges. In this case, the perimeter is given in counterclockwise order by edges 18, 0, 15, and 21.
 Edge 18 is to the left of the image. Its forward link is edge 59. Its reverse link is edge 10.
-We wish to exclude these edges from the tabulation. The same logic applies for each
-along the perimeter.
+We wish to exclude these edges from the tabulation. The same logic applies for each edge
+belonging to the perimeter.
 
-Recall that each edge in a Tinfour Delaunay triangulation is assigned two integer
-indices, one for each side. The Tinfour IQuadEdge interface provides a method called _getBaseIndex()_
+Recall that every edge in a Tinfour Delaunay triangulation is assigned two integer
+indices, one for each side of the edge. The Tinfour IQuadEdge interface provides a method called _getBaseIndex()_
 that returns the even numbered index for an edge. In the example code below, we construct
 a boolean array called _excluded[]_ to indicate which edges belong to perimeter triangles.
 The logic proceeds in two steps. First, it populates the _excluded_ array. Then it
 iterates through all edges to tabulate the lengths of non-excluded edges. Statistics
-are compiled using Tinfour's _BasicSamplesTabulator_ class.
+are compiled using Tinfour's _BasicSamplesTabulator_ class.  Because we are using the
+_base index_ of the edges as a way of indexing the _excluded_ array, it doesn't matter
+which side of an edge (the even or the odd numbered side) is produced by the various
+itereators.  
 
 	// identify excluded edges based on perimeter (convex hull)
 	int n = tin.getMaximumEdgeAllocationIndex();
@@ -212,7 +215,7 @@ Finally, we note that a Delaunay triangulation is always bound by a convex
 polygon which may contain three or more edges. In the example above, we
 specified a set of points which led to a Delaunay triangulation enclosed
 by a square. However, the outer bounds may consist of any number of edges
-and will not necessarily be a regular polygon. 
+and will not necessarily be a regular polygon.
 
 ## The Pinwheel Iterator
 Sometimes, an application needs to be able to compare one vertex to all the other vertices
