@@ -140,6 +140,80 @@ The examples above use the IQuadEdge that was introduced above. Each side of the
 consists of an object that implements IQuadEdge. These implementations are symmetrical and transitive.
 So, if you get the dual of an edge, then the dual of the dual is the original edge.
 
+### Using the edge iterator to evaluate vertex spacing
+Now let's see how we can use the Delaunay triangulation to evaluate the spacing between
+sample points in an unstructured data set.  In the course of constructing a Delaunay
+triangulation, the Tinfour API forms edges by linking together pairs of vertices.
+We can treat the lengths of those edges as a representing distances between pairs.
+This approach makes sense because the Delaunay criterion is very careful about which
+vertices it decides to treat as _neighboring pairs_. This feature is particularly
+important in data sets where the density of sample points in not uniform across the
+entire collection. And, although the Delaunay optimization is focused
+on the structure of its triangles rather than the assignment of neighbors, 
+the resulting selection of neighboring vertex pairs does provide a good balance
+between proximity, directionality, and density.
+
+There is, however, one complication when using the lengths of edges in the Delaunay
+triangulation as a way of evaluating vertex spacing. Some of the edges near the
+perimeter of the triangulation do not follow the same rules as those in the interior.
+To see this characteristic, consider the figure below.
+
+[[images/TutorialEdgeBasedTechniques/SampleSpacingExample.png]]
+
+In the figure, you can see that the edges that fall near the perimeter
+tend to be longer than those in the interior. That happens because there are
+no vertices located outside the Delaunay triangulation. The Delaunay criterion is
+based on identifying vertices on either side of an edge. Because the vertices in the
+triangulation only lie to one side of the perimeter edges, the resulting triangles
+are not subject to the Delaunay criterion.
+
+In the figure, we have shaded the non-subject triangles in gray.  When tabulating
+sample spacing, we choose to exclude the edges of those triangles from consideration.
+
+The Tinfour API provides a method called _getPerimeter()_ that returns an ordered list of perimeter
+edges. In this case, the perimeter is given in counterclockwise order by edges 18, 0, 15, and 21.
+Edge 18 is to the left of the image. Its forward link is edge 59. Its reverse link is edge 10.
+We wish to exclude these edges from the tabulation. The same logic applies for each
+along the perimeter.
+
+Recall that each edge in a Tinfour Delaunay triangulation is assigned two integer
+indices, one for each side. The Tinfour IQuadEdge interface provides a method called _getBaseIndex()_
+that returns the even numbered index for an edge. In the example code below, we construct
+a boolean array called _excluded[]_ to indicate which edges belong to perimeter triangles.
+The logic proceeds in two steps. First, it populates the _excluded_ array. Then it
+iterates through all edges to tabulate the lengths of non-excluded edges. Statistics
+are compiled using Tinfour's _BasicSamplesTabulator_ class.
+
+	// identify excluded edges based on perimeter (convex hull)
+	int n = tin.getMaximumEdgeAllocationIndex();
+	boolean []excluded = new boolean[n];
+	for(IQuadEdge e: tin.getPerimeter()){
+		IQuadEdge f = e.getForward();
+		IQuadEdge r = e.getReverse();
+		excluded[e.getBaseIndex()] = true;
+		excluded[f.getBaseIndex()] = true;
+		excluded[r.getBaseIndex()] = true;
+	}
+	
+	// Tabuate distances between vertices
+	BasicSamplesTabulator tab = new BasicSamplesTabulator();
+	for(IQuadEdge e:tin.edges()){
+		if(!excluded[e.getBaseIndex()]){
+			tab.recordSample(e.getLength());
+		}
+	}
+	System.out.println("Distance between samples");
+	System.out.format("  Minimum:  %5.3f%n", tab.getMinimum());
+	System.out.format("  Maximum:  %5.3f%n", tab.getMaximum());
+	System.out.format("  Mean:     %5.3f%n", tab.getMean());
+	System.out.format("  Std. Dev. %5.3f%n", tab.getSigma());
+
+Finally, we note that a Delaunay triangulation is always bound by a convex
+polygon which may contain three or more edges. In the example above, we
+specified a set of points which led to a Delaunay triangulation enclosed
+by a square. However, the outer bounds may consist of any number of edges
+and will not necessarily be a regular polygon. 
+
 ## The Pinwheel Iterator
 Sometimes, an application needs to be able to compare one vertex to all the other vertices
 that connect to it. For example, if an application were using Tinfour to process
