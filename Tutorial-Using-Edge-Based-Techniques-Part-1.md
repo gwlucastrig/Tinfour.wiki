@@ -187,6 +187,9 @@ _base index_ of the edges as a way of indexing the _excluded_ array, it doesn't 
 which side of an edge (the even or the odd numbered side) is produced by the various
 itereators.  
 
+	// Given an instance of IIncrementalTin
+	//     IncrementalTin tin;
+	//
 	// identify excluded edges based on perimeter (convex hull)
 	int n = tin.getMaximumEdgeAllocationIndex();
 	boolean []excluded = new boolean[n];
@@ -210,6 +213,13 @@ itereators.
 	System.out.format("  Maximum:  %5.3f%n", tab.getMaximum());
 	System.out.format("  Mean:     %5.3f%n", tab.getMean());
 	System.out.format("  Std. Dev. %5.3f%n", tab.getSigma());
+
+The example code above demonstrates one other useful trick when working
+with Tinfour's Delaunay triangulations. We used a supplemental array,
+which was called _excluded_ to carry some extra information about the
+edges in the triangulation. We indexed this array using the edge index value.
+To allocate an array of sufficient size, we took advantage of the
+method _getMaximumEdgeAllocationIndex()_ which is part of the IIncrementalTin interface.
 
 Finally, we note that a Delaunay triangulation is always bound by a convex
 polygon which may contain three or more edges. In the example above, we
