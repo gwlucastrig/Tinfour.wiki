@@ -201,7 +201,7 @@ itereators.
 		excluded[r.getBaseIndex()] = true;
 	}
 	
-	// Tabuate distances between vertices
+	// Tabulate distances between vertices
 	BasicSamplesTabulator tab = new BasicSamplesTabulator();
 	for(IQuadEdge e:tin.edges()){
 		if(!excluded[e.getBaseIndex()]){
