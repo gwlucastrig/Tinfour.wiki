@@ -5,7 +5,7 @@ applications.  To learn more about the project, visit the
 [Tinfour Software Project](https://github.com/gwlucastrig/Tinfour).
 
 We are currently in the process of reorganizing our documentation. The articles on this wiki focus on the
-Tinfour API and techniques for using it. Article that provide background on some of the ideas
+Tinfour API and techniques for using it. Articles that provide background on some of the ideas
 and elements used in Tinfour can be found at [The Tinfour Documentation Page](https://gwlucastrig.github.io/TinfourDocs/).
 
 Curious about the Tinfour project status and where we're headed? See our [Project Status and Roadmap](./Tinfour-Project-Roadmap)
