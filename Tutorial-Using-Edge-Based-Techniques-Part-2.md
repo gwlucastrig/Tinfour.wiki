@@ -33,10 +33,47 @@ with the following layout:
 
 ```
     class Metar {
-        String stationID;  // Four uppercase letters or numerical digits
-        double latitude;
-        double longitude;    // in range -180 to 180
-        int    temperature;
+        String stationID;    // Four uppercase letters or numerical digits
+        double latitude;     // in degrees
+        double longitude;    // in range -180 up to, but not including, 180
+        int    temperature;  // degrees C
     };
 ```
+
+## Working with geographic coordinates
+The Tinfour API is designed to process vertices distributed over a 2D coordinate plane.
+The Tinfour Vertex class includes elements _x_ and _y_ which usually provide
+Cartesian coordinates. So to process METARs, which are obtained from points located
+on the surface of the Earth, we need some method for projecting geographic coordinates
+(latitude and longitude) to a Cartesian form. This kind of coordinate transformation
+is actually a major topic in Geographic Information Systems (GIS) and cartographic
+applications in general. For our purposes, we will just use a simplified version
+of the Mercator projection which is commonly used in web-based map applications
+(Mapquest, Google Maps, Carto, Mapbox, etc.).
+
+The Mercator projection has the advantage that it can be used in map applications
+to continuously pan East and West without interruption. That feature makes
+it especially attractive when looking at low to medium latitudes (when cartographers speak
+of low and medium latitudes, they are typically referring to the magnitude
+of the latitude, rather than whether it is North or South).  However, for higher latitudes,
+those larger than 60 degrees North or South, the Mercator introduces so much
+distortion of scale that it becomes problematic. So, if we were concerned
+about weather observations for higher latitudes, we would need to implement
+special handling for those stations. For purposes of this example code, we will
+ignore that consideration and focus on the problem at hand.
+
+The following Java method maps a latitude and longitude to a point
+on the Cartesian plan. The coordinates are scaled based on the radius of the
+Earth in kilometers. Although it provides limited accuracy, it is
+sufficient for our purposes:
+```
+  static Point2D geo2Merc(double lat, double lon) {
+    double x   = Math.toRadians(lon)* EARTH_RADIUS_KM;
+    double phi = Math.toRadians(lat);
+    double y   = Math.log(Math.tan(Math.PI / 4 + phi / 2)) * EARTH_RADIUS_KM;
+    return new Point2D.Double(x, y);
+  }
+```
+
+
 	
