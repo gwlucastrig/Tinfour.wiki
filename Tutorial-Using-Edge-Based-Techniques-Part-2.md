@@ -117,8 +117,13 @@ The following code uses the array of Metar objects to populate a list of vertice
 for constructing a Delaunay triangulation. Vertices are marked as either ORIGINAL
 or SUPPLEMENTAL based on whether they are located at the source longitude
 or at the equivalent coordinate.  The index element of each vertex is populated
-with the array index of the Metar from which it was created. This index allows
+with the array index of the METAR from which it was created. This index allows
 the example code to trace a vertex back to the Metar from which it was derived.
+Later on, when we process the vertices to test whether their associated METAR
+is an anomaly, the code will use the auxilliary code (AUX_ORIGINAL or AUX_SUPPLEMENT)
+ensure that it only processes the original vertices.  So while some of the supplemental
+vertices at the far ends of the longitude range may lack a complete set of neighbors,
+it will not matter because they will not be processed.
 
 ```
   List<Vertex> vertices = new ArrayList<>();
