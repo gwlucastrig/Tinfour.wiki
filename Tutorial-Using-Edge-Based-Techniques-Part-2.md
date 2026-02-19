@@ -39,6 +39,15 @@ with the following layout:
         int    temperature;  // degrees C
     };
 ```
+METAR messages are always identified by a four-character station ID.  For weather stations
+located weather stations associated with airports, the station ID will be the ICAO code for
+that airport (i.e. KLAX for Los Angeles International, RKSI for Seoul Korea, etc.).
+The figure below depicts temperature data for the anomalous data reported by station KHHV in 2019.
+KHHV is an automated reportng station located on an oil drilling platform located
+over an underwater feature known as the Alaminos Canyon in the Gulf of Mexico.
+Temperatures are color-coded using interpolated values from Tinfour's Natural Neighbor Interpolator.
+ 
+[[images/TutorialEdgeBasedTechniques/DelaunayForGulfTemperatureKHHV.png]] 
 
 ## Working with geographic coordinates
 The Tinfour API is designed to process vertices distributed over a 2D coordinate plane.
@@ -51,9 +60,9 @@ applications in general. For our purposes, we will just use a simplified version
 of the Mercator projection which is commonly used in web-based map applications
 (Mapquest, Google Maps, Carto, Mapbox, etc.).
 
-The Mercator projection has the advantage that it can be used in map applications
-to continuously pan East and West without interruption. That feature makes
-it especially attractive when looking at low to medium latitudes (when cartographers speak
+The Mercator projection has the advantage that it can be used in interactive map applications
+to allow a user to continuously pan East and West without interruption. That feature makes
+the projection especially attractive when looking at low to medium latitudes (when cartographers speak
 of low and medium latitudes, they are typically referring to the magnitude
 of the latitude, rather than whether it is North or South).  However, for higher latitudes,
 those larger than 60 degrees North or South, the Mercator introduces so much
@@ -74,6 +83,12 @@ sufficient for our purposes:
     return new Point2D.Double(x, y);
   }
 ```
+
+### Wrapping around the International Date Line
+Longitude presents a special problem when connecting vertices in a Delaunay triangulation.
+If we have a weather station located at 1 degree West (-1.0 degrees) and another
+at 1 degree East (+1.0 degrees), the first statiion is clearly to the left of the second
+when viewed on a coordinate plane. 
 
 
 	
