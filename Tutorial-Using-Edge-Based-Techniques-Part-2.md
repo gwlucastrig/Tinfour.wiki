@@ -51,13 +51,17 @@ Delaunay triangulation using Tinfour's Natural Neighbor Interpolator.
  
 [[images/TutorialEdgeBasedTechniques/DelaunayForGulfTemperatureKHHV.png]] 
 
+One thing to note in the image above is that the Delaunay captures weather-reporting
+stations in _all directions_ from KHHV. This feature will be important in our
+discussion below.
+
 ## Working with geographic coordinates
 The Tinfour API is designed to process vertices distributed over a 2D coordinate plane.
 The Tinfour Vertex class includes elements _x_ and _y_ which usually provide
 Cartesian coordinates. So to process METARs, which are obtained from points located
 on the surface of the Earth, we need some method for projecting geographic coordinates
 (latitude and longitude) to a Cartesian form. This kind of coordinate transformation
-is actually a major topic in Geographic Information Systems (GIS) and cartographic
+is a major topic in Geographic Information Systems (GIS) and cartographic
 applications in general. For our purposes, we will just use a simplified version
 of the Mercator projection which is commonly used in web-based map applications
 (Mapquest, Google Maps, Carto, Mapbox, etc.).
@@ -65,7 +69,7 @@ of the Mercator projection which is commonly used in web-based map applications
 The Mercator projection has the advantage that it can be used in interactive map applications
 to allow a user to continuously pan East and West without interruption. That feature makes
 the projection especially attractive when looking at low to medium latitudes (when cartographers speak
-of low and medium latitudes, they are typically referring to the magnitude
+of low and medium latitudes, they are typically referring to the _magnitude_
 of the latitude, rather than whether it is North or South).  However, for higher latitudes,
 those larger than 60 degrees North or South, the Mercator introduces so much
 distortion of scale that it becomes problematic. So, if we were concerned
@@ -85,12 +89,66 @@ sufficient for our purposes:
     return new Point2D.Double(x, y);
   }
 ```
+For the METAR data set, longitudes are expressed in the range -180 <= longitude < 180
+with negative values being to the West and positive values to the East. Zero longitude
+is given at the _Prime Meridian_ which is located based on Greenwich, England.
 
 ### Wrapping around the International Date Line
 Longitude presents a special problem when connecting vertices in a Delaunay triangulation.
-If we have a weather station located at 1 degree West (-1.0 degrees) and another
-at 1 degree East (+1.0 degrees), the first statiion is clearly to the left of the second
-when viewed on a coordinate plane. 
+If we have a weather station located at 1 degree West, or -1.0 degrees, and another
+located 2 degrees of longitude to its east, the second station will be assigned the
+longitude value +1.0.  For longitudes near the Prime Meridian, simple arithmetic suffices.
+But if we have a weather station located at 179 degreees East, and another located 2 degrees further
+to its east, the second station will be assigned a longitude value of -179.  This
+potentially problematic behavior occurs because there is a "seam" in the longitude coordinate
+system at 180 degrees East/West (the general location of the International Date Line).
+
+When constructing the 2D Delaunay triangulation for METAR locations on the surface of the Earth,
+we need somew ay to ensure that each METAR vertex has a link to stations across across all
+directions from its position. Without special handling, vertices located near the International
+Date Line may be missing to close neighbors located on the other side of the 180 degree transition.
+There are different ways to do so. For this particular example, we will exploit the fact that angle measurements are cyclical.
+Angles 360 degrees apart are equivalent. An angle of negative 90 degrees identifies the same location as an angle of positive 240.
+So when we construct vertices for stations located near the International Date Line,
+we can build an equivalent _supplemental_ vertex based on a longitude 360 degrees different
+from the primary METAR location. 
+
+The following code uses the array of Metar objects to populate a list of vertices
+for constructing a Delaunay triangulation. Vertices are marked as either ORIGINAL
+or SUPPLEMENTAL based on whether they are located at the source longitude
+or at the equivalent coordinate.  The index element of each vertex is populated
+with the array index of the Metar from which it was created. This index allows
+the example code to trace a vertex back to the Metar from which it was derived.
+
+```
+  List<Vertex> vertices = new ArrayList<>();
+    for (int iMetar = 0; iMetar < metars.length; iMetar++) {
+      Metar metar = metars[iMetar];
+      Point2D p = geo2Merc(metar.latitude, metar.longitude);
+      Vertex v = new Vertex(p.getX(), p.getY(), metar.temperature, iMetar);
+      v.setAuxiliaryIndex(AUX_ORIGINAL);
+      vertices.add(v);
+
+      // The METAR longitudes are in the range -180 <= lon < 180.
+      // we wish to duplicate some of them to ensure that the
+      // triangulation spans the International Date Line.
+      if (Math.abs(metar.longitude) > 90) {
+        double lon = metar.longitude;
+        if (lon < 0) {
+          lon += 360;
+        } else {
+          lon -= 360;
+        }
+        p = geo2Merc(metar.latitude, lon);
+        v = new Vertex(p.getX(), p.getY(), metar.temperature, iMetar);
+        v.setAuxiliaryIndex(AUX_SUPPLEMENT);
+        vertices.add(v);
+      }
+    }
+
+    IncrementalTin tin = new IncrementalTin(1.0);
+    tin.add(vertices, null);
+``` 
 
 
 	
