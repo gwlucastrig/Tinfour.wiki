@@ -45,7 +45,9 @@ that airport (i.e. KLAX for Los Angeles International, RKSI for Seoul Korea, etc
 The figure below depicts temperature data for the anomalous data reported by station KHHV in 2019.
 KHHV is an automated reportng station located on an oil drilling platform located
 over an underwater feature known as the Alaminos Canyon in the Gulf of Mexico.
-Temperatures are color-coded using interpolated values from Tinfour's Natural Neighbor Interpolator.
+The Delaunay triangulation shown in the image used METAR locations as vertices.
+The color-coded temperature data was interpolated from the
+Delaunay triangulation using Tinfour's Natural Neighbor Interpolator.
  
 [[images/TutorialEdgeBasedTechniques/DelaunayForGulfTemperatureKHHV.png]] 
 
