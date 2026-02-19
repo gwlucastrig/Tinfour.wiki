@@ -40,8 +40,8 @@ with the following layout:
     };
 ```
 METAR messages are always identified by a four-character station ID.  For weather stations
-located weather stations associated with airports, the station ID will be the ICAO code for
-that airport (i.e. KLAX for Los Angeles International, RKSI for Seoul Korea, etc.).
+associated with airports, the station ID will be the International Civil Aviation Organization (ICAO)
+code for that airport (i.e. KLAX for Los Angeles International, RKSI for Seoul, Korea, etc.).
 The figure below depicts temperature data for the anomalous data reported by station KHHV in 2019.
 KHHV is an automated reportng station located on an oil drilling platform located
 over an underwater feature known as the Alaminos Canyon in the Gulf of Mexico.
@@ -97,7 +97,7 @@ is given at the _Prime Meridian_ which is located based on Greenwich, England.
 Longitude presents a special problem when connecting vertices in a Delaunay triangulation.
 If we have a weather station located at 1 degree West, or -1.0 degrees, and another
 located 2 degrees of longitude to its east, the second station will be assigned the
-longitude value +1.0.  For longitudes near the Prime Meridian, simple arithmetic suffices.
+longitude value +1.0.  For longitudes near zero degrees (the Prime Meridian), simple arithmetic suffices.
 But if we have a weather station located at 179 degreees East, and another located 2 degrees further
 to its east, the second station will be assigned a longitude value of -179.  This
 potentially problematic behavior occurs because there is a "seam" in the longitude coordinate
