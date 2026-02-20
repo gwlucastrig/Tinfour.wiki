@@ -21,7 +21,7 @@ while these wiki pages focus on concrete implementations using the Tinfour API.
 So in these notes, we will look at the specific code techniques we used to obtain
 the results in the _Project Notes_.
 
-## The test data: Meterological Aerodrome Reports (METARs)
+## The Test Data: Meterological Aerodrome Reports (METARs)
 In the aviation and weather communities, real-time meteorological data is collected
 from a global network of weather stations which report observations once an hour.
 These reports are issued in text-based messages using a standard format known as
@@ -62,7 +62,7 @@ range of data types.
 
 1. Populate a list of vertices
    * The vertex index provides a way of relating the vertex to the source observation (source METAR)
-   * THe geographic coordinates from the source data become the Cartesian coordinates for the vertex.
+   * The geographic coordinates from the source data become the Cartesian coordinates for the vertex.
 2. Use the list of vertices to populate a Delaunay triangulation (an instance of Tinfour's IncrementalTin class).
 3. Test each vertex in the Delaunay for consistency with its neighbors
    * Loop through all edges in the triangulation
@@ -74,7 +74,7 @@ range of data types.
 4.  At the completion of the loop, inspect conflict scores to see which vertices have
     unusually large conflicts with neighbors. These vertices are considered anomalies.
  
-## Working with geographic coordinates
+## Working with Geographic Coordinates
 The Tinfour API is designed to process vertices distributed over a 2D coordinate plane.
 The Tinfour Vertex class includes elements _x_ and _y_ which usually provide
 Cartesian coordinates. So to process METARs, which are obtained from points located
@@ -144,7 +144,7 @@ ensure that it only processes the original vertices.  So while some of the suppl
 vertices at the far ends of the longitude range may lack a complete set of neighbors,
 it will not matter because they will not be processed.
 
-### Code for populating the Delaunay triangulation
+### Code for Populating the Delaunay Triangulation
 
 ```
     List<Vertex> vertices = new ArrayList<>();
@@ -178,28 +178,119 @@ it will not matter because they will not be processed.
     tin.add(vertices, null);
 ``` 
 
+## Processing the Vertices
+
 The Delaunay-based anomaly detection algorithm looks for
 cases where the value of a particular sample is not supported by those of its
 neighbors. In practice, the way we define _not supported_ depends on the nature
 of the phenomenon that we are measuring. But for many data sets, we can use a simple
 _rate of change_ criterion. We assume that there is a limit to how fast the value of
 a data element is allowed to change. Any sample that represents too large a change with regard
-to its distance from its neighbors is treated as an anomaly. Again, it is worth pointing
-out that a sample we identify as anomalous may not necessarily be something we dismiss
-out of hand. It could be due to a measurement error. But it could represents a locally 
-signficant feature. In that case, an anomalous sample may turn out to be the most interesting
-element in the data set.
+to its distance from its neighbors is treated as an anomaly. 
 
 We define the following rules for testing to see if the METAR associated with a vertex
 is an anomaly:
 
-* The sample represents a local extremum (minimum or maximum).
+* The sample represents a local extremum (either a minimum or a maximum).
 * The magnitude of the average slope across all neighbors exceeds a reasonable threshold.
 
-In the code below, we using Tinfour's _edgesAndDuals()_ iterator to loop through all
+Once considerating in applying the rules above is that we may not know what constitutes
+a _reasonable threshold_ until after we have processed an entire data set.
+So the code that follows maintains an array of all conflict scores and then uses
+it to evaluate which scores represent significant deviations from the general population.
+Those scores become the thresholds for identifying anomalies.   
+
+In the code below, we use Tinfour's _edgesAndDuals()_ iterator to loop through all
 edges in the triangulation. The code extracts the starting vertex from each edge
 (vertex A) and tests to see if it is an original vertex.  If it is, the vertex is checked
 to see whether it might carry an anomalous value. The METAR associated with a vertex is
 obtained by using the Tinfour Vertex class' _getIndex()_ method to obtain an array
 index into the metars array.
- 
+
+### Computing a Conflict-Score Rates of Change and Weighted Averages
+In the case of METAR data, the rate of change for each neighbor is simply the difference
+in temperature divided by the geographic distance between the two METAR sites.
+Rather than using a simple average across neighbors, the logic below uses a
+_weighted average_.   To get weighting factors for each neighbor, we use a second
+IncrementalTin instance to build a Delaunay triangulation consisting of just the neighbors.
+In the code, this second triangulation is named _helperTIN_. An associated
+Natural Neighbor Interpolator instance, _helperNNI_ is used to compute the weights.
+
+Tinfour includes a utility class named BasicSamplesTabulator that is useful
+for keeping track of simple statistics such as percentile values. As scores are
+computed, they are recorded by the tabulator so that code will be able to
+establish thresholds for detecting anomalies later in the process.
+
+### The Code for Collecting Conflict Scores
+
+```
+
+    IncrementalTin helperTIN = new IncrementalTin(1.0);
+    NaturalNeighborInterpolator helperNNI = new NaturalNeighborInterpolator(helperTIN);
+    BasicSamplesTabulator tabulator = new BasicSamplesTabulator();
+    float[] conflictScores = new float[metars.length];  // the conflict-conflictScores
+    for (IQuadEdge e : tin.edgesAndDuals()) {
+      Vertex A = e.getA();
+      // if the vertex is a supplement, or if it is already processed, skip it
+      if (A.getAuxiliaryIndex() != AUX_ORIGINAL) {
+        continue;
+      }
+      A.setAuxiliaryIndex(AUX_PROCESSED);
+      Metar m0 = metars[A.getIndex()];
+
+      List<Vertex> neighbors = new ArrayList<>();
+      boolean problematic = false;
+      for (IQuadEdge p : e.pinwheel()) {
+        Vertex B = p.getB();
+        if (B == null) {
+          // should happen only at very high latitudes
+          problematic = true;
+          break;
+        }
+        neighbors.add(B);
+      }
+      if (problematic) {
+        continue;
+      }
+
+      // use the Natural Neighbor class to get weights for each neighbor
+      // The elements contents will include all neighbors collected above
+      // but may not give them in the same order as the list.  Note that
+      // the sum of weights always equals 1.0
+
+      helperTIN.clear(); // eliminate any previously stored information
+      helperTIN.add(neighbors, null);
+      helperNNI.resetForChangeToTin();
+      var elements = helperNNI.getNaturalNeighborElements(A.getX(), A.getY());
+      Vertex[] vTest = elements.getNaturalNeighbors();
+      double[] weights = elements.getSibsonCoordinates();
+
+      int nPos = 0;
+      int nNeg = 0;
+      double sumWeightedSlopes = 0;
+      for (int i = 0; i < vTest.length; i++) {
+        Metar m1 = metars[vTest[i].getIndex()];
+        double s = GCDistance.distanceM(
+          m0.latitude, m0.longitude,
+          m1.latitude, m1.longitude) / 1000.0;
+        double deltaT = m0.temperature - m1.temperature;
+        if (deltaT >= 0) {
+          nPos++;
+        } else {
+          nNeg++;
+        }
+        double slope = deltaT / s;
+        sumWeightedSlopes += slope * weights[i];
+      }
+      if (problematic) {
+        continue;
+      }
+      tabulator.recordSample(sumWeightedSlopes);
+      if (nPos > 0 && nNeg > 0) {
+        // the vertex is not a local extremum, skip it.
+        continue;
+      }
+      conflictScores[A.getIndex()] = (float) sumWeightedSlopes;
+    }
+```
+
