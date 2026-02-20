@@ -1,6 +1,6 @@
 ****Under Construction****: More content coming soon.
  
-# Introduction
+# Introduction to Part 2
 
 In Part I of this series of wiki articles, we described how to use Tinfour's pinwheel iterator
 to identify the immediate neighbors of a vertex in a Delaunay triangulation.
@@ -55,6 +55,25 @@ One thing to note in the image above is that the Delaunay captures weather-repor
 stations in _all directions_ from KHHV. This feature will be important in our
 discussion below.
 
+# The Implementation
+Now lets turn our attention to implementation details. Although the following description
+focuses on the process of identifying anomalous METAR samples, the ideas apply to a broad
+range of data types.
+
+1. Populate a list of vertices
+   * The vertex index provides a way of relating the vertex to the source observation (source METAR)
+   * THe geographic coordinates from the source data become the Cartesian coordinates for the vertex.
+2. Use the list of vertices to populate a Delaunay triangulation (an instance of Tinfour's IncrementalTin class).
+3. Test each vertex in the Delaunay for consistency with its neighbors
+   * Loop through all edges in the triangulation
+   * Test for the first vertex in the edge (because a vertex is usually part of multiple edges, 
+     vertices are marked as "processed" as the loop progresses) so that the code does not
+     try to process them more than once.
+   * Use the Tinfour _pinwheel()_ iterator to inspect the neighbors for potential conflicts.
+   * Keep a record of "potential-conflict score for future evaluation.
+4.  At the completion of the loop, inspect conflict scores to see which vertices have
+    unusually large conflicts with neighbors. These vertices are considered anomalies.
+ 
 ## Working with geographic coordinates
 The Tinfour API is designed to process vertices distributed over a 2D coordinate plane.
 The Tinfour Vertex class includes elements _x_ and _y_ which usually provide
@@ -125,6 +144,8 @@ ensure that it only processes the original vertices.  So while some of the suppl
 vertices at the far ends of the longitude range may lack a complete set of neighbors,
 it will not matter because they will not be processed.
 
+### Code for populating the Delaunay triangulation
+
 ```
     List<Vertex> vertices = new ArrayList<>();
     for (int iMetar = 0; iMetar < metars.length; iMetar++) {
@@ -171,6 +192,7 @@ element in the data set.
 
 We define the following rules for testing to see if the METAR associated with a vertex
 is an anomaly:
+
 * The sample represents a local extremum (minimum or maximum).
 * The magnitude of the average slope across all neighbors exceeds a reasonable threshold.
 
