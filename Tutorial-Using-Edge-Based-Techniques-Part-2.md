@@ -194,11 +194,10 @@ is an anomaly:
 * The sample represents a local extremum (either a minimum or a maximum).
 * The magnitude of the average slope across all neighbors exceeds a reasonable threshold.
 
-Once considerating in applying the rules above is that we may not know what constitutes
-a _reasonable threshold_ until after we have processed an entire data set.
+One consideration in applying these rules is that we may not know what constitutes
+a _reasonable threshold_ for an average rate of change until after we have processed an entire data set.
 So the code that follows maintains an array of all conflict scores and then uses
-it to evaluate which scores represent significant deviations from the general population.
-Those scores become the thresholds for identifying anomalies.   
+it to evaluate which scores represent significant deviations from the general population.   
 
 In the code below, we use Tinfour's _edgesAndDuals()_ iterator to loop through all
 edges in the triangulation. The code extracts the starting vertex from each edge
@@ -324,6 +323,7 @@ by asking the BasicSamplesTabulator instance for the 99.9th percentile scores
 ```
 
 The results are shown below (we added the place names for the stations as a reference):
+
 ```
 Local extrema with possible anomalous values
  Lower threshold  0.10 percentile value: -0.4271 °C/km
@@ -333,8 +333,8 @@ Local extrema with possible anomalous values
   KMWN   -11    -0.4642    Mount Washington,NH, USA
   LIMH   -10    -0.4308    Terminillo Mount, Italy
   LIRK    -2    -1.0194    Mt. Pian Rosa, Italy
-  KHHV    51     0.5344    Alaminos Canyou Canyon, Gulf of Mexico
-  KNKX    29     1.9457    Miramar NAS, CA< USA
+  KHHV    51     0.5344    Alaminos Canyon, Gulf of Mexico
+  KNKX    29     1.9457    Miramar NAS, CA, USA
   KOWD     6     0.4449    Norwood, MA, USA
 ```
 
