@@ -171,7 +171,8 @@ element in the data set.
 
 We define the following rules for testing to see if the METAR associated with a vertex
 is an anomaly:
-
+* The sample represents a local extremum (minimum or maximum).
+* The magnitude of the average slope across all neighbors exceeds a reasonable threshold.
 
 In the code below, we using Tinfour's _edgesAndDuals()_ iterator to loop through all
 edges in the triangulation. The code extracts the starting vertex from each edge
