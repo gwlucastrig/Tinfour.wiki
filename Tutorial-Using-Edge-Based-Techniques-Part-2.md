@@ -126,10 +126,12 @@ vertices at the far ends of the longitude range may lack a complete set of neigh
 it will not matter because they will not be processed.
 
 ```
-  List<Vertex> vertices = new ArrayList<>();
+    List<Vertex> vertices = new ArrayList<>();
     for (int iMetar = 0; iMetar < metars.length; iMetar++) {
+      // when the vertex is instantiated, it is assigned the index iMetar
+      // which allows the application to map a vertex back to its source METAR.
       Metar metar = metars[iMetar];
-      Point2D p = geo2Merc(metar.latitude, metar.longitude);
+      Point2D p = geo2Merc(metar.latitude, metar.longitude); // coordinate projection
       Vertex v = new Vertex(p.getX(), p.getY(), metar.temperature, iMetar);
       v.setAuxiliaryIndex(AUX_ORIGINAL);
       vertices.add(v);
@@ -155,5 +157,26 @@ it will not matter because they will not be processed.
     tin.add(vertices, null);
 ``` 
 
+The Delaunay-based anomaly detection algorithm looks for
+cases where the value of a particular sample is not supported by those of its
+neighbors. In practice, the way we define _not supported_ depends on the nature
+of the phenomenon that we are measuring. But for many data sets, we can use a simple
+_rate of change_ criterion. We assume that there is a limit to how fast the value of
+a data element is allowed to change. Any sample that represents too large a change with regard
+to its distance from its neighbors is treated as an anomaly. Again, it is worth pointing
+out that a sample we identify as anomalous may not necessarily be something we dismiss
+out of hand. It could be due to a measurement error. But it could represents a locally 
+signficant feature. In that case, an anomalous sample may turn out to be the most interesting
+element in the data set.
 
-	
+We define the following rules for testing to see if the METAR associated with a vertex
+is an anomaly:
+
+
+In the code below, we using Tinfour's _edgesAndDuals()_ iterator to loop through all
+edges in the triangulation. The code extracts the starting vertex from each edge
+(vertex A) and tests to see if it is an original vertex.  If it is, the vertex is checked
+to see whether it might carry an anomalous value. The METAR associated with a vertex is
+obtained by using the Tinfour Vertex class' _getIndex()_ method to obtain an array
+index into the metars array.
+ 
