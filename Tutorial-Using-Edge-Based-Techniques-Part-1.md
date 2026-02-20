@@ -436,7 +436,7 @@ embedded in a TIN. The edge iterator allows the construction of loops that proce
 the set of all edges in the TIN. The pinwheel iterator provides a simple way
 of performing operations that compare a vertex with its immediate neighbors. 
 
-Part 2 of this tutorial presents  an example of a real-world data processing 
+[Part 2](https://github.com/gwlucastrig/Tinfour/wiki/Tutorial-Using-Edge-Based-Techniques-Part-2) of this tutorial presents  an example of a real-world data processing 
 problem that uses the edge-iterator concepts introduced in this article.
 The example code detects anomalous values in a set of Earth-surface
 meteorological reports. Armed with the insights from this article and its sequel,
