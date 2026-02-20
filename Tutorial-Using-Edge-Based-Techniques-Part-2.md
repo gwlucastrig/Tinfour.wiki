@@ -228,14 +228,15 @@ establish thresholds for detecting anomalies later in the process.
     IncrementalTin helperTIN = new IncrementalTin(1.0);
     NaturalNeighborInterpolator helperNNI = new NaturalNeighborInterpolator(helperTIN);
     BasicSamplesTabulator tabulator = new BasicSamplesTabulator();
-    float[] conflictScores = new float[metars.length];  // the conflict-conflictScores
+    float[] conflictScores = new float[metars.length]; 
+
     for (IQuadEdge e : tin.edgesAndDuals()) {
       Vertex A = e.getA();
       // if the vertex is a supplement, or if it is already processed, skip it
       if (A.getAuxiliaryIndex() != AUX_ORIGINAL) {
         continue;
       }
-      A.setAuxiliaryIndex(AUX_PROCESSED);
+      A.setAuxiliaryIndex(AUX_PROCESSED);  // marked as "already processed"
       Metar m0 = metars[A.getIndex()];
 
       List<Vertex> neighbors = new ArrayList<>();
@@ -292,5 +293,48 @@ establish thresholds for detecting anomalies later in the process.
       }
       conflictScores[A.getIndex()] = (float) sumWeightedSlopes;
     }
+```
+
+## Obtaining Conflict Score Thresholds and Finding Anomalies
+The conflict scores computed above are signed quantities.  We could have used absolute
+values for that purpose, but we thought that we might see slightly different behaviors
+for locally high and locally low temperatures. We obtain threshold parameters
+by asking the BasicSamplesTabulator instance for the 99.9th percentile scores
+(locally high sample valuess) and the 0.1th percentile scores (locally low sample values).
+
+```
+    double percentile0 = 0.1;
+    double percentile1 = 99.9;
+    double threshold0 = tabulator.getValueForPercentile(percentile0);
+    double threshold1 = tabulator.getValueForPercentile(percentile1);
+
+    System.out.println("\nLocal extrema with possible anomalous values");
+    System.out.format(" Lower threshold %5.2f percentile value: %7.4f \u00B0C/km%n",
+      percentile0, threshold0);
+    System.out.format(" Upper threshold %5.2f percentile value: %7.4f \u00B0C/km%n",
+      percentile1, threshold1);
+
+    System.out.println(" Station  \u00B0C     \u00B0C/km");
+    for (int i = 0; i < metars.length; i++) {
+      if (conflictScores[i] < threshold0 || conflictScores[i] > threshold1) {
+        System.out.format("  %4s  %4.0f    %7.4f%n",
+          metars[i].stationID, metars[i].temperature, conflictScores[i]);
+      }
+    }
+```
+
+The results are shown below (we added the place names for the stations as a reference):
+```
+Local extrema with possible anomalous values
+ Lower threshold  0.10 percentile value: -0.4271 °C/km
+ Upper threshold 99.90 percentile value:  0.4383 °C/km
+ Station  °C     °C/km
+
+  KMWN   -11    -0.4642    Mount Washington,NH, USA
+  LIMH   -10    -0.4308    Terminillo Mount, Italy
+  LIRK    -2    -1.0194    Mt. Pian Rosa, Italy
+  KHHV    51     0.5344    Alaminos Canyou Canyon, Gulf of Mexico
+  KNKX    29     1.9457    Miramar NAS, CA< USA
+  KOWD     6     0.4449    Norwood, MA, USA
 ```
 
