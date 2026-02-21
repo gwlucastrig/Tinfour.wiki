@@ -27,7 +27,7 @@ from a global network of weather stations which report observations once an hour
 These reports are issued in text-based messages using a standard format known as
 the Meterological Aerodrome Report, or METAR. For this tutorial, we downloaded
 historical METARs from the U.S. National Center for Atmospheric Research (NCAR).
-While the processing of the raw data is outside the scope of this article, the data
+While the processing of the raw text messages is outside the scope of this article, the data
 that we use in the example code below consists of a Java array of objects of type Metar
 with the following layout:
 
@@ -147,6 +147,10 @@ it will not matter because they will not be processed.
 ### Code for Populating the Delaunay Triangulation
 
 ```
+    static final int AUX_ORIGINAL   = 1;
+    static final int AUX_SUPPLEMENT = 2;
+    static final int AUX_PROCESSED  = 3;
+  
     List<Vertex> vertices = new ArrayList<>();
     for (int iMetar = 0; iMetar < metars.length; iMetar++) {
       // when the vertex is instantiated, it is assigned the index iMetar
