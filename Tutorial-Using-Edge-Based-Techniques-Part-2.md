@@ -1,4 +1,4 @@
-****Under Construction****: More content coming soon.
+> ****Under Construction****: More content coming soon.
  
 # Introduction to Part 2
 
@@ -13,8 +13,8 @@ described in the _Tinfour Project Notes_ webpage
 [Using the Delaunay triangulation to detect anomalies in unstructured data](https://gwlucastrig.github.io/TinfourDocs/DelaunayAnomalyDetection/index.html).
 That article offered a real-world example that detected problematic temperature reports in a set of
 weather observations collected for a single hour in March of 2019. At that time, there was a significant
-error in data reported by a weather station located in the Gulf of Mexico. The article describes
-how errors and other anomalies could be detected by comparing data for one vertex to values
+error in data reported by a weather station located on an oil-drilling platform in the Gulf of Mexico.
+The article describes how errors and other anomalies could be detected by comparing data for one vertex to values
 obtained for its neighbors. In general, Tinfour's _Project Notes_
 center on concepts that could be applied using any software library that supported the Delaunay triangulation
 while these wiki pages focus on concrete implementations using the Tinfour API.
@@ -43,8 +43,8 @@ METAR messages are always identified by a four-character station ID.  For weathe
 associated with airports, the station ID will be the International Civil Aviation Organization (ICAO)
 code for that airport (i.e. KLAX for Los Angeles International, RKSI for Seoul, Korea, etc.).
 The figure below depicts temperature data for the anomalous data reported by station KHHV in 2019.
-KHHV is an automated reportng station located on an oil drilling platform located
-over an underwater feature known as the Alaminos Canyon in the Gulf of Mexico.
+KHHV is an automated reportng station that operates on an oil drilling platform located
+in the Gulf of Mexico. It is located over an underwater feature known as the Alaminos Canyon.
 The Delaunay triangulation shown in the image used METAR locations as vertices.
 The color-coded temperature data was interpolated from the
 Delaunay triangulation using Tinfour's Natural Neighbor Interpolator.
