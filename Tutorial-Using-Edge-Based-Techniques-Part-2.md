@@ -121,7 +121,7 @@ But if we start from a location in the Eastern Hemisphere near the International
 and move a bit to the east, we end up in the Western Hemisphere.  By convention, longitude
 coordinates in the Western Hemisphere are assinged negative values.  So if are given locations
 with longitudes 180&#xB0; E and 180&#xB0; W, they may be located relatively close
-on the surface of the Earth, but their numeric coordinates will be quite far apart:&nbsp;+179&nbsp;and&nbsp;-179.
+on the surface of the Earth, but their equivalent numeric coordinates will be quite far apart: +179 and -179.
 This behavior presents a problem when projecting Earth locations to a 2D coordinate plane
 because it introduces an artificial discontinuity to the surface.
 
