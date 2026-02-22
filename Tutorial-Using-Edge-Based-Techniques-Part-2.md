@@ -155,7 +155,7 @@ ensure that it only processes the original vertices.  So while some of the suppl
 vertices at the far ends of the longitude range may lack a complete set of neighbors,
 it will not matter because they will not be processed.
 
-### Code for Populating the Delaunay Triangulation
+### Example Code for Populating the Delaunay Triangulation
 
 ```
     static final int AUX_ORIGINAL   = 1;
@@ -235,7 +235,7 @@ for keeping track of simple statistics such as percentile values. As scores are
 computed, they are recorded by the tabulator so that code will be able to
 establish thresholds for detecting anomalies later in the process.
 
-### The Code for Collecting Conflict Scores
+### Example Code for Collecting Conflict Scores
 
 ```
     IncrementalTin helperTIN = new IncrementalTin(1.0);
@@ -352,4 +352,5 @@ Local extrema with possible anomalous values
   KNKX    29     1.9457    Miramar NAS, CA, USA
   KOWD     6     0.4449    Norwood, MA, USA
 ```
+
 
