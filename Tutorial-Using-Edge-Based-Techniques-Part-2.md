@@ -116,7 +116,7 @@ is given at the _Prime Meridian_ which is located based on Greenwich, England.
 Longitude presents a special problem when connecting vertices in a Delaunay triangulation.
 By convention, longitudes in the Eastern Hemisphere are assigned positive coordinates
 and longitudes in the Western Hemisphere are assigned negative coordinates.
-Longitude 180&#xB0; E is assigned a numeric value of -1.  Longitude 180&#xB0; W
+Longitude 180&#xB0;E is assigned a numeric value of -1.  Longitude 180&#xB0;W
 is assigned a negative value.  So if we start at a weather station located
 at 1 degree West, or -1.0 degrees, and move to a second station located 2 degrees
 to its east (moving in a positive direction), the second station will be assigned the
@@ -125,7 +125,7 @@ longitude value +1.0.  For longitudes near zero degrees (the Prime Meridian), si
 But if we start from a location in the Eastern Hemisphere near the International Date Line,
 and move a bit to the east, we end up in the Western Hemisphere.  Again, longitude
 coordinates in the Western Hemisphere are assigned negative values.  So if are given locations
-with longitudes 180&#xB0; E and 180&#xB0; W, they may be located relatively close
+with longitudes 180&#xB0;E and 180&#xB0;W, they may be located relatively close
 on the surface of the Earth, but their numeric coordinates will have values that are quite far apart: +179 and -179.
 This behavior presents a problem when projecting Earth locations to a 2D coordinate plane
 because it introduces an artificial discontinuity to the surface.
