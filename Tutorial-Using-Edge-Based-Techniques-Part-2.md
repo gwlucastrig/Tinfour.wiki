@@ -112,7 +112,7 @@ For the METAR data set, longitudes are expressed in the range -180 <= longitude 
 with negative values being to the West and positive values to the East. Zero longitude
 is given at the _Prime Meridian_ which is located based on Greenwich, England.
 
-### Wrapping around the International Date Line
+### Coordinate Discontinuity near the International Date Line
 Longitude presents a special problem when connecting vertices in a Delaunay triangulation.
 By convention, longitudes in the Eastern Hemisphere are assigned positive coordinates
 and longitudes in the Western Hemisphere are assigned negative coordinates.
@@ -120,8 +120,9 @@ Longitude 1&#xB0;E is assigned a numeric value of 1.  Longitude 1&#xB0;W
 is assigned a numeric value of -1.  And, if we start at a weather station located
 at 1 degree West, or -1.0, and move in a positive direction to a second station
 at 1 degree East, the second station will be assigned the numeric value +1.0.
-Simple arithmetic is sufficient when comparing coordinates for longitudes near
-zero degrees (_i.e._ near the Prime Meridian).
+The stations are separated by two degrees of longitude and their numeric coordinates
+are separated by a difference of 2.0. Simple arithmetic is sufficient when comparing
+coordinates for longitudes near zero degrees (_i.e._ near the Prime Meridian).
 
 Things work a bit differently if we start from a location in the Eastern Hemisphere near the International Date Line,
 and move a bit to the east (in a positive direction). We end up in the Western Hemisphere.  Again, longitude
