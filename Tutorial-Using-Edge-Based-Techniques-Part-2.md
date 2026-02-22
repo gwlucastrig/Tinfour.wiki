@@ -117,13 +117,16 @@ Longitude presents a special problem when connecting vertices in a Delaunay tria
 If we have a weather station located at 1 degree West, or -1.0 degrees, and another
 located 2 degrees of longitude to its east, the second station will be assigned the
 longitude value +1.0.  For longitudes near zero degrees (the Prime Meridian), simple arithmetic suffices.
-But if we have a weather station located at 179 degreees East, and another located 2 degrees further
-to its east, the second station will be assigned a longitude value of -179.  This
-potentially problematic behavior occurs because there is a "seam" in the longitude coordinate
-system at 180 degrees East/West (the general location of the International Date Line).
+But if we start from a location in the Eastern Hemisphere near the International Date Line,
+and move a bit to the east, we end up in the Western Hemisphere.  By convention, longitude
+coordinates in the Western Hemisphere are assinged negative values.  So if are given locations
+with longitudes 180&#xB0; E and 180&#xB0; W, they may be located relatively close
+on the surface of the Earth, but their numeric coordinates will be quite far apart: +179 and -179.
+This behavior presents a problem when projecting Earth locations to a 2D coordinate plane
+because it introduces an artificial discontinuity to the surface.
 
 When constructing the 2D Delaunay triangulation for METAR locations on the surface of the Earth,
-we need somew ay to ensure that each METAR vertex has a link to stations across across all
+we need some way to ensure that each METAR vertex has a link to stations across all
 directions from its position. Without special handling, vertices located near the International
 Date Line may be missing to close neighbors located on the other side of the 180 degree transition.
 There are different ways to do so. For this particular example, we will exploit the fact that angle measurements are cyclical.
@@ -210,7 +213,7 @@ to see whether it might carry an anomalous value. The METAR associated with a ve
 obtained by using the Tinfour Vertex class' _getIndex()_ method to obtain an array
 index into the metars array.
 
-### Computing a Conflict-Score Rates of Change and Weighted Averages
+### Computing Conflict-Score Rates of Change and Weighted Averages
 In the case of METAR data, the rate of change for each neighbor is simply the difference
 in temperature divided by the geographic distance between the two METAR sites.
 Rather than using a simple average across neighbors, the logic below uses a
@@ -227,7 +230,6 @@ establish thresholds for detecting anomalies later in the process.
 ### The Code for Collecting Conflict Scores
 
 ```
-
     IncrementalTin helperTIN = new IncrementalTin(1.0);
     NaturalNeighborInterpolator helperNNI = new NaturalNeighborInterpolator(helperTIN);
     BasicSamplesTabulator tabulator = new BasicSamplesTabulator();
@@ -298,7 +300,7 @@ establish thresholds for detecting anomalies later in the process.
     }
 ```
 
-## Obtaining Conflict Score Thresholds and Finding Anomalies
+## Obtaining Conflict Thresholds and Finding Anomalies
 The conflict scores computed above are signed quantities.  We could have used absolute
 values for that purpose, but we thought that we might see slightly different behaviors
 for locally high and locally low temperatures. We obtain threshold parameters
