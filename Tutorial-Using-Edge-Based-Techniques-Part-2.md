@@ -135,9 +135,10 @@ because it introduces an artificial discontinuity to the surface.
 When constructing the 2D Delaunay triangulation for METAR locations on the surface of the Earth,
 we need some way to ensure that each METAR vertex has a link to stations across all
 directions from its position. Without special handling, vertices located near the International
-Date Line may be missing to close neighbors located on the other side of the 180 degree transition.
-There are different ways to do so. For this particular example, we will exploit the fact that angle measurements are cyclical.
-Angles 360 degrees apart are equivalent. An angle of negative 90 degrees identifies the same location as an angle of positive 240.
+Date Line may be missing close neighbors located on the other side of the 180 degree transition.
+There are different ways to handle the discontinuity. For this particular code example,
+we will exploit the fact that angle measurements are cyclical. Angles 360 degrees apart
+are equivalent. An angle of negative 90 degrees identifies the same location as an angle of positive 240.
 So when we construct vertices for stations located near the International Date Line,
 we can build an equivalent _supplemental_ vertex based on a longitude 360 degrees different
 from the primary METAR location. 
