@@ -117,17 +117,17 @@ Longitude presents a special problem when connecting vertices in a Delaunay tria
 By convention, longitudes in the Eastern Hemisphere are assigned positive coordinates
 and longitudes in the Western Hemisphere are assigned negative coordinates.
 Longitude 1&#xB0;E is assigned a numeric value of 1.  Longitude 1&#xB0;W
-is assigned a negative value.  And, if we start at a weather station located
+is assigned a numeric value of -1.  And, if we start at a weather station located
 at 1 degree West, or -1.0, and move in a positive direction to a second station
-at 1 degree East, the second station will be assigned the
-numeric value +1.0.  Simple arithmetic is sufficient when comparing coordinates
-for longitudes near zero degrees (_i.e._ near the Prime Meridian).
+at 1 degree East, the second station will be assigned the numeric value +1.0.
+Simple arithmetic is sufficient when comparing coordinates for longitudes near
+zero degrees (_i.e._ near the Prime Meridian).
 
 Things work a bit differently if we start from a location in the Eastern Hemisphere near the International Date Line,
 and move a bit to the east (in a positive direction). We end up in the Western Hemisphere.  Again, longitude
 coordinates in the Western Hemisphere are assigned negative values. And while locations
 with a fixed latitude and longitudes 179&#xB0;E and 179&#xB0;W may be located relatively close
-on the surface of the Earth, the valus of their numeric coordinates will be quite far apart: +179 and -179.
+on the surface of the Earth, their corresponding numeric coordinates will be quite far apart: +179 and -179.
 This behavior complicates Delaunay vertex placement when projecting Earth locations to the 2D coordinate plane
 because it introduces an artificial discontinuity to the surface.
 
