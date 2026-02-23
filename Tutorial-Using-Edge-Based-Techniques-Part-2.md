@@ -124,11 +124,11 @@ are separated by a difference of 2.0. Simple arithmetic is sufficient when compa
 coordinates for longitudes near zero degrees (_i.e._ near the Prime Meridian).
 
 Things work a bit differently near the International Date Line. If we start from a location
-in the Eastern Hemisphere just past 179&#xB0;E and move a bit farther to the east (in a positive direction),
+in the Eastern Hemisphere just past 179&#xB0;E and move a bit farther in a positive direction,
 we end up in the Western Hemisphere.  Again, longitude
-coordinates in the Western Hemisphere are assigned negative values. And while locations
-with a fixed latitude and longitudes 179&#xB0;E and 179&#xB0;W may be located relatively close
-on the surface of the Earth, their corresponding numeric coordinates will be quite far apart: +179 and -179.
+coordinates in the Western Hemisphere are assigned negative values. A pair of points
+with a fixed latitude and longitudes 179&#xB0;E and 179&#xB0;W are located relatively close
+on the surface of the Earth. But their corresponding numeric coordinates are quite far apart: +179 and -179.
 This behavior complicates Delaunay vertex placement when projecting Earth locations to the 2D coordinate plane
 because it introduces an artificial discontinuity to the surface.
 
