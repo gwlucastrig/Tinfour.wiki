@@ -124,7 +124,7 @@ are separated by a difference of 2.0. Simple arithmetic is sufficient when compa
 coordinates for longitudes near zero degrees (_i.e._ near the Prime Meridian).
 
 Things work a bit differently near the International Date Line. If we start from a location
-in the Eastern Hemisphere just past 179&#xB0E; and move a bit farther to the east (in a positive direction),
+in the Eastern Hemisphere just past 179&#xB0;E and move a bit farther to the east (in a positive direction),
 we end up in the Western Hemisphere.  Again, longitude
 coordinates in the Western Hemisphere are assigned negative values. And while locations
 with a fixed latitude and longitudes 179&#xB0;E and 179&#xB0;W may be located relatively close
