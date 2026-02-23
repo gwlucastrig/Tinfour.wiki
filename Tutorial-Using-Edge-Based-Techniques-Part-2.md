@@ -1,5 +1,4 @@
-> ****Under Construction****: More content coming soon.
- 
+
 # Introduction to Part 2
 
 In Part I of this series of wiki articles, we described how to use Tinfour's pinwheel iterator
@@ -308,12 +307,14 @@ establish thresholds for detecting anomalies later in the process.
     }
 ```
 
-## Obtaining Conflict Thresholds and Finding Anomalies
+# Obtaining Conflict Thresholds and Finding Anomalies
 The conflict scores computed above are signed quantities.  We could have used absolute
 values for that purpose, but we thought that we might see slightly different behaviors
 for locally high and locally low temperatures. We obtain threshold parameters
 by asking the BasicSamplesTabulator instance for the 99.9th percentile scores
 (locally high sample valuess) and the 0.1th percentile scores (locally low sample values).
+
+## Example Code for Reporting Anomalous Samples
 
 ```
     double percentile0 = 0.1;
@@ -353,4 +354,14 @@ Local extrema with possible anomalous values
   KOWD     6     0.4449    Norwood, MA, USA
 ```
 
+# Conclusion
+The anomaly detection concepts described above can be applied to many different kinds
+of data. The conflict-score computation will depend on both the nature
+of the measured phenomenon and the requirements for the data-processing operation.
 
+Anomaly detection is only a first step in a processing chain for analyzing
+a data set. Once an application identifies an anomalous sample, it needs to
+determine what the anomaly means. If an unsupported value is due to a measurement
+error, it can be dismissed out-of-hand.  But it is also possible that an anomaly represents
+an atypical and locally signficant feature. In that case, an anomalous sample may turn out 
+to be the most interesting element in the data set.
