@@ -51,7 +51,8 @@ coordinates would also be close to 10 feet.
 
 ## The Organization of a Shapefile
 The term "shapefile" is a bit misleading since a shapefile project actually consists
-of multiple separate data files all given with the same basename (MorrisonPolygon.shp,
+of multiple separate data files. These files must appear in the same folder (or directory)
+and are all given with the same basename (MorrisonPolygon.shp,
 MorrisonPolygon.dbf, etc.).  The file name suffix (extention) indicates the kind
 of content stored in each.
 
@@ -129,3 +130,65 @@ IncrementalTin readShapefiles(
      IncrementalTin tin = new IncrementalTin(1.0);
      tin.addConstraints(constraints, true);
 ```
+
+Once the shoreline constraints are in place, the Tinfour IncrementalTin instance
+is ready to accept vertices for the interior of the lake.  For this example,
+we use the ShapefileReader class to extract one record at a time. The MorrisonContour
+shapefile gives contours as polyline features (a sequence of connected points).
+For our purposes, we just want the coordinates for individual points so that
+we can form Tinfour Vertices and add them to the Delaunay triangulation.
+The code is a bit more complicated that the example above, but still relatively
+straightforward:
+
+```
+    // Read the vertices form the contour file.  Add the vertices
+    // to the Delaunay triangulation.  Also read the text from the prj file.
+    try (var reader = new ShapefileReader(inputContoursShapefile);
+         DbfFileReader dbfReader = reader.getDbfFileReader()) {
+
+      // The element prjText is defined as a class member. It will
+      // be needed to create a .prj file when writing the results later on.
+      prjText = reader.getPrjContent();
+
+      // Some shapefiles give 2D geometries (x and y coordinates)
+      // while others have an additional z value (x, y, and z).
+      // We need to know how many coordinate values there are per point
+      // so that we can compute the index to access the array of coordinates.
+      // The ShapefileType enumerated type has a method that lets us know
+      // whether z coordinates are present.
+      ShapefileType shapefileType = reader.getShapefileType();
+      boolean hasZ = shapefileType.hasZ();
+      int coordinatesPerVertex = hasZ ? 3 : 2;
+
+      // The DbfFileReader class lets us access the metadata from the .dbf file.
+      DbfField depthField = dbfReader.getFieldByName(contourDbfFieldName);
+
+      // We are now ready to read the file one record at a time.
+      // Because the file gives contours, each record will include multiple points
+      ShapefileRecord record = null;  // a reusable object to accept content
+      int kVertex = 0;
+      while (reader.hasNext()) {
+        // On the first read operation, record object will be null but will be
+        // replaced by a new instance created by the reader.  On all
+        // subsequent calls, it will be reused.
+        record = reader.readNextRecord(record);
+
+        // We want to get the depth value for the record and use it as
+        // the z coordinate when constructing vertices.
+        dbfReader.readField(record.recordNumber, depthField);
+        double z = depthField.getDouble();
+        for (int i = 0; i < record.nPoints; i++) {
+          int xyzIndex = i * coordinatesPerVertex;
+          double x = record.xyz[xyzIndex];
+          double y = record.xyz[xyzIndex + 1];
+          Vertex v = new Vertex(x, y, z, kVertex++);
+          tin.add(v);
+        }
+      }
+    }
+
+    return tin;
+}
+```
+
+
