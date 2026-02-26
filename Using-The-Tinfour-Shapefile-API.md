@@ -30,9 +30,9 @@ the overall area of a lake or pond. The second shapefile uses a polyline geometr
 to give depth contours within the body of water.
 
 The figure below shows the results from the application.  The image was captured using
-the free QGIS program to plot the output shapefiles over an Open Street Map (OSM) background.
-For this particular image, we chose Morrison Lake, a 332 acre (132 hectare) lake
-located in Ionia County, Michigan, USA.
+the free [QGIS](https://qgis.org/) program to plot the output shapefiles over an Open Street Map (OSM) background.
+We could have used any body of water for which we could find appropriate data. For this article, 
+we chose Morrison Lake, a 332 acre (132 hectare) lake located in Ionia County, Michigan, USA.
 
 
 [[images/ShapefileAccessUtilities/MorrisonLakeDelaunay.png]]
