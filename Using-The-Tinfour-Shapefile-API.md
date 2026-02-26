@@ -192,4 +192,34 @@ straightforward:
 }
 ```
 
+## Text for the Map Projection (prjText)
+In the code above, the ShapefileReader was used to extract the content
+of the .prj file. Shapefiles use .prj files (projection files) to store a text based description of the
+map projection that is used to tranform the coordintes in the shapefile
+to geographic (latitude and longitude) coordinates and _vice versa_.
+The definition for projection files is well beyond the scope of both
+these notes and Tinfour itself. But we will need create a .prj file when
+writing our output to a new shapefile. We can do this by simply copying
+the content of the source .prj and adding it to our output. So the Tinfour
+utilities give us the ability to transcribe .prj files even if they
+do not implement the ability to understand them.
+
+Just as a reference, the following text shows the content of the MichiganContours.prj file.
+The example code handles this information behind-the-scenes so that you do not
+have to deal with it unless you have specific requirements to do so.
+
+```
+PROJCS["NAD_1983_StatePlane_Michigan_South_FIPS_2113_Feet_Intl",
+      GEOGCS["GCS_North_American_1983",
+             DATUM["D_North_American_1983",SPHEROID["GRS_1980",6378137.0,298.257222101]],
+                 PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],
+                 PROJECTION["Lambert_Conformal_Conic"],
+                 PARAMETER["False_Easting",13123359.58],
+                 PARAMETER["False_Northing",0.0],
+                 PARAMETER["Central_Meridian",-84.3666666666667],
+                 PARAMETER["Standard_Parallel_1",43.6666666666667],
+                 PARAMETER["Standard_Parallel_2",42.1],
+                 PARAMETER["Latitude_Of_Origin",41.5],UNIT["foot",0.3048]]
+```
+
 
