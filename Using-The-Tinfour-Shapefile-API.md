@@ -222,4 +222,60 @@ PROJCS["NAD_1983_StatePlane_Michigan_South_FIPS_2113_Feet_Intl",
                  PARAMETER["Latitude_Of_Origin",41.5],UNIT["foot",0.3048]]
 ```
 
+# Writing a Delaunay Triangulation to a Shapefile
+
+The first step in using the ShapefileWriter class to write content to a shapefile
+is to create a specification describing the structure of the file and providing
+metadata elements for the sidecar files (.prj and .dbf).
+
+>  More text coming
+
+
+```
+  void writeShapefile(File outputShapefile, IncrementalTin tin) throws IOException {
+  
+    ShapefileWriterSpecification spec = new ShapefileWriterSpecification();
+    spec.setShapefileType(ShapefileType.PolyLine);
+    spec.setShapefilePrjContent(prjText);
+    spec.addIntegerField("shoreline", 1);
+
+    try (ShapefileWriter writer = new ShapefileWriter(outputShapefile, spec)) {
+      double[] xyz = new double[4];
+
+      // loop on all edges in the Delaunay. Those that are inside the
+      // constrained region are written to the output file.
+      for (IQuadEdge edge : tin.edges()) {
+        if (edge.isConstraintRegionMember()) {
+          Vertex A = edge.getA();
+          Vertex B = edge.getB();
+          xyz[0] = A.getX();
+          xyz[1] = A.getY();
+          xyz[2] = B.getX();
+          xyz[3] = B.getY();
+          ShapefileRecord record = writer.createRecord();
+          record.addPolyLine(2, xyz);
+          if (edge.isConstrained()) {
+            writer.setDbfFieldValue("shoreline", 1);
+          } else {
+            writer.setDbfFieldValue("shoreline", 0);
+          }
+          writer.writeRecord(record);
+        }
+      }
+    } // end of try-with-resources block
+
+  }
+ ```
+
+
+
+# References
+Michigan Department of Natural Resources [DNR]. (2023, September 8). Inland Lake Contours
+[https://gis-michigan.opendata.arcgis.com/datasets/midnr::inland-lake-contours/about](https://gis-michigan.opendata.arcgis.com/datasets/midnr::inland-lake-contours/about).
+
+
+Michigan Department of Natural Resources [DNR]. (2024, April 4). Lake Polygons
+[https://gis-michigan.opendata.arcgis.com/datasets/Michigan::lake-polygons/about](https://gis-michigan.opendata.arcgis.com/datasets/Michigan::lake-polygons/about
+)
+
 
