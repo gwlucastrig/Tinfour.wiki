@@ -137,7 +137,7 @@ we use the ShapefileReader class to extract one record at a time. The MorrisonCo
 shapefile gives contours as polyline features (a sequence of connected points).
 For our purposes, we just want the coordinates for individual points so that
 we can form Tinfour Vertices and add them to the Delaunay triangulation.
-The code is a bit more complicated that the example above, but still relatively
+The code is a bit more complicated than the example above, but still relatively
 straightforward:
 
 ```
@@ -161,6 +161,7 @@ straightforward:
       int coordinatesPerVertex = hasZ ? 3 : 2;
 
       // The DbfFileReader class lets us access the metadata from the .dbf file.
+      // An instance of DbfField can be used to access the data for an attibute.
       DbfField depthField = dbfReader.getFieldByName(contourDbfFieldName);
 
       // We are now ready to read the file one record at a time.
