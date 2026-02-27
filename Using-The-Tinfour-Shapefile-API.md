@@ -84,7 +84,7 @@ be used to expedite rendering and analysis operations.
 ## Depth Contours versus Soundings
 When building a Delaunay triangulation, we are actually interested in point features
 rather than contours.  So we would have preferred an input data set that consisted
-of soundings (point depth measurements) rather than contours.  Unforunately,
+of soundings (point depth measurements) rather than contours.  Unfortunately,
 most of the available lake data on the Internet is available in contour form
 rather than soundings. Naturally, we have to work with what we've got.
 So for this example, we extracted the point coordinates that made up the contours
