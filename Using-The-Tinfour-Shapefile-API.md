@@ -361,10 +361,11 @@ and other map-based applications.
 Finally, we will conclude with a view of another body of water, Lake Wangumbaug,
 better known as Coventry Lake, which is located in Coventry, Connecticut, USA.
 To create the image below, we used the same TinfourShapefilesExample application
-with the appropriate changes to input and output file names.  The point spacing along
+with the appropriate changes to input and output file names. The point spacing along
 the digitized contours for Coventry Lake is considerably denser than it was for
-the Morrison Lake sample.  Thus the structure of the original data is much more
-readily apparent.  As the image shows, even when a data set undergoes a substantial
+the Morrison Lake sample.  Consequently, the structure of the original data is much more
+readily apparent than it was in the Delaunay triangulation for Morrison Lake.
+As the image shows, even when a data set undergoes a substantial
 change in processing, artifacts from the original can persist.
 
 [[images/ShapefileAccessUtilities/CoventryLakeDelaunay.png]]
