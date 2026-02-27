@@ -98,10 +98,10 @@ public class TinfourShapefilesExample {
 
   public static void main(String[] args) throws IOException {
 
-    File inputPolygon = new File("MorrisonPolygon.shp");
-    File inputContours = new File( "MorrisonContours.shp");
-    File outputShapefile = new File(outputFolder, "MorrisonDelaunay.shp");
-    String depthField = "depth";  // the name of the depth-attributes for contours
+    File inputPolygon    = new File("MorrisonPolygon.shp");
+    File inputContours   = new File("MorrisonContours.shp");
+    File outputShapefile = new File("MorrisonDelaunay.shp");
+    String depthField    = "depth";  // the name of the depth-attributes for contours
 
     TinfourShapefilesExample example = new TinfourShapefilesExample();
 
