@@ -129,8 +129,9 @@ public class TinfourShapefilesExample {
 For this example, we _hard wired_ the names for our input and output files.
 The name of the attribute (.dbf data field) for contour depths was obtained by inspecting the
 source files using the QGIS Geographic Information System.
-In normal practice, we would have coded our application using a more general solution that would operate
-on other resources. But to simplify the example code for this dicussion, 
+In normal practice, we would have coded our application using a more general solution that
+would accept user input for selecting and configuring source data.
+But to simplify the example code for this dicussion, 
 we avoided the extra logic needed to do so.
 
 ## Reading the Shapefiles and Building the Delaunay Triangulation
@@ -158,13 +159,18 @@ IncrementalTin readShapefiles(
      tin.addConstraints(constraints, true);
 ```
 
-Once the shoreline constraints are in place, the Tinfour IncrementalTin instance
-is ready to accept vertices for the interior of the lake.  For this example,
-we use the ShapefileReader class to extract one record at a time. The MorrisonContour
-shapefile gives contours as polyline features (a sequence of connected points).
-For our purposes, we just want the coordinates for individual points so that
-we can form Tinfour Vertices and add them to the Delaunay triangulation.
-The code is a bit more complicated than the snippet given above, but still relatively
+The Tinfour API allows us to add vertices before or after we add constraints.
+Because the order doesn't matter, we elected to place the simpler code
+first and start with the enclosing polygons for the lake.
+The code that follows demonstates the use of the ShapefileReader class.
+Although we could have used the VertexReaderShapefile utility to hide some
+of the complexity, we chose to use the more basic API for purposes of illustration.
+The ShapefileReader class to extracts data from the input contour file
+one record at a time. The MorrisonContour shapefile gives contours as polyline
+features (a sequence of connected points). For our purposes, we just want the
+coordinates for individual points so that we can form Tinfour Vertices and add
+them to the Delaunay triangulation. The code is a bit more complicated than
+the constraint-reader snippet given above, but it is still relatively
 straightforward:
 
 ```
@@ -221,14 +227,15 @@ straightforward:
 
 ## Text for the Map Projection (prjText)
 In the code above, the ShapefileReader was used to extract the content
-of the .prj file. Shapefiles use .prj files (projection files) to store a text-based description of the
-map projection that is used to tranform the coordintes in the shapefile
+of the .prj file and save it in the member element prjText. 
+Shapefiles use .prj files (projection files) to store a text-based description of the
+map projection that is used to transform the coordinates in the shapefile
 to geographic (latitude and longitude) coordinates and _vice versa_.
 The definition for projection files is well beyond the scope of both
 these notes and Tinfour itself. But we will need create a .prj file when
 writing our output to a new shapefile. We can do this by simply copying
-the content of the source .prj and adding it to our output. So the Tinfour
-utilities give us the ability to transcribe .prj files even if they
+the content of the source .prj and adding it to our output. To support that use,
+the Tinfour utilities give us the ability to transcribe .prj files even if they
 do not implement the ability to understand them.
 
 Just as a reference, the following text shows the content of the MichiganContours.prj file.
@@ -305,7 +312,7 @@ As noted above, the .dbf file is used to store metadata indicating
 whether the edge was part of the shoreline or was internal to the lake.
 The code example shows that in order to propagate the metadata into
 the .dbf record when it is written, the field values must be set
-before the record is written.
+before the wrteRecord() method is invoked.
 
 ```
   void writeShapefile(File outputShapefile, IncrementalTin tin) throws IOException {
