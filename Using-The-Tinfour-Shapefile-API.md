@@ -358,6 +358,16 @@ Its ability to write shapefiles allows it to export its analysis products
 (Delaunay triangulations or derived products) for use by Geographic Information Systems (GIS)
 and other map-based applications.
 
+Finally, we will conclude with a view of another body of water, Lake Wangumbaug,
+better known as Coventry Lake, which is located in Coventry, Connecticut, USA.
+To create the image below, we used the same TinfourShapefilesExample application
+with the appropriate changes to input and output file names.  The point spacing along
+the digitized contours for Coventry Lake is considerably denser than it was for
+the Morrison Lake sample.  Thus the structure of the original data is much more
+readily apparent.  As the image shows, even when a data set undergoes a substantial
+change in processing, artifacts from the original can persist.
+
+[[images/ShapefileAccessUtilities/CoventryLakeDelaunay.png]]
 
 # References
 Michigan Department of Natural Resources [DNR]. (2023, September 8). Inland Lake Contours
