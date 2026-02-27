@@ -63,12 +63,22 @@ of content stored in each.
 | .shx   | An index file for accessing records in random order    |
 | .prj   | Projected coordinate system definition, formatted text | 
 
-The geometry file consists of variable-length records containing the geometry of
-the data. For each record, there is a corresponding fixed-length record
+The main file in the collection takes the .shp extention. It consists of
+a header, which defines the shapefile geometry (points, lines, or polygons),
+followed by a series of variable-length records that represent
+each feature in the data set. For example, a shapefile may contain polygons
+for several lakes with each being given a separate record.
+Each record contains sequences one or more georeferenced coordinates
+that describe the geometry of each feature.
+
+In addition to the main file, the shapefile product includes a
+number of _sidecar_ files such as those listed in the table above (.dbf, .shx, etc.).
+For each record in the main file, there is a corresponding fixed-length record
 in the .shx and .dbf files.  The metadata in the .dbf file is used
-to carry supporting information such as depth or elevation, surface
-characteristics, human population density, or other non-geographic
-elements.  The .shx files provide an geo-referenced index that can
+to carry supporting information for the product. For example,
+if a shapefile represents a set of lakes, the .dbf file might include
+the name of each lake and the elevation of its shoreline.
+The .shx files provide an geo-referenced index that can
 be used to expedite rendering and analysis operations.
 
 ## Depth Contours versus Soundings
@@ -137,15 +147,15 @@ we use the ShapefileReader class to extract one record at a time. The MorrisonCo
 shapefile gives contours as polyline features (a sequence of connected points).
 For our purposes, we just want the coordinates for individual points so that
 we can form Tinfour Vertices and add them to the Delaunay triangulation.
-The code is a bit more complicated than the example above, but still relatively
+The code is a bit more complicated than the snippet given above, but still relatively
 straightforward:
 
 ```
     // Read the vertices form the contour file.  Add the vertices
     // to the Delaunay triangulation.  Also read the text from the prj file.
     try (var reader = new ShapefileReader(inputContoursShapefile);
-         DbfFileReader dbfReader = reader.getDbfFileReader()) {
-
+         DbfFileReader dbfReader = reader.getDbfFileReader())
+    {
       // The element prjText is defined as a class member. It will
       // be needed to create a .prj file when writing the results later on.
       prjText = reader.getPrjContent();
@@ -186,7 +196,7 @@ straightforward:
           tin.add(v);
         }
       }
-    }
+    } // end of try-with-resources block
 
     return tin;
 }
@@ -194,7 +204,7 @@ straightforward:
 
 ## Text for the Map Projection (prjText)
 In the code above, the ShapefileReader was used to extract the content
-of the .prj file. Shapefiles use .prj files (projection files) to store a text based description of the
+of the .prj file. Shapefiles use .prj files (projection files) to store a text-based description of the
 map projection that is used to tranform the coordintes in the shapefile
 to geographic (latitude and longitude) coordinates and _vice versa_.
 The definition for projection files is well beyond the scope of both
@@ -226,10 +236,59 @@ PROJCS["NAD_1983_StatePlane_Michigan_South_FIPS_2113_Feet_Intl",
 
 The first step in using the ShapefileWriter class to write content to a shapefile
 is to create a specification describing the structure of the file and providing
-metadata elements for the sidecar files (.prj and .dbf).
+metadata elements for the sidecar files (.prj and .dbf).  The specification
+is then passed into the constructor for Tinfour's ShapefileWriter class.
+The constructor creates 4 new files to the computer's file system: 
+the main file (the .shp file) and the sidecar files (.dbf, .shx, and .prj).
+The code snippet below shows an example: 
 
->  More text coming
+```
+    ShapefileWriterSpecification spec = new ShapefileWriterSpecification();
+    spec.setShapefileType(ShapefileType.PolyLine);
+    spec.setShapefilePrjContent(prjText);
+    spec.addIntegerField("shoreline", 1);
 
+    ShapefileWriter writer = new ShapefileWriter(outputShapefile, spec));
+```
+
+A shapefile is allowed to have a single geometry type.  The Tinfour API
+supports points, polygons, and lines (polylines).  These are indicated
+using the Java enumeration _ShapefileType_. Our example application
+writes the Delaunay triangulation to a shapefile as a set of simple
+line segments. To do so, it specifies an output
+geometry of type PolyLine.
+
+In the Morrison Lake image shown above, the shoreline edges are rendered
+in black while the internal edges are drawn in white. To distinguish
+the two kinds of edges, we used a metadata attribute named "shoreline"
+which is recorded as a one-digit integer value in the .dbf sidecar file.
+
+Finally, the specification accepts the text for the .prj file. In modern
+GIS programs (QGIS, ArcInfo), the .prj file is usually treated as a mandatory element.
+Generally, if a .prj file is missing, the programs will require that the
+user select a map projection when the shapefile is loaded.
+
+
+## Example code for writing the Delaunay triangulation shapefile
+ 
+The example below provides the complete code for the shapefile-writing method.
+For this discussion, we chose to store only those edges from the Delaunay
+that were part of the constrained region defined by the lake polygon.
+Those edges that fall outside the lake or within its small island
+are ommitted. The code determines whether it includes an edge using the
+Java method _edge.isConstraintRegionMember()_ . 
+
+The shapefile-writing code uses an instance of ShapefileRecord to
+store the geometry for each feature to be written to the output
+(in this case, individual Delaunay edges). When the _writeRecord()_
+method is called, the ShapefileWriter adds a single record to the
+main .shp file and corresponding records to the sidecar files (.dbf and .shx).
+
+As noted above, the .dbf file is used to store metadata indicating
+whether the edge was part of the shoreline or was internal to the lake.
+The code example shows that in order to propagate the metadata into
+the .dbf record when it is written, the field values must be set
+before the record is written.
 
 ```
   void writeShapefile(File outputShapefile, IncrementalTin tin) throws IOException {
@@ -255,18 +314,25 @@ metadata elements for the sidecar files (.prj and .dbf).
           ShapefileRecord record = writer.createRecord();
           record.addPolyLine(2, xyz);
           if (edge.isConstrained()) {
+            // the edge comes from the original lake polygon input
             writer.setDbfFieldValue("shoreline", 1);
           } else {
+            // the edge is from the interior of the lake
             writer.setDbfFieldValue("shoreline", 0);
           }
           writer.writeRecord(record);
         }
       }
     } // end of try-with-resources block
-
   }
  ```
 
+# Conclusion
+Tinfour's ability to read shapefiles allows applications to access a large number
+of geophysical and geopolitical data sources available on the Internet.
+Its ability to write shapefiles allows it to export its analysis products
+(Delaunay triangulations or derived products) for use by Geographic Information Systems (GIS)
+and other map-based applications.
 
 
 # References
