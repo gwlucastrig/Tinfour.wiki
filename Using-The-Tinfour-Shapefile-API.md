@@ -24,14 +24,18 @@ Both of these utility classes are used in the Tinfour Viewer application and in 
 Tinfour demostration code.
 
 For this wiki article, we created a simple application that reads a pair of shapefiles
-and uses them to create a new shapefile that contains a Delaunay triangulation
-derived from their content. The first input shapefile uses a polygon geometry to define
-the overall area of a lake or pond. The second shapefile uses a polyline geometry
-to give depth contours within the body of water.
+and creates Delaunay triangulation derived from their content. The edges from the
+triangulation are then written to an output shapefile. 
+The application assumes that the first input shapefile uses a polygon geometry to define
+the overall area of a lake or pond. Typically, such polygons are digitized to follow
+the shoreline of the body of water. The application also assumes that the second shapefile provides
+either contours (polyline geometry) or soundings (point geometry) giving depth information
+for the interior of the lake or pond.  
 
-The figure below shows the results from the application.  The image was captured using
+The figure below shows the results from the application. The shoreline edges from the Delaunay
+triangulation are rendered in black and the interior edges are drawn in white. The image was captured using
 the free [QGIS](https://qgis.org/) program to plot the output shapefiles over an Open Street Map (OSM) background.
-We could have used any body of water for which we could find appropriate data. For this article, 
+For this example, we could have used any body of water for which we could find appropriate data. For this article, 
 we chose Morrison Lake, a 332 acre (132 hectare) lake located in Ionia County, Michigan, USA.
 
 
@@ -41,8 +45,9 @@ we chose Morrison Lake, a 332 acre (132 hectare) lake located in Ionia County, M
 # The Data
 The shapefiles for Morrison Lake was obtained from the Michigan Department of Natural Resources (DNR)
 _Inland Lake Contours_ (DNR, 2023) and _Lake Polygons_ (DNR, 2024) data sets. These data sets include
-information for the entire state. So to prepare them for processing, we used the QGIS tool to extract just
-the Morrison Lake features. Water depth contours are given at 5 foot intervals. Both products use
+information for bodies of water located throughout the entire state. To prepare shapefiles
+for processing, we used the QGIS tool to extract just the Morrison Lake features.
+Water depth contours are given at 5 foot intervals. Both products use
 a _projected coordinate system_ (i.e. a Cartesian coordinate system rather than latitude and longitude).
 Position data is scaled to feet using the Michigan State Plane Coordinate System 2022 
 (ESPG:3078 Michigan Oblique Mercator).  In effect, this means that if a pair of points appear
@@ -50,11 +55,11 @@ Position data is scaled to feet using the Michigan State Plane Coordinate System
 coordinates would also be close to 10 feet.
 
 ## The Organization of a Shapefile
-The term "shapefile" is a bit misleading since a shapefile project actually consists
-of multiple separate data files. These files must appear in the same folder (or directory)
-and are all given with the same basename (MorrisonPolygon.shp,
-MorrisonPolygon.dbf, etc.).  The file name suffix (extention) indicates the kind
-of content stored in each.
+The use of the singular noun form for "shapefile" is a bit misleading since a shapefile
+product actually consists of more than one data file. These files must appear
+in the same folder (or directory) and are all given with the same basename
+(i.e. MorrisonPolygon.shp, MorrisonPolygon.dbf, MorrisonPolygon.shx, etc.).
+The file name suffix (extention) indicates the kind of content stored in each.
 
 | Suffix | Deascription                                           |
 | ------ | ------------------------------------------------------ |
@@ -74,12 +79,24 @@ that describe the geometry of each feature.
 In addition to the main file, the shapefile product includes a
 number of _sidecar_ files such as those listed in the table above (.dbf, .shx, etc.).
 For each record in the main file, there is a corresponding fixed-length record
-in the .shx and .dbf files.  The metadata in the .dbf file is used
+in the .shx and .dbf files.
+
+The metadata in the .dbf file is used
 to carry supporting information for the product. For example,
 if a shapefile represents a set of lakes, the .dbf file might include
-the name of each lake and the elevation of its shoreline.
+the name of each lake, its computed surface area, and the elevation of its shoreline.
+Records from a shapefile representing political entites might give local
+population and income statistics.
+
 The .shx files provide an geo-referenced index that can
-be used to expedite rendering and analysis operations.
+be used to expedite rendering and analysis operations. The .prj
+file provides map projection information that allows the shapefile
+data to be transformed for plotting on maps and other geographic display
+surfaces.
+
+For more detail on the organization of shapefiles, please refer to
+[Wikipedia](https://en.wikipedia.org/wiki/Shapefile) which offers
+an excellent discussion of their structure and organization.
 
 ## Depth Contours versus Soundings
 When building a Delaunay triangulation, we are actually interested in point features
@@ -109,12 +126,12 @@ public class TinfourShapefilesExample {
     example.writeShapefile(outputShapefile, tin);
   }
 ```
-For this example, we _hard wired_ the file names for our input and output files.
-The name of the attribute for contour depths was obtained by inspecting the
-source files using the QGIS Geographic Information System utility.
-In normal practice, we would have coded a more general solution that would operate
-on other resources. But adding the extra code to do so would have cluttered our
-example.
+For this example, we _hard wired_ the names for our input and output files.
+The name of the attribute (.dbf data field) for contour depths was obtained by inspecting the
+source files using the QGIS Geographic Information System.
+In normal practice, we would have coded our application using a more general solution that would operate
+on other resources. But to simplify the example code for this dicussion, 
+we avoided the extra logic needed to do so.
 
 ## Reading the Shapefiles and Building the Delaunay Triangulation
 The input-polygon shapefile provides the defining polygon for Morrison lake.
