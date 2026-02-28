@@ -1,5 +1,3 @@
->  **Under Construction:** More content coming soon
-
 # Introduction
 
 Many interesting applications for the Delaunay triangulation involve geophysical data.
