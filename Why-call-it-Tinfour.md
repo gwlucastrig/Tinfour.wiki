@@ -19,6 +19,6 @@ Finally, the "four" part of the name reflects a bit of project history.   The lo
 
 **References**
 
-Fat Cow (2018). _Free Farm-Fresh Web Icons_ [https://www.fatcow.com/free-icons](https://www.fatcow.com/free-icons)
+Fat Cow (2018). _Free Farm-Fresh Web Icons_ [https://github.com/gammasoft/fatcow](https://github.com/gammasoft/fatcow)
 
 Guibas, L., Stolfi, J (1985). “Primitives for the Manipulation of General Subdivisions and the Computation of Voronoi Diagrams”, ACM Transactions on Graphics, Vol 4, No. 2, April 1985, p 74-123.
